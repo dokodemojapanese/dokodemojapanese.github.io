@@ -35471,7 +35471,8 @@ function body(){
       r=r.filter(x=>q?!HUBS[x[1]]:!HUBK[x[1]])}
     if(!q&&azOn()&&!(S.tab==='talk'&&S.dgrp))return h+azView(r,tileF);
     const SEC=!q&&!(S.tab==='talk')&&SECG[S.tab];
-    if(SEC){const used=new Set();h+=SEC.map(([ic,tt,L],si)=>{const it=L.map(j=>r.find(x=>x[1]===j)).filter(Boolean);it.forEach(x=>used.add(x[1]));return it.length?`<div class="sech"><span>${ic}</span><b>${T(tt[0],tt[1],tt[2])}</b><small>${it.length}</small></div><div class="grid srow${si?'':' top'}${THD()?' thd':''}">${it.map(tileF).join('')}</div>`:''}).join('');const rest=r.filter(x=>!used.has(x[1]));if(rest.length)h+=`<div class="sech"><span>✨</span><b>${T('အခြား','その他','More')}</b><small>${rest.length}</small></div><div class="grid srow">${rest.map(tileF).join('')}</div>`}
+    if(SEC){const used=new Set(),ord=[];SEC.forEach(([,,L])=>L.forEach(j=>{const x=r.find(y=>y[1]===j);if(x&&!used.has(j)){used.add(j);ord.push(x)}}));r.forEach(x=>{if(!used.has(x[1]))ord.push(x)});h+=ord.length?`<div class="grid${anim?' anim':''}${THD()?' thd':''}">${ord.map(tileF).join('')}</div>`:owlEmpty()}
+    else if(false){const used=new Set();h+=SEC.map(([ic,tt,L],si)=>{const it=L.map(j=>r.find(x=>x[1]===j)).filter(Boolean);it.forEach(x=>used.add(x[1]));return it.length?`<div class="sech"><span>${ic}</span><b>${T(tt[0],tt[1],tt[2])}</b><small>${it.length}</small></div><div class="grid srow${si?'':' top'}${THD()?' thd':''}">${it.map(tileF).join('')}</div>`:''}).join('');const rest=r.filter(x=>!used.has(x[1]));if(rest.length)h+=`<div class="sech"><span>✨</span><b>${T('အခြား','その他','More')}</b><small>${rest.length}</small></div><div class="grid srow">${rest.map(tileF).join('')}</div>`}
     else h+=r.length?`<div class="grid${anim?' anim':''}${THD()?' thd':''}">${r.map(tileF).join('')}</div>`:`${owlEmpty()}`;
   }
   return h;
@@ -44802,7 +44803,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.437',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.438',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -52754,7 +52755,7 @@ let TFXT_KEY='',TFXS_KEY='';
 function tfxMore(){const o=tfxGet(),app=document.getElementById('app');if(!app)return;const key=TFXKEY;
  if(o.t&&key!==TFXT_KEY){[...app.querySelectorAll('main [data-sp]')].slice(0,10).forEach(e=>{const t=tfxKT(e);if(!t||t.dataset.kin)return;kinWrap(t);t.classList.add('tfxt');const c=+t.style.getPropertyValue('--kn')||20;setTimeout(()=>t.classList.remove('tfxt'),c*45+900)})}
  TFXT_KEY=key;
- if(o.s&&key!==TFXS_KEY&&TFXS_KEY){try{if(app.textContent.indexOf('🎉')>-1)tfxSakura(28)}catch(e){}}TFXS_KEY=key||'x';
+ if(o.s&&key!==TFXS_KEY&&TFXS_KEY&&S.view!=='main'&&!S.drawer){try{const m=app.querySelector('main');if(m&&m.textContent.indexOf('🎉')>-1)tfxSakura(28)}catch(e){}}TFXS_KEY=key||'x';
  if(o.f&&'IntersectionObserver' in window){const m=app.querySelector('main');if(m&&!m._fu){m._fu=1;const H=m.clientHeight;const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('tfx-in');io.unobserve(x.target)}}),{root:m,threshold:.05});[...m.children].forEach(c=>{if(c.offsetTop>m.scrollTop+H){c.classList.add('tfx-fu');io.observe(c)}})}}}
 function tfxSakura(n){try{let w=document.getElementById('tfxsk');if(!w){w=document.createElement('div');w.id='tfxsk';document.body.appendChild(w)}for(let i=0;i<(n||18);i++){const p=document.createElement('span');p.className='tfxpt';p.textContent=Math.random()<.75?'🌸':'💮';const d=2.4+Math.random()*1.8;p.style.cssText=`left:${Math.random()*100}vw;font-size:${14+Math.random()*14}px;animation-duration:${d}s;animation-delay:${Math.random()*.6}s;--sx:${(Math.random()*120-60).toFixed(0)}px`;w.appendChild(p);setTimeout(()=>p.remove(),(d+.8)*1000)}}catch(e){}}
 function tfxRGB(el){try{const m=getComputedStyle(el).backgroundColor.match(/\d+(\.\d+)?/g);if(!m)return null;if(m.length>3&&+m[3]<.3)return null;return m.slice(0,3).map(Number)}catch(e){return null}}
