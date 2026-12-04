@@ -1,5 +1,5 @@
 /* Dokodemo offline cache. Bump VERSION each time you upload a new index.html */
-const VERSION='myaing-v442';
+const VERSION='myaing-v451';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const SWV=+VERSION.split('v').pop();
 /* v1.0.346: GitHub's CDN can hand out the OLD index.html for a few minutes after an upload. Always fetch with ?v= (bypasses the CDN copy)
@@ -15,6 +15,7 @@ self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(async 
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
+  if(/\.mp3(\?|#|$)/.test(r.url))return; /* v447 BJT audio: network only (range requests) */
   if(r.url.indexOf('config.json')>-1)return; /* on/off switches: always fresh from network */
   if(r.url.indexOf('er-api.com')>-1)return; /* v398 exchange rates: always live (the page keeps its own 6 h copy) */
   if(r.url.indexOf('/popup')>-1)return; /* v318 daily popup (popup.json + image): always from network */
