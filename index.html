@@ -35336,21 +35336,200 @@ function thTile(){if(_thTile)return _thTile;const xs=[14,37,60,83,106],cols=['#E
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function homeTop(){try{if(typeof monthCard==='function'){const h=monthCard(S.mcm||0);if(h)return h}}catch(e){}return '<div class="pimg" role="img" aria-label="Buddha"></div>'}
-/* ---------- Mascot: ふくろう先生 (original) ---------- */
-function owlEyes(e){const x1=46,x2=74,y=46,N='#1F3A68';
- if(e==='happy')return `<path d="M${x1-6} ${y+2} Q${x1} ${y-6} ${x1+6} ${y+2}M${x2-6} ${y+2} Q${x2} ${y-6} ${x2+6} ${y+2}" stroke="${N}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
- if(e==='cheer')return `<circle cx="${x1}" cy="${y}" r="5" fill="${N}"/><circle cx="${x1+1.5}" cy="${y-1.5}" r="1.6" fill="#fff"/><path d="M${x2-6} ${y} L${x2+6} ${y}" stroke="${N}" stroke-width="3.5" stroke-linecap="round"/>`;
- if(e==='sad')return `<circle cx="${x1}" cy="${y+1}" r="4.5" fill="${N}"/><circle cx="${x2}" cy="${y+1}" r="4.5" fill="${N}"/><path d="M${x1-7} ${y-6} L${x1+4} ${y-10}M${x2+7} ${y-6} L${x2-4} ${y-10}" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/><path d="M${x2+8} ${y+6} q2 5 0 7 q-2 -2 0 -7z" fill="#7FB8E8"/>`;
- return `<circle cx="${x1}" cy="${y}" r="5.5" fill="${N}"/><circle cx="${x2}" cy="${y}" r="5.5" fill="${N}"/><circle cx="${x1+1.8}" cy="${y-1.8}" r="1.8" fill="#fff"/><circle cx="${x2+1.8}" cy="${y-1.8}" r="1.8" fill="#fff"/>`}
-function owl(e,sz){const N='#1F3A68',Y='#F5C036',R='#E8463A',C='#FBF6EC';sz=sz||110;return `<svg class="owl" width="${sz}" height="${sz}" viewBox="0 0 120 120" role="img" aria-label="ふくろう先生"><ellipse cx="60" cy="112" rx="28" ry="5" fill="rgba(20,34,61,.1)"/>
-<path d="M30 54 Q30 18 60 16 Q90 18 90 54 L90 86 Q90 108 60 108 Q30 108 30 86Z" fill="${N}"/><path d="M30 30 L26 12 L44 22Z M90 30 L94 12 L76 22Z" fill="${N}"/>
-<path d="M42 70 Q42 100 60 100 Q78 100 78 70 Q60 62 42 70Z" fill="${C}"/><path d="M47 74 l3 3 l3 -3 M57 74 l3 3 l3 -3 M67 74 l3 3 l3 -3 M52 83 l3 3 l3 -3 M62 83 l3 3 l3 -3 M57 92 l3 3 l3 -3" stroke="#D9CBB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<circle cx="46" cy="46" r="15" fill="#fff"/><circle cx="74" cy="46" r="15" fill="#fff"/>${owlEyes(e)}
-<circle cx="46" cy="46" r="16" fill="none" stroke="${Y}" stroke-width="3.5"/><circle cx="74" cy="46" r="16" fill="none" stroke="${Y}" stroke-width="3.5"/><path d="M62 44 h-4" stroke="${Y}" stroke-width="3.5"/>
-<path d="M56 58 L64 58 L60 66Z" fill="${Y}" stroke="#C98A10" stroke-width="1.5" stroke-linejoin="round"/>
-${e==='happy'?`<path d="M30 70 Q14 56 18 44" stroke="${N}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M90 70 Q106 56 102 44" stroke="${N}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M14 30 l2 6 M106 30 l-2 6 M20 24 l5 4" stroke="${Y}" stroke-width="3" stroke-linecap="round"/>`:`<path d="M30 64 Q20 80 30 94" stroke="#2C5596" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M90 64 Q100 80 90 94" stroke="#2C5596" stroke-width="9" fill="none" stroke-linecap="round"/>`}
-<path d="M30 14 L60 2 L90 14 L60 24Z" fill="#14223D"/><path d="M84 14 v14" stroke="${R}" stroke-width="3"/><circle cx="84" cy="30" r="3.5" fill="${R}"/>
-${e==='cheer'?`<rect x="86" y="70" width="26" height="18" rx="4" fill="${R}"/><text x="99" y="83" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">A+</text>`:''}${e==='sad'?`<text x="96" y="40" font-size="18" font-weight="900" fill="#7FB8E8">?</text>`:''}</svg>`}
+/* ---------- Mascot: ふくろう先生 v2 (original, v458) — gradients, blink, look-around, tassel swing, tap hop ---------- */
+const OWLN={n:0};
+function owlInit(){if(document.getElementById('owlDefs'))return;try{
+ const d=document.createElement('div');d.id='owlDefs';d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+ d.innerHTML=`<svg width="0" height="0" focusable="false"><defs>
+<radialGradient id="owB" cx="42%" cy="30%" r="80%"><stop offset="0" stop-color="#3466B0"/><stop offset=".55" stop-color="#1F3A68"/><stop offset="1" stop-color="#132646"/></radialGradient>
+<radialGradient id="owF" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#4C7CC4"/><stop offset="1" stop-color="#2A4E8A"/></radialGradient>
+<linearGradient id="owC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#F1E6CF"/></linearGradient>
+<radialGradient id="owE" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E4ECF7"/></radialGradient>
+<linearGradient id="owG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset=".5" stop-color="#F5C036"/><stop offset="1" stop-color="#D99A12"/></linearGradient>
+<linearGradient id="owK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#F08C1A"/></linearGradient>
+<linearGradient id="owH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3F66"/><stop offset="1" stop-color="#0E1830"/></linearGradient>
+<linearGradient id="owR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B5E"/><stop offset="1" stop-color="#D93427"/></linearGradient>
+</defs></svg><style>
+svg.owl{overflow:visible;-webkit-tap-highlight-color:transparent}
+svg.owl *{transform-box:view-box}
+svg.owl .owb{transform-origin:60px 108px;animation:owBr 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+svg.owl .owsh{transform-origin:60px 112px;animation:owSh 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+svg.owl .owey{transform-origin:60px 46px;animation:owBl 4.6s infinite;animation-delay:var(--d,0s)}
+svg.owl .owpp{animation:owLk 7s ease-in-out infinite;animation-delay:calc(var(--d,0s)*1.5)}
+svg.owl .owts{transform-origin:84px 15px;animation:owTs 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+svg.owl .owwl{transform-origin:31px 66px;animation:owWl .9s ease-in-out infinite alternate}
+svg.owl .owwr{transform-origin:89px 66px;animation:owWr .9s ease-in-out infinite alternate}
+svg.owl .owsp{transform-origin:center;animation:owSp 1.6s ease-in-out infinite}
+svg.owl .owsp2{animation-delay:.5s}svg.owl g.owsp{animation-name:owSpO}@keyframes owSpO{0%,100%{opacity:.25}50%{opacity:1}}svg.owl .owsp3{animation-delay:1s}
+svg.owl .owcd{transform-origin:99px 88px;animation:owCd 2.2s ease-in-out infinite}
+svg.owl .owtr{animation:owTr 2s ease-in infinite}
+svg.owl .owq{transform-origin:98px 34px;animation:owQ 1.8s ease-in-out infinite}
+svg.owl.owhop .owb{animation:owHop .6s cubic-bezier(.3,1.6,.5,1)}
+svg.owl .owht{opacity:0;transform-origin:60px 6px}
+svg.owl.owhop .owht{animation:owHt .9s ease-out}
+@keyframes owBr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.985)}}
+@keyframes owSh{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes owBl{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
+@keyframes owLk{0%,18%,100%{transform:translate(0,0)}24%,40%{transform:translate(-2.5px,.5px)}48%,62%{transform:translate(2.5px,.5px)}70%,82%{transform:translate(0,-1.5px)}}
+@keyframes owTs{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+@keyframes owWl{from{transform:rotate(0)}to{transform:rotate(18deg)}}
+@keyframes owWr{from{transform:rotate(0)}to{transform:rotate(-18deg)}}
+@keyframes owSp{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes owCd{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-3px)}}
+@keyframes owTr{0%{transform:translateY(-2px);opacity:0}25%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+@keyframes owQ{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-4px) rotate(8deg)}}
+@keyframes owHop{0%{transform:scale(1)}30%{transform:translateY(-10px) scale(1.06,.96)}60%{transform:translateY(0) scale(1.04,.94)}100%{transform:scale(1)}}
+@keyframes owHt{0%{opacity:0;transform:translateY(4px) scale(.5)}30%{opacity:1;transform:translateY(-4px) scale(1.1)}100%{opacity:0;transform:translateY(-16px) scale(1)}}
+svg.owl .owrd{animation:owRd 2.4s ease-in-out infinite}
+svg.owl .owz{opacity:0;animation:owZ 2.7s ease-in-out infinite}svg.owl .owz2{animation-delay:.9s}svg.owl .owz3{animation-delay:1.8s}
+svg.owl .ownt text{animation:owNt 1.6s ease-in-out infinite}svg.owl .ownt .ownt2{animation-delay:.8s}
+svg.owl .owwv{transform-origin:89px 66px;animation:owWv .5s ease-in-out infinite alternate}
+svg.owl .owwf{transform-origin:89px 66px;animation:owWv .32s ease-in-out infinite alternate}svg.owl .owhb{transform-origin:88px 32px;animation:owTs 1.1s ease-in-out infinite}
+svg.owl .owtp{transform-origin:60px 104px;animation:owTp 1.4s ease-in-out infinite}
+svg.owl.ow-listen .owb{transform-origin:60px 100px;animation:owNod .55s ease-in-out infinite alternate}
+.lkow:not(.on) svg.owl .ownt{display:none}.lkow:not(.on) svg.owl.ow-listen .owb{animation:owBr 3.6s ease-in-out infinite}
+@keyframes owRd{0%,100%{transform:translate(-3px,0)}45%{transform:translate(3px,0)}50%{transform:translate(3px,1px)}55%{transform:translate(-3px,1px)}}
+@keyframes owZ{0%{opacity:0;transform:translate(0,4px)}30%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+@keyframes owNt{0%,100%{opacity:.3;transform:translateY(2px)}50%{opacity:1;transform:translateY(-5px)}}
+@keyframes owWv{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes owTp{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg)}}
+@keyframes owNod{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(1px)}}
+#owAns{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);z-index:9998;display:flex;align-items:center;gap:4px;pointer-events:none;opacity:0;transform:translateY(30px) scale(.6);transition:opacity .22s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+#owAns.on{opacity:1;transform:none}
+#owAns b{order:-1;background:#fff;border-radius:16px 16px 4px 16px;padding:7px 12px;font:900 14px system-ui,sans-serif;box-shadow:0 6px 18px rgba(20,34,61,.22);white-space:nowrap}
+.owld{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:#6B7486;font-size:14px}
+.owld i{font-style:normal;display:inline-block;animation:owDt 1.2s infinite}.owld i:nth-of-type(2){animation-delay:.2s}.owld i:nth-of-type(3){animation-delay:.4s}
+@keyframes owDt{0%,60%,100%{opacity:.2}30%{opacity:1}}
+.owhi{display:flex;align-items:center;gap:6px;margin:0 2px 12px;padding:8px 12px 8px 4px;border:none;width:calc(100% - 4px);text-align:left;border-radius:22px;background:linear-gradient(135deg,var(--oa),var(--ob));color:#fff;box-shadow:0 10px 24px -14px rgba(20,34,61,.7);position:relative;overflow:hidden}
+.owhi .bb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.owhi .gr{font-size:12.5px;font-weight:800;opacity:.92}
+.owhi .wd{background:rgba(255,255,255,.16);border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:8px}
+.owhi .wd b{font-size:21px;line-height:1.2}.owhi .wd small{display:block;font-size:11.5px;opacity:.85}
+.owhi .sp{flex:none;width:36px;height:36px;border-radius:18px;background:#fff;color:#14223D;display:flex;align-items:center;justify-content:center;font-size:16px;margin-left:auto}
+#owNet{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9997;display:flex;align-items:center;gap:8px;background:#fff;border-radius:20px;padding:6px 14px 6px 6px;box-shadow:0 12px 30px -8px rgba(20,34,61,.4);transform:translateY(160%);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+#owNet.on{transform:none}#owNet b{display:block;font-size:14.5px;color:#14223D}#owNet small{display:block;font-size:12px;color:#6B7486}
+#owstkov{position:fixed;inset:0;z-index:9999;background:rgba(10,18,36,.72);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .3s}
+#owstkov.on{opacity:1}
+#owstkov .cd{position:relative;overflow:hidden;width:100%;max-width:340px;border-radius:28px;background:linear-gradient(160deg,#FFF6DA,#fff 55%);padding:22px 18px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transform:scale(.7);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+#owstkov.on .cd{transform:none}
+#owstkov .n{font:900 46px system-ui,sans-serif;background:linear-gradient(135deg,#FF7A18,#E8463A);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+#owstkov button{margin-top:8px;min-height:48px;width:100%;border:none;border-radius:24px;background:#14223D;color:#fff;font-weight:900;font-size:15px}
+#splash .spowl{position:absolute;right:-70px;bottom:-26px;line-height:0;animation:spOwl .7s cubic-bezier(.2,1.3,.4,1) 2.6s both}
+.spf #splash .spowl{animation-delay:1.45s}
+html.dodosp #splash>.spowl.d{display:block!important;position:absolute;left:50%;top:50%;right:auto;bottom:auto;margin:calc(18px + env(safe-area-inset-top,0px)/2) 0 0 22px;animation-delay:.35s}
+#splash .lg{position:relative}
+@keyframes spOwl{from{opacity:0;transform:translate(170px,-160px) rotate(25deg) scale(.4)}to{opacity:1;transform:none}}
+#owSay{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:10000;display:flex;align-items:flex-end;gap:2px;pointer-events:none;opacity:0;transform:translateY(40px) scale(.85);transform-origin:20% 100%;transition:opacity .25s,transform .45s cubic-bezier(.2,1.5,.4,1)}
+#owSay.on{opacity:1;transform:none;pointer-events:auto}
+#owSay .bb{position:relative;margin-bottom:30px;background:#fff;border-radius:20px 20px 20px 6px;padding:10px 14px;box-shadow:0 12px 28px -8px rgba(20,34,61,.45);display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 90px)}
+#owSay .bb:before{content:'';position:absolute;left:-7px;bottom:10px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+#owSay .bb b{font-size:19px;color:#14223D;line-height:1.3}#owSay .bb small{font-size:13px;color:#6B7486;line-height:1.6}
+@media (prefers-reduced-motion:reduce){svg.owl *,svg.owl.owhop *,#splash .spowl{animation:none!important}}
+</style>`;
+ document.body.appendChild(d);
+ document.addEventListener('click',ev=>{const o=ev.target&&ev.target.closest&&ev.target.closest('svg.owl');if(!o)return;o.classList.remove('owhop');void o.getBoundingClientRect();o.classList.add('owhop');clearTimeout(o._oh);o._oh=setTimeout(()=>o.classList.remove('owhop'),950);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}},true);
+}catch(e){}}
+/* ふくろう先生 C2 (v460): Old flat look + brown owl, orange eyes, mortarboard */
+function owlEyes(e){const x1=46,x2=74,y=47,K='#2B1A0E',O='#F59E0B',Dk='#6B4220';
+ const P=(x,dy)=>{dy=dy||0;return `<circle cx="${x}" cy="${y}" r="12" fill="${O}"/><circle cx="${x}" cy="${y+dy}" r="6.5" fill="${K}"/><circle cx="${x+2}" cy="${y+dy-2.4}" r="2.2" fill="#fff"/>`};
+ const arc=`<path d="M${x1-7} ${y+3} Q${x1} ${y-6} ${x1+7} ${y+3}M${x2-7} ${y+3} Q${x2} ${y-6} ${x2+7} ${y+3}" stroke="${K}" stroke-width="3.8" fill="none" stroke-linecap="round"/>`;
+ if(e==='happy'||e==='listen'||e==='trophy'||e==='wave')return arc;
+ if(e==='sleep')return `<path d="M${x1-7} ${y} Q${x1} ${y+6} ${x1+7} ${y}M${x2-7} ${y} Q${x2} ${y+6} ${x2+7} ${y}" stroke="${K}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+ if(e==='read')return `<g class="owey"><circle cx="${x1}" cy="${y}" r="12" fill="${O}"/><circle cx="${x2}" cy="${y}" r="12" fill="${O}"/><g class="owrd"><circle cx="${x1}" cy="${y+3}" r="6" fill="${K}"/><circle cx="${x2}" cy="${y+3}" r="6" fill="${K}"/><circle cx="${x1+2}" cy="${y+1}" r="2" fill="#fff"/><circle cx="${x2+2}" cy="${y+1}" r="2" fill="#fff"/></g></g>`;
+ if(e==='cheer')return `<g class="owey">${P(x1)}</g><path d="M${x2-7} ${y+1} Q${x2} ${y-5} ${x2+7} ${y+1}" stroke="${K}" stroke-width="3.8" fill="none" stroke-linecap="round"/>`;
+ if(e==='sad'||e==='wifi')return `<g class="owey">${P(x1,1)}${P(x2,1)}</g><path d="M${x1-9} ${y-10} L${x1+4} ${y-14}M${x2+9} ${y-10} L${x2-4} ${y-14}" stroke="${Dk}" stroke-width="3" stroke-linecap="round"/>${e==='sad'?`<path class="owtr" d="M${x2+10} ${y+7} q2.2 5 0 7 q-2.2 -2 0 -7z" fill="#7FB8E8"/>`:''}`;
+ return `<g class="owey"><g class="owpp">${P(x1)}${P(x2)}</g></g>`}
+function owl(e,sz){owlInit();sz=sz||110;e=e||'';const n=OWLN.n++,dl=-((n*1.37)%4.6).toFixed(2);
+ const Br='#8B5A2B',Dk='#6B4220',Wg='#7A4C24',Lt='#F3E2C4',Fc='#F6E7CC',O='#F59E0B',Y='#F5C036',R='#E8463A',H='#14223D';
+ const up=e==='happy'||e==='trophy',spk=up||e==='wave'||e==='fight';
+ const wDown=L=>L?`<path d="M30 64 Q20 80 30 94" stroke="${Wg}" stroke-width="9" fill="none" stroke-linecap="round"/>`:`<path d="M90 64 Q100 80 90 94" stroke="${Wg}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+ const wUp=(L,c)=>L?`<g class="${c||'owwl'}"><path d="M30 70 Q14 56 18 44" stroke="${Wg}" stroke-width="9" fill="none" stroke-linecap="round"/></g>`:`<g class="${c||'owwr'}"><path d="M90 70 Q106 56 102 44" stroke="${Wg}" stroke-width="9" fill="none" stroke-linecap="round"/></g>`;
+ const wings=up?wUp(1)+wUp(0):e==='wave'?wDown(1)+wUp(0,'owwv'):e==='fight'?wDown(1)+`<g class="owwf"><path d="M90 70 Q106 56 102 44" stroke="${Wg}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="102" cy="41" r="7" fill="${Dk}"/><path d="M98 39 h7 M98 43 h7" stroke="${Br}" stroke-width="1.4" stroke-linecap="round"/></g>`:wDown(1)+wDown(0);
+ let mid='';if(e==='fight')mid=`<path d="M31 28 Q60 35 89 28 L89 35 Q60 42 31 35Z" fill="#fff" stroke="#E2D6C2" stroke-width="1"/><circle cx="60" cy="35" r="3.6" fill="${R}"/><g class="owhb"><path d="M88 31 Q98 30 104 22 M88 33 Q99 36 106 32" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+ let front='',top='';
+ if(e==='read')front=`<g class="owbk"><path d="M34 82 Q47 76 60 82 Q73 76 86 82 L86 102 Q73 96 60 102 Q47 96 34 102Z" fill="${R}"/><path d="M36 80 Q48 75 60 80 L60 99 Q48 94 36 99Z" fill="#fff"/><path d="M84 80 Q72 75 60 80 L60 99 Q72 94 84 99Z" fill="#F7F3EA"/><path d="M41 85 q8 -3 15 0 M41 90 q8 -3 15 0 M64 85 q8 -3 15 0 M64 90 q8 -3 15 0" stroke="#B8C2D6" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`;
+ if(e==='trophy')front=`<g class="owtp"><path d="M44 80 h32 v6 q0 14 -16 16 q-16 -2 -16 -16z" fill="${Y}" stroke="#C98A10" stroke-width="1.4"/><path d="M44 84 q-8 0 -8 6 q0 6 8 6 M76 84 q8 0 8 6 q0 6 -8 6" stroke="#E0A820" stroke-width="3" fill="none"/><path d="M57 101 h6 v4 h5 v4 h-16 v-4 h5z" fill="#C98A10"/><path d="M60 84 l1.6 3.4 l3.7 .4 l-2.8 2.5 l.8 3.7 l-3.3 -1.9 l-3.3 1.9 l.8 -3.7 l-2.8 -2.5 l3.7 -.4z" fill="#fff"/></g>`;
+ if(e==='listen'){top=`<g class="ownt" fill="#7A5CFA" font-weight="900" font-family="system-ui,sans-serif"><text x="100" y="30" font-size="16">♪</text><text class="ownt2" x="8" y="40" font-size="13">♫</text></g>`;
+  front=`<path d="M27 50 Q24 4 60 4 Q96 4 93 50" stroke="${R}" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="20" y="40" width="12" height="20" rx="6" fill="${R}"/><rect x="88" y="40" width="12" height="20" rx="6" fill="${R}"/>`}
+ if(e==='sleep')top=`<g fill="#7FA6E0" font-weight="900" font-family="system-ui,sans-serif"><text class="owz" x="92" y="40" font-size="13">z</text><text class="owz owz2" x="100" y="28" font-size="16">Z</text><text class="owz owz3" x="108" y="14" font-size="19">Z</text></g>`;
+ if(e==='wifi')top=`<g class="owq"><path d="M90 34 a14 14 0 0 1 20 0 M93.5 38 a9 9 0 0 1 13 0" stroke="#8A93A5" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="100" cy="42" r="2.4" fill="#8A93A5"/><path d="M90 26 L110 46" stroke="${R}" stroke-width="3.2" stroke-linecap="round"/></g>`;
+ return `<svg class="owl ow-${e||'n'}" width="${sz}" height="${sz}" viewBox="0 0 120 120" role="img" aria-label="ふくろう先生" style="--d:${dl}s"><g>
+<ellipse class="owsh" cx="60" cy="112" rx="28" ry="5" fill="rgba(60,30,10,.12)"/>${top}
+<g class="owb">
+<path d="M30 30 L25 10 L45 22Z M90 30 L95 10 L75 22Z" fill="${Dk}"/>
+<path d="M30 54 Q30 18 60 16 Q90 18 90 54 L90 86 Q90 108 60 108 Q30 108 30 86Z" fill="${Br}"/>
+<path d="M60 36 Q47 26 35 33 Q27 46 35 60 Q47 68 60 59 Q73 68 85 60 Q93 46 85 33 Q73 26 60 36Z" fill="${Fc}"/>
+<path d="M42 70 Q42 100 60 100 Q78 100 78 70 Q60 62 42 70Z" fill="${Lt}"/><path d="M47 75 l3 3 l3 -3 M57 75 l3 3 l3 -3 M67 75 l3 3 l3 -3 M52 84 l3 3 l3 -3 M62 84 l3 3 l3 -3 M57 93 l3 3 l3 -3" stroke="#C9A877" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+${mid}${owlEyes(e)}
+<path d="M56 59 L64 59 L60 67Z" fill="${O}" stroke="#B86E06" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M51 104 l-3 5 M54 104 v6 M57 104 l3 5 M63 104 l-3 5 M66 104 v6 M69 104 l3 5" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/>
+${wings}${spk?`<g class="owsp"><path d="M14 30 l2 6 M106 30 l-2 6 M20 24 l5 4" stroke="${Y}" stroke-width="3" stroke-linecap="round"/></g>`:''}
+<path d="M30 14 L60 2 L90 14 L60 24Z" fill="${H}"/><g class="owts"><path d="M84 14 v14" stroke="${R}" stroke-width="3"/><circle cx="84" cy="30" r="3.5" fill="${R}"/></g>
+${front}
+${e==='cheer'?`<g class="owcd"><rect x="86" y="70" width="26" height="18" rx="4" fill="${R}"/><text x="99" y="83" font-size="11" font-weight="900" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">A+</text></g>`:''}${e==='sad'?`<text class="owq" x="96" y="40" font-size="18" font-weight="900" fill="#7FB8E8" font-family="system-ui,sans-serif">?</text>`:''}
+</g>
+<path class="owht" d="M60 2 c-3 -5 -10 -2 -7 3 l7 6 l7 -6 c3 -5 -4 -8 -7 -3z" fill="#FF5C7A"/>
+</g></svg>`}
+/* v1.0.459 ふくろう先生 everywhere: answer pop, loading, home hello, offline, streak, splash */
+const OWA={c:0,t:0};
+function owlAns(ok){try{OWA.c=ok?OWA.c+1:0;let d=document.getElementById('owAns');if(!d){d=document.createElement('div');d.id='owAns';d.setAttribute('aria-hidden','true');document.body.appendChild(d)}
+ const c=OWA.c,msg=ok?(c>=3?c+'連続！'+(c>=5?'🔥':'✨'):['正解！','すごい！','いいね！','その調子！','天才！','完璧！'][(c+Math.floor(Math.random()*2)*4)%6]):['ドンマイ！','ファイト！','大丈夫！','もう一回！'][Math.floor(Math.random()*4)];
+ const sub=ok?T('မှန်တယ်','','Correct'):msg==='ファイト！'?T('Fighting! 💪','','Fighting! 💪'):T('ထပ်ကြိုးစားနော်','','Try again');
+ d.innerHTML=`<b style="color:${ok?'#0F9D58':'#E8463A'}">${msg}${sub?`<small class="mm" style="display:block;font-size:11px;color:#6B7486;font-weight:700">${sub}</small>`:''}</b>${owl(ok?(c>=3?'trophy':'happy'):msg==='ファイト！'?'fight':'sad',64)}`;
+ d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(OWA.t);OWA.t=setTimeout(()=>d.classList.remove('on'),1150)}catch(e){}}
+function owlLoad(t){return `<span class="owld">${owl('read',70)}<span class="mm">${t||T('ဖွင့်နေပါတယ်','読み込み中','Loading')}<i>.</i><i>.</i><i>.</i></span></span>`}
+function owlHello(){try{const h=new Date().getHours(),k=h>=5&&h<11?0:h>=11&&h<17?1:h>=17&&h<21?2:3;
+ const ex=['wave','','read','sleep'][k],G=[['#FF9A3C','#E8463A'],['#2F6FED','#14223D'],['#8E4FD6','#1F3A68'],['#1F3A68','#0B1226']][k];
+ const gr=[T('မင်္ဂလာ နံနက်ခင်းပါ ☀️','おはよう！☀️','Good morning ☀️'),T('မင်္ဂလာ နေ့လယ်ခင်းပါ 🌤️','こんにちは！🌤️','Good afternoon 🌤️'),T('မင်္ဂလာ ညနေခင်းပါ 🌇','こんばんは！🌇','Good evening 🌇'),T('အိပ်ချိန် နီးပြီနော် 🌙','そろそろ寝る時間 🌙','Almost bedtime 🌙')][k];
+ let L=5;try{L=+(localStorage.getItem('myaing.jlv')||5)||5}catch(e){}
+ const w=(homeworkWordsL(L)||[])[0];const cl=OWP.cheer,dn=Math.floor(Date.now()/864e5),cx=cl[dn%cl.length];if(!w||!w.k)return '';const mean=LC()==='en'&&w.en?w.en:(w.mm||w.en||'');
+ return `<button type="button" class="owhi" style="--oa:${G[0]};--ob:${G[1]}" onclick="owlHiGo(event)">${owl(ex,74)}<span class="bb"><span class="gr mm">${gr}</span><span class="wd"><span style="flex:1;min-width:0"><small class="mm" style="font-weight:800;opacity:.95">🦉 ${T('ဒီနေ့ စကားလုံး','今日のことば','Word of the day')} · N${L}</small><b>${esc(w.k)}</b>${w.r&&w.r!==w.k?` <small style="display:inline">${esc(w.r)}</small>`:''}<small class="mm">${esc(mean)}</small></span><span class="sp" data-owsay="${esc(w.r||w.k)}" aria-label="Play">🔊</span></span><span class="gr mm" style="opacity:.95">💬 ${esc(cx[0])}${owTxt(cx)?' · '+esc(owTxt(cx)):''}</span></span></button>`}catch(e){return ''}}
+function owlHiGo(ev){try{const t=ev&&ev.target;const s=t&&t.closest&&t.closest('[data-owsay]');if(s){ev.stopPropagation();speakJa(s.dataset.owsay,.85);return}if(t&&t.closest&&t.closest('svg.owl'))return}catch(e){}S.view='sroom';render();try{const m=document.querySelector('main');if(m)m.scrollTop=0}catch(e){}}
+function owlNet(on){try{let d=document.getElementById('owNet');
+ if(on){if(!d)return;d.innerHTML=`${owl('happy',54)}<span class="mm"><b>${T('အင်တာနက် ပြန်ရပြီ','つながりました','Back online')} ✨</b></span>`;clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('on');setTimeout(()=>{if(!d.classList.contains('on'))d.remove()},500)},1800);return}
+ if(!d){d=document.createElement('div');d.id='owNet';d.setAttribute('role','status');d.addEventListener('click',()=>d.classList.remove('on'));document.body.appendChild(d)}clearTimeout(d._t);
+ d.innerHTML=`${owl('wifi',54)}<span class="mm"><b>${T('အင်တာနက် မရှိပါ','オフラインです','You’re offline')}</b><small>${T('ပြန်ချိတ်မိရင် ဆရာဇီးကွက် ပြောပြမယ်နော်','つながったらお知らせするね','I’ll tell you when you’re back')}</small></span>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')))}catch(e){}}
+addEventListener('offline',()=>owlNet(false));addEventListener('online',()=>owlNet(true));setTimeout(()=>{if(navigator.onLine===false)owlNet(false)},2500);
+const OW_MS=[3,7,14,21,30,50,77,100,150,200,300,365,500,1000];
+function owlStk(tries){tries=tries||0;try{if(!localStorage.getItem('myaing.welcomed'))return;
+ const busy=document.getElementById('splash')||document.querySelector('body > [id$="ov"]')||document.getElementById('news')||S.drawer||(S.view&&S.view!=='main')||document.hidden;
+ if(busy){if(tries<25)setTimeout(()=>owlStk(tries+1),3000);return}
+ const n=studyStreak();if(OW_MS.indexOf(n)<0)return;const k=n+'|'+new Date().toDateString();if(localStorage.getItem('myaing.owstk')===k)return;localStorage.setItem('myaing.owstk',k);owlStkShow(n)}catch(e){}}
+function owlStkShow(n){const o=document.createElement('div');o.id='owstkov';o.setAttribute('role','dialog');
+ o.innerHTML=`<div class="cd">${typeof srConfetti==='function'?srConfetti():''}${owl('trophy',140)}<div class="n">${n}</div><b class="mm" style="font-size:18px;color:#14223D">🔥 ${T(n+' ရက် ဆက်တိုက်!','連続 '+n+' 日！',n+'-day streak!')}</b><span class="mm" style="font-size:13.5px;color:#6B7486;line-height:1.7">${T('ဆရာဇီးကွက် အရမ်း ဂုဏ်ယူပါတယ် — မနက်ဖြန်လည်း လာခဲ့နော် 🦉','ふくろう先生も大感動！明日も待ってるね 🦉','Sensei is so proud — see you tomorrow 🦉')}</span><button type="button" class="mm">${T('ဆက်လေ့လာမယ် 💪','つづける 💪','Keep going 💪')}</button></div>`;
+ o.addEventListener('click',ev=>{if(ev.target.closest('svg.owl'))return;o.classList.remove('on');setTimeout(()=>o.remove(),320)});document.body.appendChild(o);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}}
+setTimeout(owlStk,5000);
+(function(){try{const sp=document.getElementById('splash');if(!sp||sp.querySelector('.spowl'))return;const d=document.documentElement.classList.contains('dodosp'),g=d?sp:sp.querySelector('.lg');if(g)g.insertAdjacentHTML('beforeend','<span class="spowl'+(d?' d':'')+'" aria-hidden="true">'+owl('wave',d?84:76)+'</span>')}catch(e){}})();
+/* v1.0.461 ふくろう先生 says: greetings, cheering and study phrases (JP · မြန်မာ · EN) */
+const OWP={
+ hi:[['ようこそ！','ကြိုဆိုပါတယ် 🙏','Welcome!','wave'],['こんにちは！','မင်္ဂလာပါ 🙏','Hello!','wave'],['おかえり！','ပြန်လာပြီလား၊ ကြိုဆိုပါတယ်','Welcome back!','happy'],['今日もよろしくね！','ဒီနေ့လည်း အတူ လေ့လာကြမယ်နော်','Let’s study together today!','wave']],
+ morning:[['おはよう！','မင်္ဂလာ နံနက်ခင်းပါ ☀️','Good morning!','wave']],
+ night:[['おやすみなさい','ကောင်းသောညပါ၊ အိပ်မက်လှလှ မက်ပါစေ 🌙','Good night!','sleep'],['夜ふかしはダメだよ','ညဉ့်နက်အောင် မနေနဲ့နော်','Don’t stay up too late','sleep']],
+ cheer:[['がんばって！','ကြိုးစားနော် 💪','You can do it!','fight'],['ファイト！','Fighting! 💪','Fighting!','fight'],['できるよ！','လုပ်နိုင်ပါတယ်!','You’ve got this!','happy'],['大丈夫！','ကိစ္စမရှိဘူး၊ အဆင်ပြေမှာပါ','It’s okay!','cheer'],['一緒にがんばろう！','အတူတူ ကြိုးစားကြမယ်!','Let’s do our best together!','fight'],['あきらめないで！','လက်မလျှော့နဲ့နော်!','Don’t give up!','fight'],['あと少し！','နည်းနည်းပဲ လိုတော့တယ်!','Almost there!','cheer'],['一歩ずつ','တစ်လှမ်းချင်း သွားကြမယ်','One step at a time','read'],['毎日コツコツ','နေ့တိုင်း နည်းနည်းချင်း','A little every day','read'],['継続は力なり','ဇွဲရှိရင် အောင်မြင်တယ်','Persistence is power','trophy'],['七転び八起き','ခုနစ်ခါလဲ ရှစ်ခါထ','Fall seven times, rise eight','fight'],['千里の道も一歩から','ခရီးဝေးလည်း တစ်လှမ်းကစ','A long road starts with one step','wave'],['失敗は成功のもと','ရှုံးတာက အောင်ဖို့ အခြေခံ','Failure teaches success','cheer'],['夢は叶う！','အိပ်မက်တွေ အကောင်အထည်ပေါ်မယ်!','Dreams come true!','trophy']],
+ praise:[['すごい！','တော်လိုက်တာ!','Amazing!','happy'],['天才！','ပါရမီရှင်ပဲ!','Genius!','trophy'],['いいね！','ကောင်းတယ်!','Nice!','happy'],['その調子！','ဒီအတိုင်း ဆက်သွား!','Keep it up!','cheer'],['よくできました！','အရမ်းတော်တယ်!','Well done!','trophy'],['完璧！','ပြည့်စုံတယ်!','Perfect!','trophy']],
+ study:[['声に出して読もう','အသံထွက်ပြီး ဖတ်ကြည့်ရအောင်','Read it out loud','read'],['書いて覚えよう','ရေးပြီး မှတ်ရအောင်','Write it to remember','read'],['間違えてもOK！','မှားလည်း ကိစ္စမရှိဘူး!','Mistakes are OK!','cheer'],['復習しよう','ပြန်လှန်လေ့ကျင့်ရအောင်','Let’s review','read'],['今日は5語覚えよう','ဒီနေ့ စကားလုံး ၅ လုံး မှတ်ကြမယ်','Learn 5 words today','read'],['分からない時は辞書で！','မသိရင် အဘိဓာန်မှာ ရှာပါ!','Check the dictionary!','read'],['聞いてまねしよう','နားထောင်ပြီး လိုက်ပြောကြည့်','Listen and repeat','listen'],['質問してもいいよ','မေးချင်တာ မေးလို့ရတယ်နော်','Feel free to ask','wave']],
+ rest:[['ちょっと休憩しよう ☕','ခဏ အနားယူရအောင် ☕','Time for a short break ☕','sleep'],['水を飲もうね 💧','ရေလေး သောက်ဦးနော် 💧','Drink some water 💧','happy'],['目を休めてね 👀','မျက်လုံးကို ခဏ အနားပေးပါ','Rest your eyes','sleep']]};
+const OWS={t:0,last:''};
+function owPick(k){const L=OWP[k]||OWP.cheer;let x;for(let i=0;i<4;i++){x=L[Math.floor(Math.random()*L.length)];if(x[0]!==OWS.last)break}OWS.last=x[0];return x}
+function owTxt(x){return T(x[1],'',x[2])}
+function owlSay(x,o){try{if(typeof x==='string')x=owPick(x);o=o||{};let d=document.getElementById('owSay');
+ if(!d){d=document.createElement('div');d.id='owSay';d.setAttribute('role','status');d.addEventListener('click',ev=>{if(ev.target.closest('svg.owl'))return;d.classList.remove('on')});document.body.appendChild(d)}
+ const sub=owTxt(x);d.innerHTML=`${owl(x[3]||'happy',78)}<span class="bb"><b>${esc(x[0])}</b>${sub?`<small class="mm">${esc(sub)}</small>`:''}</span>`;
+ d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(OWS.t);OWS.t=setTimeout(()=>d.classList.remove('on'),o.ms||3200);
+ if(o.speak){try{speakJa(x[0].replace(/[！!？?☕💧👀]/g,'').trim(),.9)}catch(e){}}}catch(e){}}
+/* tap any owl → he says something (spoken in Japanese) */
+document.addEventListener('click',ev=>{const o=ev.target&&ev.target.closest&&ev.target.closest('svg.owl');if(!o||o.closest('#owSay')||o.closest('#owAns'))return;const h=new Date().getHours();owlSay(owPick(h>=23||h<4?'night':['cheer','study','praise','hi'][Math.floor(Math.random()*4)]),{speak:true})});
+/* welcome once a day on Home */
+function owlWelcome(tries){tries=tries||0;try{if(!localStorage.getItem('myaing.welcomed'))return;const k=new Date().toDateString();if(localStorage.getItem('myaing.owhi')===k)return;
+ const busy=document.getElementById('splash')||document.querySelector('body > [id$="ov"]')||document.getElementById('news')||S.drawer||S.tab!=='home'||(S.view&&S.view!=='main')||document.hidden;
+ if(busy){if(tries<30)setTimeout(()=>owlWelcome(tries+1),2500);return}
+ localStorage.setItem('myaing.owhi',k);const h=new Date().getHours();owlSay(owPick(h>=5&&h<11?'morning':h>=22||h<4?'night':'hi'),{ms:3800})}catch(e){}}
+setTimeout(owlWelcome,3800);
+/* gentle break reminder after ~25 min of active use */
+(function(){let act=0;setInterval(()=>{if(document.hidden)return;act+=60;if(act>=1500){act=0;if(!document.querySelector('body > [id$="ov"]'))owlSay('rest',{ms:4200})}},60000)})();
+
 function owlEmpty(){return `<div class="empty mm" style="display:flex;flex-direction:column;align-items:center;gap:4px">${owl('sad',96)}<b style="font-size:15px;color:#1F3A68">${T('ရှာမတွေ့ပါ','見つかりません','No results')}</b><span style="font-size:12.5px">${T('တခြား စကားလုံးနဲ့ ရှာကြည့်ပါ','別のことばで探してみてね','Try another word')}</span></div>`}
 /* ---------- Tile open / close animation (zoom from tile) ---------- */
 const TA={rect:null,txt:'',tab:''};
@@ -35464,10 +35643,10 @@ function body(){
   const bOn=betaOn();
   let h=`<label class="search${(S.tab==='home'&&!S.q)||bOn?' tm':''}"><span class="sv" style="display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14223D" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>${S.tab==='home'&&!S.q?`<span class="te" aria-hidden="true">${timeIcon()}</span>`:''}${bOn?'<span class="te" aria-hidden="true">🆕</span>':''}<input id="q" aria-label="Search" placeholder="${S.tab==='home'||bOn?'':PHF()[S.tab]}" value="${esc(S.q)}">${S.tab==='home'&&!S.q?`<span class="marq mm" aria-hidden="true">${(()=>{const hm=homeMarq();return `<span style="animation-duration:${Math.max(12,Math.round(hm.replace(/<[^>]*>/g,'').length*0.16))}s">${hm}</span>`})()}</span>`:''}${bOn?`<span class="marq mm" aria-hidden="true" style="right:46px;color:#1E6FD9;font-weight:700"><span style="animation-duration:${Math.max(16,Math.round(betaTxt().length*0.17))}s">${betaTxt()}</span></span><button type="button" class="bx" onpointerdown="event.preventDefault()" onclick="event.preventDefault();event.stopPropagation();betaHide()" aria-label="Hide notice" style="position:absolute;right:8px;top:50%;margin-top:-16px;width:32px;height:32px;border:none;border-radius:16px;background:#EEF1F6;color:#4A5468;font-size:14px;z-index:1">✕</button>`:''}</label>`;
   if(S.tab==='home'&&DODO()){
-    h+=`<div class="list pray">${HOME.map(t=>{const x=HOME_TR[HOME.indexOf(t)];const fx=LC()==='ja'||LC()==='en';return fx&&x?`<button class="mm" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0"><span style="font-size:18px;letter-spacing:.3px">${x[0]}</span><small style="font-size:12.5px;font-weight:600;color:#9A7A3A">${T('',x[1],x[2])}</small></button>`:`<button class="mm">${t}</button>`}).join('')}</div>`;
+    h+=`${q?'':owlHello()}<div class="list pray">${HOME.map(t=>{const x=HOME_TR[HOME.indexOf(t)];const fx=LC()==='ja'||LC()==='en';return fx&&x?`<button class="mm" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0"><span style="font-size:18px;letter-spacing:.3px">${x[0]}</span><small style="font-size:12.5px;font-weight:600;color:#9A7A3A">${T('',x[1],x[2])}</small></button>`:`<button class="mm">${t}</button>`}).join('')}</div>`;
   }else if(S.tab==='home'){
     const r=HOME.filter(t=>!q||t.includes(q));
-    h+=r.length?`${q?'':homeNews()}<div class="list pray">${r.map(t=>{const x=HOME_TR[HOME.indexOf(t)];const fx=LC()==='ja'||LC()==='en';return fx&&x?`<button class="mm" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0"><span style="font-size:18px;letter-spacing:.3px">${x[0]}</span><small style="font-size:12.5px;font-weight:600;color:#9A7A3A">${T('',x[1],x[2])}</small></button>`:`<button class="mm">${t}</button>`}).join('')}${q?'':homeTop()}</div>`:`${owlEmpty()}`;
+    h+=r.length?`${q?'':owlHello()+homeNews()}<div class="list pray">${r.map(t=>{const x=HOME_TR[HOME.indexOf(t)];const fx=LC()==='ja'||LC()==='en';return fx&&x?`<button class="mm" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0"><span style="font-size:18px;letter-spacing:.3px">${x[0]}</span><small style="font-size:12.5px;font-weight:600;color:#9A7A3A">${T('',x[1],x[2])}</small></button>`:`<button class="mm">${t}</button>`}).join('')}${q?'':homeTop()}</div>`:`${owlEmpty()}`;
   }else{
     let r=DATA[S.tab].filter(([,j,k,m])=>!q||(j+k+m+(TILE_JP[j]||[]).join('')+(TILE_EN[j]||'')).toLowerCase().includes(q)).filter(([,j])=>S.tab!=='talk'||q?!(q&&DGRPT[j]):(S.dgrp?DGRP[j]===S.dgrp:!DGRP[j]));if(S.tab==='talk'&&S.dgrp&&!q)h+=`<div style="display:flex;align-items:center;gap:8px;margin:2px 4px 10px"><button data-dgrp="" style="border:none;background:#EEF2FA;color:#1E5BD8;font-weight:800;border-radius:12px;padding:8px 14px;font-size:14px">← ${T('နောက်သို့','戻る','Back')}</button><b style="font-size:16px">🇯🇵 ${T('ဂျပန်・မြန်မာ','日本・ミャンマー','Japan・Myanmar')} 🇲🇲</b></div>`;
     const tileF=([i,j,k,m],n)=>{const t=TONES[n%6];const kk={'ひらがな':'hira','カタカナ':'kata','ローマ字':'roma'}[j];return `<button class="tile"${HUBS[j]?` data-hub="${j}"`:''}${j==='Driving'&&S.tab==='words'?' data-pro="Driving"':''} data-say="${esc({'ひらがな':'ひらがな','カタカナ':'カタカナ','ローマ字':'ローマじ','JLPT':'ジェイエルピーティー'}[j]||(TILE_JP[j]?(TILE_JP[j][1]||TILE_JP[j][0]):(k||j)))}" style="--i:${Math.min(n,14)};--r:${Math.min(Math.floor(n/3),6)};--c:${n%3};--tc:${t[1]};--ic:${ICC(S.tab,j)||t[1]}"${j==='TextMe'?' data-a="chats"':''}${j==='五十音'?' data-a="goju"':''}${j==='名前'?' data-a="names"':''}${j==='誕生日'?' data-a="bday"':''}${j==='給与明細'?' data-a="kyuyo"':''}${j==='わたし・あなた'?' data-a="nin"':''}${j==='言い方いろいろ'?' data-a="ik"':''}${j==='スマホ設定'?' data-a="sset"':''}${j==='Kaigo'?' data-a="kaigo"':''}${j==='Hotel'?' data-a="hotel"':''}${j==='BJT'?' data-a="bjt"':''}${j==='Mistakes'?' data-a="mch"':''}${j==='N3Kanji'?' data-a="n3k"':''}${S.tab==='words'&&XPT[j]?` data-xp="${XPT[j]}"`:''}${j==='活用'?' data-a="katsu"':''}${j==='歌'?' data-a="uta"':''}${j==='漢字'&&S.tab==='words'?' data-a="kall"':''}${j==='PDF'?' data-a="pdf"':''}${j==='過去問'?' data-a="kako"':''}${j==='助詞'?' data-a="joshi"':''}${j==='文法'&&S.tab==='words'?' data-a="gram"':''}${j==='ゲーム'?' data-a="kgame"':''}${S.tab==='words'&&TOPICS[j]?` data-topic="${j}"`:''}${S.tab==='talk'?` data-dlg="${j}"`:''}${S.tab==='practice'?` data-pro="${j}"`:''}${j==='JLPT'?' data-jhub="1"':''}${j.startsWith('JLPT N')?` data-jl="${j.slice(-1)}"`:''}${kk?` data-k="${kk}"`:''}><span class="ic" style="background:${t[0]};color:${t[1]}">${FLI(S.tab,j)||(DODO()?TKI(i,j):i)}</span><span class="jp"${j==='辞書'?' style="font-size:15px;white-space:nowrap;letter-spacing:-.2px"':''}${j!=='辞書'&&TILE_JP[j]&&TILE_JP[j][0].length>=7&&/[^\x00-\x7f]/.test(TILE_JP[j][0])?` style="font-size:${TILE_JP[j][0].length>=8?12:13.5}px;letter-spacing:-.4px;white-space:nowrap"`:''}>${TILE_JP[j]?TILE_JP[j][0]:j}</span><span class="kana">${S.furi?(TILE_JP[j]?TILE_JP[j][1]:k):''}</span>${BETA_T.has(j)?'<span class="mmt"><b class="betab">Beta</b></span>':`<span class="mmt mm">${tileSub(j,m)}</span>`}${(S.tab==='practice'||j==='Driving')&&!PRO_OK&&!BETA_T.has(j)&&j!=='MYAING'&&j!=='Note'&&j!=='Study Room'&&j!=='JLPT Game'&&j!=='Star'?'<span class="crown">👑</span>':''}${THD()?thTile():''}</button>`};
@@ -37646,7 +37825,7 @@ function kwAv(L,id,sz){const w=L.who[id];return `<span style="display:flex;flex-
 function kwqOrd(n,i,len){const a=[...Array(len).keys()];let x=n*131+i*17+7;for(let k=len-1;k>0;k--){x=(x*9301+49297)%233280;const r=Math.floor(x/233280*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a}
 function kwqKeep(fn){const m=document.querySelector('main'),y=m?m.scrollTop:0;fn();render();const m2=document.querySelector('main');if(m2)m2.scrollTop=y}
 function kwqAns(n,i,j){S.kwqa=S.kwqa||{};const k=n+'_'+i;if(S.kwqa[k]!=null)return;const L=N5LS.find(x=>x.n===n);if(!L)return;const q=L.q[i];S.kwqa[k]=j;
-  try{kwBlip(j===0);kwVib(j===0?8:[30,40,30])}catch(e){}
+  try{kwBlip(j===0);kwVib(j===0?8:[30,40,30]);owlAns(j===0)}catch(e){}
   const all=L.q.every((_,ii)=>S.kwqa[n+'_'+ii]!=null);if(all){const sc=L.q.filter((_,ii)=>S.kwqa[n+'_'+ii]===0).length,b=lsJ('myaing.kwqbest',{})||{};if((+b[n]||0)<sc){b[n]=sc;lsS('myaing.kwqbest',b)}if(sc===L.q.length){try{playChime()}catch(e){}}}
   kwqKeep(()=>{});if(j===0){try{speakJa(q[0]==='P'?q[1].replace('（　）',q[2][0]):q[2][0],.9)}catch(e){}}}
 function kwqReset(n){S.kwqa=S.kwqa||{};S.kwqt=S.kwqt||{};Object.keys(S.kwqa).forEach(k=>{if(k.startsWith(n+'_'))delete S.kwqa[k]});Object.keys(S.kwqt).forEach(k=>{if(k.startsWith(n+'_'))delete S.kwqt[k]});render();const m=document.querySelector('main');if(m)m.scrollTop=0}
@@ -43533,10 +43712,10 @@ function g3Title(k,n){const R=GL()===2?['1〜36','37〜72','73〜110']:['1〜38'
 function g3Open(k,n){S.g3q={k,n,Q:g3Set(k,n),i:0,ans:{},inp:''};S.g3m='q';render();const m=document.querySelector('main');if(m)m.scrollTop=0}
 function g3Pick(j){const z=S.g3q;if(!z||z.ans[z.i]!=null)return;const q=z.Q[z.i];let ok;
   if(q.t==='c')ok=q.opt[j]===q.it.a;else if(q.t==='k')ok=q.opt[j]===q.x[1];else if(q.t==='o')ok=q.o.opt[j]===q.o.star;
-  z.ans[z.i]={j,ok};try{kwBlip(ok);kwVib(ok?8:[30,40,30])}catch(e){}if(q.t!=='k'){try{speakJa(q.it.s,.9)}catch(e){}}g3Keep()}
+  z.ans[z.i]={j,ok};try{kwBlip(ok);kwVib(ok?8:[30,40,30]);owlAns(ok)}catch(e){}if(q.t!=='k'){try{speakJa(q.it.s,.9)}catch(e){}}g3Keep()}
 function g3Norm(s){return (s||'').replace(/[\s　。、！？!?]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
 function g3Kana(it,a){const mk=xfMk(it.s);let r=a;if(mk){const mp={};mk.split('·').forEach(t=>{t.replace(/\[([^\]]+)\]\{([^}]+)\}/g,(m,x,y)=>{mp[x]=y}).replace(/([㐀-鿿々]+)\{([^}]+)\}/g,(m,x,y)=>{mp[x]=y})});Object.keys(mp).sort((a,b)=>b.length-a.length).forEach(k=>{r=r.split(k).join(mp[k])})}return r}
-function g3Dict(){const z=S.g3q;if(!z||z.ans[z.i]!=null)return;const el=document.getElementById('g3in'),v=el?el.value:'';const q=z.Q[z.i];const ok=[q.it.a,g3Kana(q.it,q.it.a)].some(a=>g3Norm(a)===g3Norm(v))&&g3Norm(v)!=='';z.ans[z.i]={v,ok};try{kwBlip(ok);kwVib(ok?8:[30,40,30])}catch(e){}g3Keep()}
+function g3Dict(){const z=S.g3q;if(!z||z.ans[z.i]!=null)return;const el=document.getElementById('g3in'),v=el?el.value:'';const q=z.Q[z.i];const ok=[q.it.a,g3Kana(q.it,q.it.a)].some(a=>g3Norm(a)===g3Norm(v))&&g3Norm(v)!=='';z.ans[z.i]={v,ok};try{kwBlip(ok);kwVib(ok?8:[30,40,30]);owlAns(ok)}catch(e){}g3Keep()}
 function g3Keep(){const m=document.querySelector('main'),y=m?m.scrollTop:0;render();const m2=document.querySelector('main');if(m2)m2.scrollTop=y}
 function g3Next(d){const z=S.g3q;if(!z)return;z.i=Math.max(0,Math.min(z.Q.length,z.i+d));if(z.i>=z.Q.length){const sc=Object.values(z.ans).filter(a=>a.ok).length,b=g3Best(),key=g3Key(z.k,z.n);if((+b[key]||0)<sc){b[key]=sc;lsS(GL()===2?'myaing.g2best':'myaing.g3best',b)}if(sc>=Math.ceil(z.Q.length*.6)){try{starEarn('mondai')}catch(e){}}try{playChime()}catch(e){}}render();const m=document.querySelector('main');if(m)m.scrollTop=0;
   const nq=z.Q[z.i];if(nq&&nq.t==='d')setTimeout(()=>{try{speakJa(nq.it.s,.85)}catch(e){}},250)}
@@ -44811,7 +44990,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.457',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.461',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -46213,7 +46392,7 @@ function kgGo(o){try{document.querySelectorAll('#app audio').forEach(a=>a.pause(
 function kgBack(){const o=S.kgo||{m:'home'};if(o.back&&o.m!=='home'){kgGo(o.back);return true}if(S.kgRet&&(o.m==='home'||o.m==='pg'||o.m==='ch')){const v=S.kgRet;S.kgRet=null;S.view=v;render();try{const m=document.getElementById('jm');if(m&&S.n3y!=null)m.scrollTop=S.n3y}catch(e){}return true}if(o.m==='home')return false;if(o.m==='qq'){kgGo({m:'q'});return true}kgGo({m:'home'});return true}
 function kgLang(l){S.kgl=l;try{localStorage.setItem('myaing.kgl',l)}catch(e){}const m=document.getElementById('pm'),y=m?m.scrollTop:0;render();const n=document.getElementById('pm');if(n)n.scrollTop=y}
 function kgFuri(){S.furi=!S.furi;const m=document.getElementById('pm'),y=m?m.scrollTop:0;render();const n=document.getElementById('pm');if(n)n.scrollTop=y}
-function kgAns(i){const o=S.kgo;if(o.sel!=null)return;o.sel=i;const q=KG.q[o.s].q[o.i];try{const k='myaing.kgq';const R=JSON.parse(localStorage.getItem(k)||'{}');R[q.n]=i===q.a?1:0;localStorage.setItem(k,JSON.stringify(R))}catch(e){}try{if(navigator.vibrate)navigator.vibrate(i===q.a?20:[40,60,40])}catch(e){}const m=document.getElementById('pm'),y=m?m.scrollTop:0;render();const n=document.getElementById('pm');if(n)n.scrollTop=y}
+function kgAns(i){const o=S.kgo;if(o.sel!=null)return;o.sel=i;const q=KG.q[o.s].q[o.i];try{const k='myaing.kgq';const R=JSON.parse(localStorage.getItem(k)||'{}');R[q.n]=i===q.a?1:0;localStorage.setItem(k,JSON.stringify(R))}catch(e){}try{if(navigator.vibrate)navigator.vibrate(i===q.a?20:[40,60,40]);owlAns(i===q.a)}catch(e){}const m=document.getElementById('pm'),y=m?m.scrollTop:0;render();const n=document.getElementById('pm');if(n)n.scrollTop=y}
 function renderKaigo(){
  {const b=kgBk();if(SBC[b]&&KGD[b]&&!KGD[b].err&&KGD[b].th){renderSB();return}}
  if(!S.kgl){try{S.kgl=localStorage.getItem('myaing.kgl')||'b'}catch(e){S.kgl='b'}}
@@ -46222,7 +46401,7 @@ function renderKaigo(){
  const chip=(on,txt,js)=>`<button onclick="${js}" class="dlchip" style="border-color:${on?'var(--navy)':'#D5DCE8'};background:${on?'var(--navy)':'#fff'};color:${on?'#fff':'var(--navy)'}">${on?'✓ ':''}${txt}</button>`;
  const box=(inner,ex)=>`<div style="background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 3px 10px rgba(20,34,61,.05);${ex||''}">${inner}</div>`;
  const credit=`<div style="text-align:center;font-size:12px;color:#8A93A5;line-height:1.8;padding:14px 8px 4px">${esc(KGD[kgBk()]&&KGD[kgBk()].cr||'')}</div>`;
- if(!KG){kgLoad();document.getElementById('app').innerHTML=`${head(T(...B.t),'')}<main id="pm"><div class="empty mm" style="padding-top:90px;text-align:center;font-size:15px;color:#6B7486">⏳ ${T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div></main>`;return}
+ if(!KG){kgLoad();document.getElementById('app').innerHTML=`${head(T(...B.t),'')}<main id="pm"><div class="empty mm" style="padding-top:90px;text-align:center;font-size:15px;color:#6B7486">${owlLoad()}</div></main>`;return}
  if(KG.err&&!KG.g.length){document.getElementById('app').innerHTML=`${head(T(...B.t),'')}<main id="pm"><div class="empty mm" style="padding-top:90px;text-align:center">${T('အင်တာနက် ချိတ်ပြီး ပြန်ဖွင့်ပါ','ネットにつないで、もう一度開いてください','Connect to the internet and open again')}</div></main>`;delete KGD[BK];KG=null;return}
  const nCh=KG.g.reduce((a,p)=>a+p.c.length,0),nW=KG.v.reduce((a,g)=>a+g.w.length,0),nQ=KG.q.reduce((a,g)=>a+g.q.length,0);
  let body='',title=T(...B.t),sub=T(...B.s);
@@ -46244,7 +46423,7 @@ function renderKaigo(){
   const all=[];KG.g.forEach((pp,a)=>pp.c.forEach((cc,b)=>all.push([a,b,cc.t[1]])));const k=all.findIndex(x=>x[0]===o.p&&x[1]===o.c),pv=all[k-1],nx=all[k+1];
   const nav=`<div style="display:flex;gap:8px;margin-top:14px">${pv?`<button onclick="kgGo({m:'ch',p:${pv[0]},c:${pv[1]}})" style="flex:1;min-height:56px;border-radius:16px;border:1.5px solid #D5DCE8;background:#fff;color:#14223D;font-weight:800;font-size:13.5px;padding:6px 10px;text-align:left">‹ ${esc(pv[2])}</button>`:'<span style="flex:1"></span>'}${nx?`<button onclick="kgGo({m:'ch',p:${nx[0]},c:${nx[1]}})" style="flex:1;min-height:56px;border-radius:16px;border:none;background:var(--navy);color:#fff;font-weight:800;font-size:13.5px;padding:6px 10px;text-align:right">${esc(nx[2])} ›</button>`:'<span style="flex:1"></span>'}</div>`;
   const AU=(c.au||[]).filter(k=>KG.au&&KG.au[k]).map(k=>{const A=KG.au[k],nm={'11':'第1部 セクション1','12':'第1部 セクション2','13':'第1部 セクション3','21':'第2部 セクション1','22':'第2部 セクション2','23':'第2部 セクション3'}[k]||k;return box(`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:20px">🎧</span><b style="font-size:15px;color:#14223D">${nm}</b><small style="color:#8A93A5">${Math.round(A.d/60)}${T(' မိနစ်','分',' min')}</small></div><audio id="kgA_${k}" controls preload="none" src="${A.f}" style="width:100%;height:40px"></audio><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${A.q.map((q,i)=>`<button data-kgq="${k}_${i}" onclick="kgAudio('${k}',${i})" class="kgqb" style="min-width:44px;min-height:40px;border-radius:12px;border:1.5px solid #D5DCE8;background:#fff;color:#14223D;font-weight:800;font-size:13.5px;padding:0 10px">▶ ${q[0]==='練習'?'練習':q[0]+'番'}</button>`).join('')}</div>`,'margin-bottom:10px')}).join('');
-  body=(BK==='kaigo'?tools(true):B.furi?tools(false):'')+`<div style="margin:2px 4px 12px"><div style="font-size:12px;font-weight:800;letter-spacing:2px;color:var(--navy)">${HT?'':'PART '+(o.p+1)+' · '}CHAPTER ${o.c+1}</div><b style="display:block;font-size:21px;line-height:1.5;color:#14223D;margin-top:2px">${esc(c.t[1])}</b><div class="mm" style="font-size:14px;color:#4A5468;line-height:1.7">${esc(c.t[0])}</div></div>`+(AU?'<style>.kgqb.on{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}</style>'+AU:'')+(pages||(LD?`<div class="mm" style="text-align:center;padding:60px 0;color:#6B7486;font-size:15px">⏳ ${T('ပုံတွေ ဖွင့်နေပါတယ်…','画像を読み込み中…','Loading pages…')}</div>`:''))+nav+credit;
+  body=(BK==='kaigo'?tools(true):B.furi?tools(false):'')+`<div style="margin:2px 4px 12px"><div style="font-size:12px;font-weight:800;letter-spacing:2px;color:var(--navy)">${HT?'':'PART '+(o.p+1)+' · '}CHAPTER ${o.c+1}</div><b style="display:block;font-size:21px;line-height:1.5;color:#14223D;margin-top:2px">${esc(c.t[1])}</b><div class="mm" style="font-size:14px;color:#4A5468;line-height:1.7">${esc(c.t[0])}</div></div>`+(AU?'<style>.kgqb.on{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}</style>'+AU:'')+(pages||(LD?`<div class="mm" style="text-align:center;padding:60px 0;color:#6B7486;font-size:15px">${owlLoad(T('ပုံတွေ ဖွင့်နေပါတယ်','画像を読み込み中','Loading pages'))}</div>`:''))+nav+credit;
  }
  else if(o.m==='v'){
   const g=KG.v[o.g||0];title=T('စကားလုံး','ことば','Words');sub=`${nW}${T(' လုံး','語',' words')}`;
@@ -46273,7 +46452,7 @@ const N3SC=[['ABC空港で','飛行機の中で（1）','飛行機の中で（2�
 function n3dLoad(){if(N3D||N3D_L)return;N3D_L=true;fetch('n3kd.json').then(r=>r.ok?r.json():null).then(d=>{N3D=d||{};N3D_L=false;if(S.view==='jlpt')n3dRe()}).catch(()=>{N3D_L=false})}
 function n3dA(){try{return JSON.parse(localStorage.getItem('myaing.n3d')||'{}')}catch(e){return {}}}
 function n3dRe(){const m=document.getElementById('jm'),y=m?m.scrollTop:0,wy=window.scrollY;render();const n=document.getElementById('jm');if(n)n.scrollTop=y;try{window.scrollTo(0,wy)}catch(e){}}
-function n3dAns(k,i,j){const A=n3dA();A[k]=A[k]||{};if(A[k][i]!=null)return;A[k][i]=j;try{localStorage.setItem('myaing.n3d',JSON.stringify(A))}catch(e){}const q=N3D&&N3D[k]&&N3D[k][i];try{if(navigator.vibrate)navigator.vibrate(q&&q.a===j?20:[40,60,40])}catch(e){}n3dRe()}
+function n3dAns(k,i,j){const A=n3dA();A[k]=A[k]||{};if(A[k][i]!=null)return;A[k][i]=j;try{localStorage.setItem('myaing.n3d',JSON.stringify(A))}catch(e){}const q=N3D&&N3D[k]&&N3D[k][i];try{if(navigator.vibrate)navigator.vibrate(q&&q.a===j?20:[40,60,40]);if(q)owlAns(q.a===j)}catch(e){}n3dRe()}
 function n3dReset(k){const A=n3dA();delete A[k];try{localStorage.setItem('myaing.n3d',JSON.stringify(A))}catch(e){}n3dRe()}
 function n3dTog(){S.n3o=!S.n3o;n3dRe()}
 function n3dOpen(p,c){const m=document.getElementById('jm');S.n3y=m?m.scrollTop:0;S.kgRet=S.view;S.view='kaigo';S.kgb='n3k';S.drawer=false;kgLoad();S.kgo={m:c==null?'home':'ch',p:p||0,c:c||0};render();try{const n=document.getElementById('pm');if(n)n.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
@@ -46285,7 +46464,7 @@ function n3dBody(c){if(!ISKG())return '';const u=Math.floor((S.kl||0)/5),sc=(S.k
 <div style="display:flex;gap:8px">${btn('📖',T('စာအုပ် ဖတ်မယ်','本を読む','Read pages'),`n3dOpen(${u+1},${sc})`)}${btn('✍️',T('ドリル '+(Q?`${done}/${Q.length}`:'15'),'ドリル '+(Q?`${done}/${Q.length}`:'15'),'Drill '+(Q?`${done}/${Q.length}`:'15')),'n3dTog()')}</div>
 ${sc===4?`<div style="display:flex;gap:8px">${btn('📝',T('まとめ問題 A・B','まとめ問題 A・B','Review A/B'),`n3dOpen(${u+1},5)`)}${btn('🔑',T('အဖြေ (別冊)','解答（別冊）','Answers'),'n3dOpen(13,0)')}</div>`:''}`;
   if(S.n3o){
-    if(!Q)h+=`<div class="mm" style="text-align:center;padding:16px;color:#6B7486">⏳ ${T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`;
+    if(!Q)h+=`<div class="mm" style="text-align:center;padding:16px;color:#6B7486">${owlLoad()}</div>`;
     else{const SEC={A:['ဖတ်ပုံ မှန်တာ ရွေးပါ','正しい読みをえらんでください。'],B:['ခန်းဂျီး မှန်တာ ရွေးပါ','正しい漢字をえらんでください。'],C:['မှန်တာ ရွေးပါ (ဖတ်ပုံ ပြပါမယ်)','正しいほうをえらんでください。']};let last='';
       h+=`<div style="display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0"><b class="mm" style="font-size:14px;color:${done===Q.length?'#0F6B5C':'#1F3A68'}">${done===Q.length?'🎉 ':''}${T('မှန်','正解','Correct')} ${ok} / ${Q.length}</b>${done?`<button onclick="n3dReset('${k}')" class="mm" style="border:none;background:#F1F4F9;border-radius:12px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700;color:#4A5468">↺ ${T('ပြန်ဖြေမယ်','やり直す','Reset')}</button>`:''}</div>`;
       Q.forEach((q,i)=>{if(q.t!==last){last=q.t;h+=`<div style="margin-top:4px;display:flex;align-items:center;gap:8px"><b style="flex:none;background:#14223D;color:#fff;border-radius:8px;padding:2px 9px;font-size:13px">ドリル ${q.t}</b><span style="font-size:13px;font-weight:700;color:#14223D">${SEC[q.t][1]}</span></div><div class="mm" style="font-size:12.5px;color:#6B7486;margin-top:-6px">${SEC[q.t][0]}</div>`}
@@ -46349,7 +46528,7 @@ ${TH.cover?`<div style="flex:none;width:100px;transform:rotate(5deg);margin-top:
   const pv=i>0,nx=i<F.length-1;
   html=pageHead(esc(typeof f.n==='number'?'p.'+f.n:f.n),sub)+`<main id="pm">${css}<div style="display:flex;flex-direction:column;gap:10px;padding-bottom:16px">
 <div style="display:flex;align-items:center;gap:8px"><button onclick="kgGo(${isU?`{m:'u',u:${f.p-1}}`:`{m:'home'}`})" style="flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid #D5DCE8;background:#fff;color:#14223D;font-weight:800;font-size:13px">☰ ${T('မာတိကာ','目次','Contents')}</button><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><div style="height:6px;border-radius:3px;background:#E6EAF1;overflow:hidden"><i style="display:block;height:100%;width:${Math.round((i+1)*100/F.length)}%;background:${uc}"></i></div><small style="font-size:11px;color:#8A93A5;font-weight:800;text-align:right">${i+1} / ${F.length}</small></div></div>
-<div id="n3pg" class="n3pgw" style="--dx:${(S.n3dir||0)*40}px;background:#fff;border-radius:14px;box-shadow:0 10px 28px -14px rgba(20,34,61,.45),0 0 0 1px #EEF1F6;overflow:hidden;position:relative;aspect-ratio:${C.ar}">${src?`<img src="${src}" alt="" onclick="kgZoom(this.src)" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div class="mm" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#6B7486;font-size:14px"><span style="font-size:30px">⏳</span>${T('စာမျက်နှာ ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`}<span style="position:absolute;left:8px;top:8px;background:${uc};color:#fff;font-size:11px;font-weight:900;border-radius:9px;padding:3px 8px;opacity:.92">${esc(typeof f.n==='number'?'p.'+f.n:f.n)}</span></div>
+<div id="n3pg" class="n3pgw" style="--dx:${(S.n3dir||0)*40}px;background:#fff;border-radius:14px;box-shadow:0 10px 28px -14px rgba(20,34,61,.45),0 0 0 1px #EEF1F6;overflow:hidden;position:relative;aspect-ratio:${C.ar}">${src?`<img src="${src}" alt="" onclick="kgZoom(this.src)" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div class="mm" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#6B7486;font-size:14px">${owlLoad(T('စာမျက်နှာ ဖွင့်နေပါတယ်','読み込み中','Loading'))}</div>`}<span style="position:absolute;left:8px;top:8px;background:${uc};color:#fff;font-size:11px;font-weight:900;border-radius:9px;padding:3px 8px;opacity:.92">${esc(typeof f.n==='number'?'p.'+f.n:f.n)}</span></div>
 <div class="mm" style="text-align:center;font-size:12px;color:#8A93A5">👆 ${T('ဘေးတိုက် ပွတ်ဆွဲ · နှိပ်ရင် ချဲ့ကြည့်','左右にスワイプ · タップで拡大','Swipe · tap to zoom')}</div>
 <div style="display:flex;gap:8px"><button ${pv?`onclick="n3Go(${i-1},-1)"`:'disabled'} style="flex:1;min-height:54px;border-radius:16px;border:1.5px solid #D5DCE8;background:#fff;color:#14223D;font-weight:900;font-size:15px;opacity:${pv?1:.4}">‹ ${T('ရှေ့','前','Prev')}</button><button ${nx?`onclick="n3Go(${i+1},1)"`:'disabled'} style="flex:1.4;min-height:54px;border-radius:16px;border:none;background:${uc};color:#fff;font-weight:900;font-size:15px;opacity:${nx?1:.4}">${T('နောက်','次','Next')} ›</button></div>
 ${isU&&C.hasD(f.c,f.p-1)&&ISKG()?`<button onclick="${C.lf}(${f.p-1},${f.c})" style="min-height:48px;border-radius:16px;border:none;background:color-mix(in srgb,${uc} 12%,#fff);color:${uc};font-weight:900;font-size:14px">✍️ <span class="mm">${T('ဒီခန်းရဲ့ ドリル ကို app ထဲမှာ ဖြေမယ်','この場面のドリルを解く','Do this drill in the app')}</span></button>`:''}</div></main>`;
@@ -46375,7 +46554,7 @@ let N2D=null,N2D_L=false;
 function n2dLoad(){if(N2D||N2D_L)return;N2D_L=true;fetch('n2kd.json').then(r=>r.ok?r.json():null).then(d=>{N2D=d||{};N2D_L=false;if(S.view==='jlpt')n2dRe()}).catch(()=>{N2D_L=false})}
 function n2dA(){try{return JSON.parse(localStorage.getItem('myaing.n2d')||'{}')}catch(e){return {}}}
 function n2dRe(){const m=document.getElementById('jm'),y=m?m.scrollTop:0,wy=window.scrollY;render();const n=document.getElementById('jm');if(n)n.scrollTop=y;try{window.scrollTo(0,wy)}catch(e){}}
-function n2dSet(k,i,v,ok){const A=n2dA();A[k]=A[k]||{};if(A[k][i]!=null)return;A[k][i]=v;try{localStorage.setItem('myaing.n2d',JSON.stringify(A))}catch(e){}try{if(navigator.vibrate&&ok!=null)navigator.vibrate(ok?20:[40,60,40])}catch(e){}n2dRe()}
+function n2dSet(k,i,v,ok){const A=n2dA();A[k]=A[k]||{};if(A[k][i]!=null)return;A[k][i]=v;try{localStorage.setItem('myaing.n2d',JSON.stringify(A))}catch(e){}try{if(navigator.vibrate&&ok!=null)navigator.vibrate(ok?20:[40,60,40]);if(ok!=null)owlAns(ok)}catch(e){}n2dRe()}
 function n2dAns(k,i,j){const q=N2D&&N2D[k]&&N2D[k][i];n2dSet(k,i,j,q?q.a===j:null)}
 function n2dX(k,i,b,j){const q=N2D&&N2D[k]&&N2D[k][i];n2dSet(k,i+'.'+b,j,q?q.b[j]===q.x[b].h:null)}
 function n2dW(k,i){n2dSet(k,i,1,null)}
@@ -46394,7 +46573,7 @@ function n2dBody(c){if(!ISKG())return '';const kl=S.kl||0,w=Math.floor(kl/7),d=k
 <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:42px;height:42px;border-radius:12px;background:#C62828;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px">総</span><div style="min-width:0;flex:1"><div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#8A93A5">日本語総まとめ N2 漢字 · 第${w+1}週 ${N2WK[w]}</div><b style="display:block;font-size:16px;color:#14223D">${sub}</b></div><small style="flex:none;font-size:11px;font-weight:800;color:#8A93A5;background:#F1F4F9;border-radius:8px;padding:2px 8px">p.${p0}–${p1}</small></div>
 <div style="display:flex;gap:8px">${btn('📖',T('စာအုပ် ဖတ်မယ်','本を読む','Read pages'),`sbOpen('n2k',${w+1},${d})`)}${btn('✍️',(d<6?'練習 ':'実戦問題 ')+(Q?`${done}/${tot}`:''),'n2dTog()')}</div>`;
  if(S.n2o){
-  if(!Q)h+=`<div class="mm" style="text-align:center;padding:16px;color:#6B7486">⏳ ${T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`;
+  if(!Q)h+=`<div class="mm" style="text-align:center;padding:16px;color:#6B7486">${owlLoad()}</div>`;
   else{
    h+=`<div style="display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0"><b class="mm" style="font-size:14px;color:${done===tot?'#0F6B5C':'#1F3A68'}">${done===tot?'🎉 ':''}${T('မှန်','正解','Correct')} ${ok} / ${scored}</b>${done?`<button onclick="n2dReset('${k}')" class="mm" style="border:none;background:#F1F4F9;border-radius:12px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700;color:#4A5468">↺ ${T('ပြန်ဖြေမယ်','やり直す','Reset')}</button>`:''}</div>`;
    const col=(a,q,j)=>a==null?['#D5DCE8','#fff']:j===q?['#0F9D58','#E6F7EE']:a===j?['#D93A2E','#FDECEA']:['#D5DCE8','#fff'];
@@ -46434,7 +46613,7 @@ let RK_L=false;
 function rkLoad(){if(KGD.n2r||RK_L)return;RK_L=true;fetch('n2r.json').then(r=>r.ok?r.json():null).then(d=>{RK_L=false;if(d)KGD.n2r=d;if(S.view==='jlpt')n2dRe()}).catch(()=>{RK_L=false})}
 function rkImg(ck){const k='n2r'+ck;if(KGI[k]||KGI_L[k])return;KGI_L[k]=1;fetch('n2r'+ck+'.json').then(r=>r.ok?r.json():{}).then(d=>{KGI[k]=d||{};KGI_L[k]=0;if(S.view==='jlpt'&&S.jtab==='reading')n2dRe()}).catch(()=>{KGI_L[k]=0})}
 function rkA(){try{return JSON.parse(localStorage.getItem('myaing.n2ra')||'{}')}catch(e){return {}}}
-function rkAns(id,i,j){const D=rkD();if(!D)return;const q=D.q.find(x=>x.id===id);if(!q)return;const A=rkA();A[id]=A[id]||{};if(A[id][i]!=null)return;A[id][i]=j;try{localStorage.setItem('myaing.n2ra',JSON.stringify(A))}catch(e){}try{if(navigator.vibrate)navigator.vibrate(q.a[i]===j+1?20:[40,60,40])}catch(e){}n2dRe()}
+function rkAns(id,i,j){const D=rkD();if(!D)return;const q=D.q.find(x=>x.id===id);if(!q)return;const A=rkA();A[id]=A[id]||{};if(A[id][i]!=null)return;A[id][i]=j;try{localStorage.setItem('myaing.n2ra',JSON.stringify(A))}catch(e){}try{if(navigator.vibrate)navigator.vibrate(q.a[i]===j+1?20:[40,60,40]);owlAns(q.a[i]===j+1)}catch(e){}n2dRe()}
 function rkReset(id){const A=rkA();delete A[id];try{localStorage.setItem('myaing.n2ra',JSON.stringify(A))}catch(e){}n2dRe()}
 function rkSec(k){S.rks=k;S.rko=null;n2dRe();try{const ch=document.querySelector('[data-rks="'+k+'"]');if(ch&&ch.parentNode){const p=ch.parentNode;p.scrollLeft=ch.offsetLeft-(p.clientWidth-ch.offsetWidth)/2}}catch(e){}}
 function rkPart(gi){const D=rkD();if(!D)return;const q=D.q.find(x=>x.s[0]===gi);if(q)rkSec(q.s.join('-'))}
@@ -46442,7 +46621,7 @@ function rkTog(id){S.rko=S.rko===id?null:id;n2dRe();if(S.rko){try{const e=docume
 function rkPg(lab){const m=document.getElementById('jm');S.n3y=m?m.scrollTop:0;S.kgRet=S.view;S.view='kaigo';S.kgb='n2r';S.drawer=false;kgLoad();const F=KGD.n2r?n3Flat():[];const i=F.findIndex(f=>String(f.n)===String(lab));S.kgo=i<0?{m:'home'}:{m:'pg',i};render();try{const n=document.getElementById('pm');if(n)n.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
 function n2rLesson(k,ci){S.kgRet=null;S.view='jlpt';S.jl=2;S.jtab='reading';S.rks=(k+1)+'-'+ci;S.rko=null;render();try{const m=document.getElementById('jm');if(m)m.scrollTop=0}catch(e){}}
 function srkBody(c){rkLoad();const D=rkD();
- if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">⏳ ${T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`;
+ if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
  const A=rkA();let tot=0,done=0,ok=0;D.q.forEach(q=>q.a.forEach((a,i)=>{tot++;const v=(A[q.id]||{})[i];if(v!=null){done++;if(v+1===a)ok++}}));
  const pct=Math.round(done*100/tot);
  const secs=[];D.q.forEach(q=>{const k=q.s.join('-');if(!secs.includes(k))secs.push(k)});
@@ -46469,7 +46648,7 @@ function srkBody(c){rkLoad();const D=rkD();
   if(open){
    h+=`<div style="padding:0 10px 12px;display:flex;flex-direction:column;gap:10px">`;
    q.pg.forEach(lab=>{const ck=D.ck[String(lab)];rkImg(ck);const IM=KGI['n2r'+ck],src=IM&&IM[String(lab)]&&IM[String(lab)][0];
-    h+=`<div style="position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #EEF1F6,0 8px 20px -14px rgba(20,34,61,.5);background:#fff;aspect-ratio:1000/1391">${src?`<img src="${src}" alt="" onclick="kgZoom(this.src)" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div class="mm" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6B7486;font-size:14px">⏳ ${T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`}<span style="position:absolute;right:8px;bottom:8px;background:${kc};color:#fff;font-size:11px;font-weight:900;border-radius:9px;padding:3px 8px;opacity:.92">p.${lab}</span></div>`});
+    h+=`<div style="position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #EEF1F6,0 8px 20px -14px rgba(20,34,61,.5);background:#fff;aspect-ratio:1000/1391">${src?`<img src="${src}" alt="" onclick="kgZoom(this.src)" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div class="mm" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6B7486;font-size:14px">${owlLoad()}</div>`}<span style="position:absolute;right:8px;bottom:8px;background:${kc};color:#fff;font-size:11px;font-weight:900;border-radius:9px;padding:3px 8px;opacity:.92">p.${lab}</span></div>`});
    h+=`<div class="mm" style="text-align:center;font-size:12px;color:#8A93A5;margin-top:-4px">👆 ${T('စာမျက်နှာကို နှိပ်ရင် ချဲ့ကြည့်လို့ရ','タップで拡大','Tap page to zoom')}</div>`;
    h+=`<div style="background:#F7F9FC;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:12px"><b class="mm" style="font-size:13.5px;color:#14223D">✍️ ${T('အဖြေ ရွေးပါ','答えを選びましょう','Choose your answer')}</b>`;
    q.a.forEach((ans,i)=>{const v=a[i],lb=kind==='問題'?'['+(mn+i+1)+']':q.a.length>1?'問'+(i+1):'問い';
@@ -46503,7 +46682,7 @@ function lkRate(id,r){S.lkr=r;const a=LKAU.el;if(a)a.playbackRate=r;document.que
 function lkPg(lab){lkStop();const m=document.getElementById('jm');S.n3y=m?m.scrollTop:0;S.kgRet=S.view;S.view='kaigo';S.kgb='n2l';S.drawer=false;kgLoad();const F=KGD.n2l?n3Flat():[];const i=F.findIndex(f=>String(f.n)===String(lab));S.kgo=i<0?{m:'home'}:{m:'pg',i};render();try{const n=document.getElementById('pm');if(n)n.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
 function n2lLesson(k,ci){S.kgRet=null;S.view='jlpt';S.jl=2;S.jtab='listening';S.lks=(k+1)+'-'+ci;S.lko=null;render();try{const m=document.getElementById('jm');if(m)m.scrollTop=0}catch(e){}}
 function slkBody(c){lkLoad();const D=lkD();
- if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">⏳ ${T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`;
+ if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
  const A=lkDone(),AU=new Set(Object.keys(D.af||{})),tot=D.q.length,done=D.q.filter(q=>A[q.id]).length,pct=Math.round(done*100/tot);
  const secs=[];D.q.forEach(q=>{const k=q.s.join('-');if(!secs.includes(k))secs.push(k)});
  if(!S.lks||!secs.includes(S.lks))S.lks=secs[0];
@@ -46527,11 +46706,11 @@ function slkBody(c){lkLoad();const D=lkD();
    h+=`<div style="padding:0 10px 12px;display:flex;flex-direction:column;gap:10px">`;
    h+=has?`<div style="position:sticky;top:0;z-index:2;background:color-mix(in srgb,${kc} 10%,#fff);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 14px -10px rgba(20,34,61,.5)">
 <div style="display:flex;align-items:center;gap:10px"><button id="lkB_${q.id}" onclick="lkPlay('${q.id}')" aria-label="Play" style="flex:none;width:52px;height:52px;border-radius:26px;border:none;background:${kc};color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -6px ${kc}">▶</button>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><input id="lkS_${q.id}" type="range" min="0" max="1000" value="0" oninput="lkSeek('${q.id}',this.value)" style="width:100%;accent-color:${kc}"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#4A5468"><span id="lkT_${q.id}">0:00</span><span>${lkFmt(D.af[q.id][2]-D.af[q.id][1])}</span></div></div></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><input id="lkS_${q.id}" type="range" min="0" max="1000" value="0" oninput="lkSeek('${q.id}',this.value)" style="width:100%;accent-color:${kc}"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#4A5468"><span id="lkT_${q.id}">0:00</span><span>${lkFmt(D.af[q.id][2]-D.af[q.id][1])}</span></div></div><span id="lkO_${q.id}" class="lkow" style="flex:none;line-height:0">${owl('listen',54)}</span></div>
 <div style="display:flex;align-items:center;gap:6px"><button onclick="lkJump('${q.id}',-5)" style="min-height:34px;padding:0 10px;border-radius:17px;border:1.5px solid #D5DCE8;background:#fff;color:#14223D;font-weight:800;font-size:13px">↺ 5s</button><small class="mm" style="font-size:12px;color:#4A5468;font-weight:700;flex:1;text-align:center">🎧 CD ${q.id}</small>${[0.8,1].map(r=>{const on=(S.lkr||1)===r;return `<button data-lkr="${r}" onclick="lkRate('${q.id}',${r})" style="min-height:34px;padding:0 12px;border-radius:17px;border:1.5px solid #D5DCE8;background:${on?'#14223D':'#fff'};color:${on?'#fff':'#14223D'};font-weight:800;font-size:13px">${r}×</button>`}).join('')}</div></div>`
     :`<div class="mm" style="background:#FFF7E6;border:1.5px dashed #E8A33D;border-radius:14px;padding:12px;font-size:13.5px;color:#7A4B00;line-height:1.7">🎧 ${T('CD '+q.id+' အသံဖိုင် မကြာခင် ထည့်ပါမယ်။','CD '+q.id+' の音声は準備中です。','Audio for CD '+q.id+' coming soon.')}</div>`;
    q.pg.forEach(lab=>{const ck=D.ck[String(lab)];lkImg(ck);const IM=KGI['n2l'+ck],src=IM&&IM[String(lab)]&&IM[String(lab)][0];
-    h+=`<div style="position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #EEF1F6,0 8px 20px -14px rgba(20,34,61,.5);background:#fff;aspect-ratio:1000/1302">${src?`<img src="${src}" alt="" onclick="kgZoom(this.src)" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div class="mm" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6B7486;font-size:14px">⏳ ${T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`}<span style="position:absolute;right:8px;bottom:8px;background:${kc};color:#fff;font-size:11px;font-weight:900;border-radius:9px;padding:3px 8px;opacity:.92">p.${lab}</span></div>`});
+    h+=`<div style="position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #EEF1F6,0 8px 20px -14px rgba(20,34,61,.5);background:#fff;aspect-ratio:1000/1302">${src?`<img src="${src}" alt="" onclick="kgZoom(this.src)" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div class="mm" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6B7486;font-size:14px">${owlLoad()}</div>`}<span style="position:absolute;right:8px;bottom:8px;background:${kc};color:#fff;font-size:11px;font-weight:900;border-radius:9px;padding:3px 8px;opacity:.92">p.${lab}</span></div>`});
    h+=`<div class="mm" style="text-align:center;font-size:12px;color:#8A93A5;margin-top:-4px">👆 ${T('စာမျက်နှာကို နှိပ်ရင် ချဲ့ကြည့်လို့ရ','タップで拡大','Tap page to zoom')}</div>`;
    h+=`<div style="display:flex;gap:8px"><button onclick="lkMark('${q.id}')" class="mm" style="flex:1;min-height:46px;border-radius:14px;border:none;background:${dn?'#0F9D58':'#EEF1F6'};color:${dn?'#fff':'#4A5468'};font-weight:800;font-size:13.5px">${dn?'✓ '+T('ပြီးပြီ','済み','Done'):'○ '+T('ပြီးရင် နှိပ်','済みにする','Mark done')}</button>${q.a.length?`<button onclick="lkPg('${q.a[0]}')" style="flex:1.3;min-height:46px;border-radius:14px;border:none;background:${kc};color:#fff;font-weight:900;font-size:13.5px">🔑 ${String(q.a[0]).startsWith('別冊')?'解答・スクリプト':'答え・スクリプト'} · p.${q.a[0]}</button>`:''}</div></div>`;
   }
@@ -46543,7 +46722,7 @@ function slkBody(c){lkLoad();const D=lkD();
 const LKAU={el:null,id:null};
 function lkFmt(t){t=Math.max(0,Math.round(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function lkSeg(id){const D=lkD();return D&&D.af&&D.af[id]}
-function lkUI(){const id=LKAU.id,a=LKAU.el,g=id&&lkSeg(id);if(!a||!g)return;const len=g[2]-g[1],cur=Math.min(len,Math.max(0,a.currentTime-g[1]));const b=document.getElementById('lkB_'+id),sl=document.getElementById('lkS_'+id),tt=document.getElementById('lkT_'+id);if(b)b.textContent=a.paused?'▶':'❚❚';if(sl&&!sl._drag)sl.value=Math.round(cur*1000/len);if(tt)tt.textContent=lkFmt(cur)}
+function lkUI(){const id=LKAU.id,a=LKAU.el,g=id&&lkSeg(id);if(!a||!g)return;const len=g[2]-g[1],cur=Math.min(len,Math.max(0,a.currentTime-g[1]));const b=document.getElementById('lkB_'+id),sl=document.getElementById('lkS_'+id),tt=document.getElementById('lkT_'+id);if(b)b.textContent=a.paused?'▶':'❚❚';const lo=document.getElementById('lkO_'+id);if(lo)lo.classList.toggle('on',!a.paused);if(sl&&!sl._drag)sl.value=Math.round(cur*1000/len);if(tt)tt.textContent=lkFmt(cur)}
 function lkEl(){if(LKAU.el)return LKAU.el;const a=new Audio();a.preload='none';a.addEventListener('timeupdate',()=>{if(S.view!=='jlpt'||S.jtab!=='listening'||S.jl!==2){a.pause();return}const g=lkSeg(LKAU.id);if(g&&a.currentTime>=g[2]-0.05){a.pause();a.currentTime=g[1]}lkUI()});['play','pause','seeked','loadedmetadata'].forEach(e=>a.addEventListener(e,lkUI));return LKAU.el=a}
 function lkAt(t){const a=lkEl();const go=()=>{try{a.currentTime=t}catch(e){}};if(a.readyState>=1)go();else a.addEventListener('loadedmetadata',go,{once:true})}
 function lkPlay(id){const g=lkSeg(id);if(!g)return;const a=lkEl();if(LKAU.id!==id||!a.src||!a.src.endsWith(g[0])){a.pause();LKAU.id=id;if(!a.src.endsWith(g[0])){a.src=g[0];a.preload='auto'}lkAt(g[1]);a.playbackRate=S.lkr||1;a.play().catch(()=>{});lkUI();return}
@@ -47538,10 +47717,10 @@ function gmClick(b){const d=b.dataset;if(S.view!=='gram')return false;const G=gm
  if(d.gmk){const K=gmK();gmKSet(d.gmk,!K[d.gmk]);if(!K[d.gmk]){try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}const y=m()?m().scrollTop:0;render();if(m())m().scrollTop=y;return true}
  if(d.gmf){const F=G.fc;if(d.gmf==='new'){gmFNew();render();return true}if(!F)return true;if(d.gmf==='flip'){F.fl=!F.fl;b.classList.toggle('fl',F.fl);return true}
   if(d.gmf==='yes'){gmKSet(F.ids[F.i],true);F.ok++}F.i++;F.fl=false;render();return true}
- if(d.gma!==undefined){const Q=G.qz;if(!Q||Q.pk!==null)return true;const q=Q.qs[Q.i];Q.pk=d.gma;if(q.o[+d.gma]===q.ans){Q.sc++;gmKSet(q.id,true)}else{try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}}render();return true}
+ if(d.gma!==undefined){const Q=G.qz;if(!Q||Q.pk!==null)return true;const q=Q.qs[Q.i];Q.pk=d.gma;owlAns(q.o[+d.gma]===q.ans);if(q.o[+d.gma]===q.ans){Q.sc++;gmKSet(q.id,true)}else{try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}}render();return true}
  if(d.gmb){G.bk=G.bk||{};G.bk[G.L]=d.gmb;try{localStorage.setItem('myaing.gmbk'+G.L,d.gmb)}catch(e){}G.u=0;G.o='';G.fc=null;G.qz=null;G.qsrc=0;G.tq=null;render();return true}
  if(d.gmt!==undefined){const n=+d.gmt;if(n&&!PRO_OK&&n>1){toast('👑 '+T('Pro နဲ့ ဖွင့်ပါ','Proで開放','Unlock with Pro'));return true}G.qsrc=n;G.tq=n?gmTNew(n):null;G.qz=null;render();if(m())m().scrollTop=0;return true}
- if(d.gmta!==undefined){const Q=G.tq;if(!Q||Q.pk!==null)return true;Q.pk=+d.gmta;const q=Q.qs[Q.i];if(Q.o[Q.i][Q.pk]===gmTAns(q))Q.sc++;else{try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}}render();return true}
+ if(d.gmta!==undefined){const Q=G.tq;if(!Q||Q.pk!==null)return true;Q.pk=+d.gmta;const q=Q.qs[Q.i];owlAns(Q.o[Q.i][Q.pk]===gmTAns(q));if(Q.o[Q.i][Q.pk]===gmTAns(q))Q.sc++;else{try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}}render();return true}
  if(d.gmtn){const Q=G.tq;if(d.gmtn==='new')G.tq=gmTNew(G.qsrc);else{Q.i++;Q.pk=null}render();if(m())m().scrollTop=0;return true}
  if(d.gmn){const Q=G.qz;if(d.gmn==='new')gmQNew();else{Q.i++;Q.pk=null}render();if(m())m().scrollTop=0;return true}
  return false}
@@ -47602,7 +47781,7 @@ function kgClick(b){const d=b.dataset;
  if(d.kgm){kgStart(d.kgm);return true}
  if(d.kghub){S.kgv='hub';S.kg=null;render();return true}
  if(d.kgsay){kgSay();return true}
- if(d.kga!==undefined){const G=S.kg;if(!G||G.done||G.pk!==null)return true;const q=G.qs[G.i];G.pk=d.kga;const ok=d.kga===q.ans;
+ if(d.kga!==undefined){const G=S.kg;if(!G||G.done||G.pk!==null)return true;const q=G.qs[G.i];G.pk=d.kga;const ok=d.kga===q.ans;owlAns(ok);
   if(ok){G.sc++;G.combo++;G.best=Math.max(G.best,G.combo)}else G.combo=0;try{navigator.vibrate&&!ok&&navigator.vibrate(60)}catch(e){}
   if(G.mode!=='listen')try{speakJa(q.say,.85)}catch(e){}
   render();setTimeout(()=>{if(S.kg!==G||G.done)return;G.i++;G.pk=null;if(G.mode==='speed'?(Date.now()>=G.end||G.i>=G.qs.length):G.i>=G.qs.length)kgFinish();render();if(!G.done&&G.mode==='listen')setTimeout(kgSay,200)},ok?(G.mode==='speed'?250:650):1300);return true}
@@ -48193,7 +48372,7 @@ function drSign(k){const W='<svg viewBox="0 0 120 120" width="132" height="132" 
  };return S[k]?W+S[k]+E:''}
 function drGo(t){S.drv=t;render();var m=document.getElementById('pm');if(m)m.scrollTop=0;window.scrollTo(0,0)}
 function drStart(m){let o=DRV.q.map((_,i)=>i);if(m==='s')o=o.filter(i=>DRV.q[i][6]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}if(typeof m==='number'&&m>0)o=o.slice(0,m);S.drM=m;S.drO=o;S.drI=0;S.drS=0;S.drA=null;render();var e=document.getElementById('pm');if(e)e.scrollTop=0}
-function drAns(v){if(S.drA!=null)return;const q=DRV.q[S.drO[S.drI]];S.drA=v;if(v===q[1])S.drS++;try{if(navigator.vibrate)navigator.vibrate(v===q[1]?20:[40,60,40])}catch(e){}render()}
+function drAns(v){if(S.drA!=null)return;const q=DRV.q[S.drO[S.drI]];S.drA=v;if(v===q[1])S.drS++;try{if(navigator.vibrate)navigator.vibrate(v===q[1]?20:[40,60,40]);owlAns(v===q[1])}catch(e){}render()}
 function drNext(){S.drI++;S.drA=null;if(S.drI>=S.drO.length){try{const pc=Math.round(S.drS/S.drO.length*100),b=+localStorage.getItem('myaing.drbest')||0;if(pc>b)localStorage.setItem('myaing.drbest',pc)}catch(e){}}render();var m=document.getElementById('pm');if(m)m.scrollTop=0}
 function renderDrive(){const t=S.drv||'v';
  const tabs=[['v','📘','ဝေါဟာရ','用語','Words'],['q','⭕','○× စမ်းမယ်','○×テスト','○× Quiz'],['d','💬','စကားပြော','会話','Dialog'],['i','ℹ️','လမ်းညွှန်','ガイド','Guide']];
@@ -51479,7 +51658,7 @@ ${warn('💡',T('Rating / Review ပေးဖို့ မလိုပါ · စ
   document.body.appendChild(ov);requestAnimationFrame(()=>{ov.style.opacity='1';const c=ov.firstElementChild;if(c)c.style.transform='none'});
   try{localStorage.setItem('myaing.tpd',todayS())}catch(e){}}
 function tpOK(){try{if(WEBSITE())return false;if(CFG().tpop===false)return false;if(localStorage.getItem('myaing.tpx')==='1'&&tpDayN()>14)return false;if(localStorage.getItem('myaing.tpd')===todayS())return false}catch(e){return false}return true}
-let TP_T=0;function tpAuto(){if(++TP_T>40||!tpOK())return;const busy=document.getElementById('dlrov')||document.getElementById('ksov')||document.getElementById('kwov')||document.getElementById('wnov')||document.getElementById('psheet')||document.querySelector('#splash,.splash');
+let TP_T=0;function tpAuto(){if(++TP_T>40||!tpOK())return;const busy=document.getElementById('dlrov')||document.getElementById('ksov')||document.getElementById('kwov')||document.getElementById('wnov')||document.getElementById('owstkov')||document.getElementById('psheet')||document.querySelector('#splash,.splash');
   if(busy||S.tab!=='home'||(S.view&&S.view!=='main')||S.drawer||document.hidden){setTimeout(tpAuto,3000);return}tp14Show()}
 setTimeout(tpAuto,2600);
 /* v1.0.204 🆕 What's New (Pro new titles, detailed) popup + fancy Home notice card.
@@ -51533,7 +51712,7 @@ function wnShow(start){if(document.getElementById('wnov'))return;const ov=docume
   let sx=null;const sc=ov.querySelector('#wnscroll');sc.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});sc.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60){if(dx<0&&WN_I<WN.length-1)wnSlide(WN_I+1);else if(dx>0&&WN_I>0)wnSlide(WN_I-1)}},{passive:true});
   requestAnimationFrame(()=>{ov.style.opacity='1';const c=ov.firstElementChild;if(c)c.style.transform='none'})}
 function wnOK(){try{return localStorage.getItem('myaing.wnv')!==WN_ID}catch(e){return false}}
-let WN_T=0;function wnAuto(){if(/\b(embed|wgon)\b/.test(document.documentElement.className))return;if(++WN_T>40||!wnOK())return;const busy=document.getElementById('tpov')||document.getElementById('tp14ov')||document.getElementById('dlrov')||document.getElementById('psheet')||document.getElementById('ksov')||document.getElementById('kwov')||document.getElementById('splash');
+let WN_T=0;function wnAuto(){if(/\b(embed|wgon)\b/.test(document.documentElement.className))return;if(++WN_T>40||!wnOK())return;const busy=document.getElementById('tpov')||document.getElementById('tp14ov')||document.getElementById('dlrov')||document.getElementById('psheet')||document.getElementById('ksov')||document.getElementById('kwov')||document.getElementById('owstkov')||document.getElementById('splash');
   if(busy||S.tab!=='home'||(S.view&&S.view!=='main')||S.drawer||document.hidden||(tpOK&&tpOK()&&TP_T<3)){setTimeout(wnAuto,2500);return}wnShow(0)}
 setTimeout(wnAuto,3400);
 /* fancy Home notice card (rotating) */
@@ -52236,7 +52415,7 @@ function favs(){try{return JSON.parse(localStorage.getItem('dxfav')||'[]')}catch
 function setFav(k,on){var f=favs().filter(function(x){return x!==k});if(on)f.unshift(k);try{localStorage.setItem('dxfav',JSON.stringify(f.slice(0,200)))}catch(e){}}
 function row(i){var w=D[i],r=w[1]&&w[1]!==w[0]?w[1]:'';return '<button class="dxrw" data-i="'+i+'"><span class="zw"><b>'+es(w[0])+'</b><small>'+es(r)+(r?' · ':'')+es(rom(i))+'</small><span class="zm">'+es(w[2])+'</span></span><i>›</i></button>'}
 function paint(){var el=document.getElementById('dxr');if(!el)return;
- if(!D){el.innerHTML='<div class="dxmsg">⏳ '+T('အဘိဓာန် ဖွင့်နေပါတယ်…','辞書を読み込み中…','Loading dictionary…')+'</div>';return}
+ if(!D){el.innerHTML='<div class="dxmsg">'+(typeof owlLoad==='function'?owlLoad(T('အဘိဓာန် ဖွင့်နေပါတယ်','辞書を読み込み中','Loading dictionary')):'⏳')+'</div>';return}
  var ids,head='';
  if(!Q.trim()){ids=daily();var fv=favs().filter(function(k){return BYK[k]!==undefined}).slice(0,12);
   head=(fv.length?'<div class="dxmsg" style="padding:12px 4px 0">🔖 '+T('သိမ်းထားတဲ့ စကားလုံး','保存した単語','Saved words')+'</div><div class="dxhint">'+fv.map(function(k){return '<button data-o="'+BYK[k]+'">'+es(k)+'</button>'}).join('')+'</div>':'')
@@ -52304,7 +52483,7 @@ function onP(e){var t=e.target,a=t.closest('[data-a]'),o=t.closest('[data-o]'),s
  if(o){open(+o.dataset.o);return}if(k){kanim(k.dataset.ka);return}if(s){say(s.dataset.s);return}}
 
 var BYKR={};function idxOf(k,r){if(!D)return -1;if(!BYKR.__){D.forEach(function(w,n){var key=w[0]+'|'+(w[1]||w[0]);if(BYKR[key]===undefined)BYKR[key]=n});BYKR.__=1}var x=BYKR[k+'|'+(r||k)];if(x===undefined)x=BYK[k];return x===undefined?-1:x}
-window.dxOpenWord=function(k,r){var pg=null;if(!D){pg=document.createElement('div');pg.id='dxp';pg.className='dxp';pg.innerHTML='<div class="ztb"><button class="zcb zbk" data-a="back" aria-label="Back">‹</button><span class="ztt">'+es(k)+'</span></div><div class="zin"><div class="zft" style="padding:40px 10px">⏳ '+T('အဘိဓာန် ဖွင့်နေပါတယ်…','辞書を読み込み中…','Loading dictionary…')+'</div></div>';document.body.appendChild(pg);pg.addEventListener('click',onP);requestAnimationFrame(function(){pg.classList.add('zon')})}
+window.dxOpenWord=function(k,r){var pg=null;if(!D){pg=document.createElement('div');pg.id='dxp';pg.className='dxp';pg.innerHTML='<div class="ztb"><button class="zcb zbk" data-a="back" aria-label="Back">‹</button><span class="ztt">'+es(k)+'</span></div><div class="zin"><div class="zft" style="padding:40px 10px">'+(typeof owlLoad==='function'?owlLoad(T('အဘိဓာန် ဖွင့်နေပါတယ်','辞書を読み込み中','Loading dictionary')):'⏳')+'</div></div>';document.body.appendChild(pg);pg.addEventListener('click',onP);requestAnimationFrame(function(){pg.classList.add('zon')})}
  return load().then(function(){if(pg&&!document.getElementById('dxp'))return true;var j=idxOf(k,r);if(j<0){if(pg)pg.remove();return false}window.__dxCur=undefined;STACK=[];open(j);return true},function(){if(pg)pg.remove();return false})};
 window.dxBack=function(){if(STACK.length)open(STACK.pop(),false);else close()};
 })();
@@ -53867,7 +54046,7 @@ function ocKey(o){o=o||S.oc;return (o.v==='room'?'r:':o.v==='grp'?'g:':'d:')+o.i
 function ocRender(){ocCss();const app=document.getElementById('app');if(!S.oc)S.oc={v:'home',tab:'all'};if(S.ocFuri===undefined)S.ocFuri=ocLS('myaing.ocfuri',1)!==0;
  if(isLive()&&!ACCT()){app.innerHTML=ocLoginHTML();return}
  if(!ocRulesOk()){app.innerHTML=ocRulesHTML();return}
- if(!OC.uid){app.innerHTML='<div class="ocw"><div class="och"><button class="ocib" data-oc="exit" aria-label="Back">'+OC_I.back+'</button><div class="ocbig">Chats</div></div><div class="ocempty">⏳ '+T('Chat ကို ဖွင့်နေပါတယ်…','チャットを読み込み中…','Opening chat…')+'</div></div>';
+ if(!OC.uid){app.innerHTML='<div class="ocw"><div class="och"><button class="ocib" data-oc="exit" aria-label="Back">'+OC_I.back+'</button><div class="ocbig">Chats</div></div><div class="ocempty">'+(typeof owlLoad==='function'?owlLoad(T('Chat ကို ဖွင့်နေပါတယ်','チャットを読み込み中','Opening chat')):'⏳')+'</div></div>';
   ocInit().then(ok=>{if(S.view!=='ochat')return;if(!ok){toast(T('🔐 Login ပြန်ဝင်ပေးပါ','ログインしてください','Please log in again'));return}render()}).catch(e=>{ocErr(e)});return}
  const v=S.oc.v;
  if(v==='room'||v==='grp'||v==='dm')return ocConv();
