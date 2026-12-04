@@ -44811,7 +44811,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.456',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.457',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -46492,19 +46492,19 @@ SBC.n2l={n:8,col:LKC,um:['မေးခွန်းပုံစံ ၅ မျိ�
  ex:()=>[['a',9,0,'🔑',T('အဖြေ·Script','別冊 解答とスクリプト','Answers & scripts'),'#B7791F'],['x',0,0,'📖',T('နိဒါန်း·မာတိကာ','はじめに・目次','Intro'),'#7C5CE0']]};
 let LK_L=false;
 function lkLoad(){if(KGD.n2l||LK_L)return;LK_L=true;fetch('n2l.json').then(r=>r.ok?r.json():null).then(d=>{LK_L=false;if(d)KGD.n2l=d;if(S.view==='jlpt')lkRe()}).catch(()=>{LK_L=false})}
-function lkRe(){const A=[...document.querySelectorAll('#app audio[id]')];const m=document.getElementById('jm'),y=m?m.scrollTop:0,wy=window.scrollY;render();A.forEach(a=>{const n=document.getElementById(a.id);if(n&&n!==a)n.replaceWith(a)});const n=document.getElementById('jm');if(n)n.scrollTop=y;try{window.scrollTo(0,wy)}catch(e){}}
+function lkRe(){const m=document.getElementById('jm'),y=m?m.scrollTop:0,wy=window.scrollY;render();const n=document.getElementById('jm');if(n)n.scrollTop=y;try{window.scrollTo(0,wy)}catch(e){}lkUI()}
 function lkImg(ck){const k='n2l'+ck;if(KGI[k]||KGI_L[k])return;KGI_L[k]=1;fetch('n2l'+ck+'.json').then(r=>r.ok?r.json():{}).then(d=>{KGI[k]=d||{};KGI_L[k]=0;if(S.view==='jlpt'&&S.jtab==='listening')lkRe()}).catch(()=>{KGI_L[k]=0})}
 function lkDone(){try{return JSON.parse(localStorage.getItem('myaing.n2ld')||'{}')}catch(e){return {}}}
 function lkMark(id){const A=lkDone();if(A[id])delete A[id];else A[id]=1;try{localStorage.setItem('myaing.n2ld',JSON.stringify(A))}catch(e){}lkRe()}
 function lkSec(k){S.lks=k;S.lko=null;lkRe();try{const ch=document.querySelector('[data-lks="'+k+'"]');if(ch&&ch.parentNode){const p=ch.parentNode;p.scrollLeft=ch.offsetLeft-(p.clientWidth-ch.offsetWidth)/2}}catch(e){}}
 function lkPart(gi){const D=lkD();if(!D)return;const q=D.q.find(x=>x.s[0]===gi);if(q)lkSec(q.s.join('-'));try{const ch=document.querySelector('[data-lkp="'+gi+'"]');if(ch&&ch.parentNode){const p=ch.parentNode;p.scrollLeft=ch.offsetLeft-(p.clientWidth-ch.offsetWidth)/2}}catch(e){}}
-function lkTog(id){try{document.querySelectorAll('#app audio').forEach(a=>a.pause())}catch(e){}S.lko=S.lko===id?null:id;lkRe();if(S.lko){try{const e=document.getElementById('lk_'+id);if(e)e.scrollIntoView({block:'start'})}catch(x){}}}
-function lkRate(id,r){S.lkr=r;const a=document.getElementById('lkA_'+id);if(a)a.playbackRate=r;document.querySelectorAll('[data-lkr]').forEach(b=>{const on=+b.dataset.lkr===r;b.style.background=on?'#14223D':'#fff';b.style.color=on?'#fff':'#14223D'})}
-function lkPg(lab){try{document.querySelectorAll('#app audio').forEach(a=>a.pause())}catch(e){}const m=document.getElementById('jm');S.n3y=m?m.scrollTop:0;S.kgRet=S.view;S.view='kaigo';S.kgb='n2l';S.drawer=false;kgLoad();const F=KGD.n2l?n3Flat():[];const i=F.findIndex(f=>String(f.n)===String(lab));S.kgo=i<0?{m:'home'}:{m:'pg',i};render();try{const n=document.getElementById('pm');if(n)n.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
+function lkTog(id){lkStop();S.lko=S.lko===id?null:id;lkRe();if(S.lko){try{const e=document.getElementById('lk_'+id);if(e)e.scrollIntoView({block:'start'})}catch(x){}}}
+function lkRate(id,r){S.lkr=r;const a=LKAU.el;if(a)a.playbackRate=r;document.querySelectorAll('[data-lkr]').forEach(b=>{const on=+b.dataset.lkr===r;b.style.background=on?'#14223D':'#fff';b.style.color=on?'#fff':'#14223D'})}
+function lkPg(lab){lkStop();const m=document.getElementById('jm');S.n3y=m?m.scrollTop:0;S.kgRet=S.view;S.view='kaigo';S.kgb='n2l';S.drawer=false;kgLoad();const F=KGD.n2l?n3Flat():[];const i=F.findIndex(f=>String(f.n)===String(lab));S.kgo=i<0?{m:'home'}:{m:'pg',i};render();try{const n=document.getElementById('pm');if(n)n.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
 function n2lLesson(k,ci){S.kgRet=null;S.view='jlpt';S.jl=2;S.jtab='listening';S.lks=(k+1)+'-'+ci;S.lko=null;render();try{const m=document.getElementById('jm');if(m)m.scrollTop=0}catch(e){}}
 function slkBody(c){lkLoad();const D=lkD();
  if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">⏳ ${T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`;
- const A=lkDone(),AU=new Set(D.au||[]),tot=D.q.length,done=D.q.filter(q=>A[q.id]).length,pct=Math.round(done*100/tot);
+ const A=lkDone(),AU=new Set(Object.keys(D.af||{})),tot=D.q.length,done=D.q.filter(q=>A[q.id]).length,pct=Math.round(done*100/tot);
  const secs=[];D.q.forEach(q=>{const k=q.s.join('-');if(!secs.includes(k))secs.push(k)});
  if(!S.lks||!secs.includes(S.lks))S.lks=secs[0];
  const [gi,ci]=S.lks.split('-').map(Number),col=LKC[gi-1]||'#3B4A8C',ch=D.g[gi].c[ci],TH=D.th||{};
@@ -46525,8 +46525,11 @@ function slkBody(c){lkLoad();const D=lkD();
 <span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15.5px;color:#14223D">${esc(q.t)}</b><small style="font-size:12px;color:#8A93A5;font-weight:700">p.${q.pg.join('·')}${q.a.length?' · 🔑 '+q.a.join('·'):''}${has?'':' · '+T('အသံ မကြာခင်','音声 準備中','audio soon')}</small></span><span style="color:#B0B8C6;font-size:18px;transform:rotate(${open?90:0}deg);transition:transform .2s">›</span></button>`;
   if(open){
    h+=`<div style="padding:0 10px 12px;display:flex;flex-direction:column;gap:10px">`;
-   h+=has?`<div style="position:sticky;top:0;z-index:2;background:color-mix(in srgb,${kc} 10%,#fff);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 14px -10px rgba(20,34,61,.5)"><audio id="lkA_${q.id}" controls preload="none" src="n2l${q.id}.mp3" onloadedmetadata="this.playbackRate=S.lkr||1" style="width:100%;height:44px"></audio><div style="display:flex;align-items:center;gap:6px"><small class="mm" style="font-size:12px;color:#4A5468;font-weight:700;flex:1">🎧 CD ${q.id}</small>${[0.8,1].map(r=>{const on=(S.lkr||1)===r;return `<button data-lkr="${r}" onclick="lkRate('${q.id}',${r})" style="min-height:34px;padding:0 12px;border-radius:17px;border:1.5px solid #D5DCE8;background:${on?'#14223D':'#fff'};color:${on?'#fff':'#14223D'};font-weight:800;font-size:13px">${r}×</button>`}).join('')}</div></div>`
-    :`<div class="mm" style="background:#FFF7E6;border:1.5px dashed #E8A33D;border-radius:14px;padding:12px;font-size:13.5px;color:#7A4B00;line-height:1.7">🎧 ${T('CD '+q.id+' အသံဖိုင် မကြာခင် ထည့်ပါမယ်။ စာအုပ်စာမျက်နှာနဲ့ အဖြေကိုတော့ အခုကြည့်လို့ရပါတယ်။','CD '+q.id+' の音声は準備中です。','Audio for CD '+q.id+' coming soon.')}</div>`;
+   h+=has?`<div style="position:sticky;top:0;z-index:2;background:color-mix(in srgb,${kc} 10%,#fff);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 14px -10px rgba(20,34,61,.5)">
+<div style="display:flex;align-items:center;gap:10px"><button id="lkB_${q.id}" onclick="lkPlay('${q.id}')" aria-label="Play" style="flex:none;width:52px;height:52px;border-radius:26px;border:none;background:${kc};color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -6px ${kc}">▶</button>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><input id="lkS_${q.id}" type="range" min="0" max="1000" value="0" oninput="lkSeek('${q.id}',this.value)" style="width:100%;accent-color:${kc}"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#4A5468"><span id="lkT_${q.id}">0:00</span><span>${lkFmt(D.af[q.id][2]-D.af[q.id][1])}</span></div></div></div>
+<div style="display:flex;align-items:center;gap:6px"><button onclick="lkJump('${q.id}',-5)" style="min-height:34px;padding:0 10px;border-radius:17px;border:1.5px solid #D5DCE8;background:#fff;color:#14223D;font-weight:800;font-size:13px">↺ 5s</button><small class="mm" style="font-size:12px;color:#4A5468;font-weight:700;flex:1;text-align:center">🎧 CD ${q.id}</small>${[0.8,1].map(r=>{const on=(S.lkr||1)===r;return `<button data-lkr="${r}" onclick="lkRate('${q.id}',${r})" style="min-height:34px;padding:0 12px;border-radius:17px;border:1.5px solid #D5DCE8;background:${on?'#14223D':'#fff'};color:${on?'#fff':'#14223D'};font-weight:800;font-size:13px">${r}×</button>`}).join('')}</div></div>`
+    :`<div class="mm" style="background:#FFF7E6;border:1.5px dashed #E8A33D;border-radius:14px;padding:12px;font-size:13.5px;color:#7A4B00;line-height:1.7">🎧 ${T('CD '+q.id+' အသံဖိုင် မကြာခင် ထည့်ပါမယ်။','CD '+q.id+' の音声は準備中です。','Audio for CD '+q.id+' coming soon.')}</div>`;
    q.pg.forEach(lab=>{const ck=D.ck[String(lab)];lkImg(ck);const IM=KGI['n2l'+ck],src=IM&&IM[String(lab)]&&IM[String(lab)][0];
     h+=`<div style="position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #EEF1F6,0 8px 20px -14px rgba(20,34,61,.5);background:#fff;aspect-ratio:1000/1302">${src?`<img src="${src}" alt="" onclick="kgZoom(this.src)" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div class="mm" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6B7486;font-size:14px">⏳ ${T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`}<span style="position:absolute;right:8px;bottom:8px;background:${kc};color:#fff;font-size:11px;font-weight:900;border-radius:9px;padding:3px 8px;opacity:.92">p.${lab}</span></div>`});
    h+=`<div class="mm" style="text-align:center;font-size:12px;color:#8A93A5;margin-top:-4px">👆 ${T('စာမျက်နှာကို နှိပ်ရင် ချဲ့ကြည့်လို့ရ','タップで拡大','Tap page to zoom')}</div>`;
@@ -46535,6 +46538,19 @@ function slkBody(c){lkLoad();const D=lkD();
   h+=`</div>`});
  h+=`<div style="font-size:11px;color:#8A93A5;text-align:center;line-height:1.7">${esc(D.cr||'')}</div>`;
  return `<div style="display:flex;flex-direction:column;gap:12px">${h}</div>`}
+
+/* v457 one player for all tracks: 4 merged CD files, each track = [file,start,end] in n2l.json af */
+const LKAU={el:null,id:null};
+function lkFmt(t){t=Math.max(0,Math.round(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function lkSeg(id){const D=lkD();return D&&D.af&&D.af[id]}
+function lkUI(){const id=LKAU.id,a=LKAU.el,g=id&&lkSeg(id);if(!a||!g)return;const len=g[2]-g[1],cur=Math.min(len,Math.max(0,a.currentTime-g[1]));const b=document.getElementById('lkB_'+id),sl=document.getElementById('lkS_'+id),tt=document.getElementById('lkT_'+id);if(b)b.textContent=a.paused?'▶':'❚❚';if(sl&&!sl._drag)sl.value=Math.round(cur*1000/len);if(tt)tt.textContent=lkFmt(cur)}
+function lkEl(){if(LKAU.el)return LKAU.el;const a=new Audio();a.preload='none';a.addEventListener('timeupdate',()=>{if(S.view!=='jlpt'||S.jtab!=='listening'||S.jl!==2){a.pause();return}const g=lkSeg(LKAU.id);if(g&&a.currentTime>=g[2]-0.05){a.pause();a.currentTime=g[1]}lkUI()});['play','pause','seeked','loadedmetadata'].forEach(e=>a.addEventListener(e,lkUI));return LKAU.el=a}
+function lkAt(t){const a=lkEl();const go=()=>{try{a.currentTime=t}catch(e){}};if(a.readyState>=1)go();else a.addEventListener('loadedmetadata',go,{once:true})}
+function lkPlay(id){const g=lkSeg(id);if(!g)return;const a=lkEl();if(LKAU.id!==id||!a.src||!a.src.endsWith(g[0])){a.pause();LKAU.id=id;if(!a.src.endsWith(g[0])){a.src=g[0];a.preload='auto'}lkAt(g[1]);a.playbackRate=S.lkr||1;a.play().catch(()=>{});lkUI();return}
+ if(a.paused){if(a.currentTime<g[1]||a.currentTime>=g[2]-0.05)lkAt(g[1]);a.playbackRate=S.lkr||1;a.play().catch(()=>{})}else a.pause();lkUI()}
+function lkSeek(id,v){const g=lkSeg(id);if(!g)return;if(LKAU.id!==id){lkPlay(id);}lkAt(g[1]+(g[2]-g[1])*v/1000);lkUI()}
+function lkJump(id,d){const g=lkSeg(id),a=LKAU.el;if(!g||!a||LKAU.id!==id)return;lkAt(Math.max(g[1],a.currentTime+d));lkUI()}
+function lkStop(){try{if(LKAU.el)LKAU.el.pause()}catch(e){}}
 
 function renderSset(){const tab=SSET.find(x=>x.id===S.sst)||SSET[0],df=S.ssd||'',L=tab.L.filter(x=>!df||x[4]===df||(x[4]==='b'||x[4]==='s')&&df!=='b').filter(x=>tab.id!=='sns'||!S.ssa||(S.ssa==='-'?!x[5]:x[5]===S.ssa));
   const tot=SSET.reduce((a,x)=>a+x.L.length,0);
