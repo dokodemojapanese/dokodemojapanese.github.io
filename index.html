@@ -35666,10 +35666,10 @@ function mnVPaint(){const o=document.getElementById('mnvov');if(!o)return;const 
  o.innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px"><button onclick="mnVClose()" style="${B}">✕</button><b style="flex:1;text-align:center;color:#fff;font-size:15px">${bp?'p.'+bp:''}</b><button onclick="mnVZoom(-.5)" style="${B}">−</button><button onclick="mnVZoom(.5)" style="${B}">＋</button></div>
 <div style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom"><div style="width:${MNV.z*100}%;margin:0 auto">${src?`<img src="${src}" alt="" style="display:block;width:100%;background:#fff">`:`<div style="padding:80px 0;text-align:center;color:#fff">${owlLoad()}</div>`}</div></div>
 <div style="display:flex;gap:10px;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 10px)"><button onclick="mnVStep(-1)" style="${B};flex:1">‹</button><button onclick="mnVStep(1)" style="${B};flex:1">›</button></div>`}
-/* v1.0.467 Full CD: one player per unit with track chips. ids: 'w3' 会話 (mnkw.mp3), 't3' ことば (mnkt.mp3), 'L3bk'/'L3rb'/'L3c1'/'L3m1'… and 'b1'…'b10' はじめに (D.ax → mncd1..4.mp3) */
+/* v1.0.469 N4 CD: D.ax 'L26kt'/'L26kw'… → mn4cd1..5.mp3 (w/t ids fall back to ax). v1.0.467 Full CD: one player per unit with track chips. ids: 'w3' 会話 (mnkw.mp3), 't3' ことば (mnkt.mp3), 'L3bk'/'L3rb'/'L3c1'/'L3m1'… and 'b1'…'b10' はじめに (D.ax → mncd1..4.mp3) */
 const MNA={a:{},n:''};
 const MNL={bk:'文型',rb:'例文',c1:'練習C 1',c2:'練習C 2',c3:'練習C 3',m1:'問題 1',m2:'問題 2',m3:'問題 3',m4:'問題 4'};
-function mnSeg(id){const D=MN.d;if(!D)return null;if(id[0]==='w'){const s=D.kw&&D.kw[id.slice(1)];return s?['mnkw.mp3',s[0],s[1]]:null}if(id[0]==='t'){const s=D.kt&&D.kt[id.slice(1)];return s?['mnkt.mp3',s[0],s[1]]:null}return D.ax&&D.ax[id]||null}
+function mnSeg(id){const D=MN.d;if(!D)return null;if(id[0]==='w'){const s=D.kw&&D.kw[id.slice(1)];return s?['mnkw.mp3',s[0],s[1]]:(D.ax&&D.ax['L'+id.slice(1)+'kw'])||null}if(id[0]==='t'){const s=D.kt&&D.kt[id.slice(1)];return s?['mnkt.mp3',s[0],s[1]]:(D.ax&&D.ax['L'+id.slice(1)+'kt'])||null}return D.ax&&D.ax[id]||null}
 function mnLab(id){if(id[0]==='w')return '会話';if(id[0]==='t')return 'ことば';if(id[0]==='b')return 'Basic '+id.slice(1);return MNL[id.slice(-2)]||id}
 function mnTracks(u){if(u.k==='h')return Array.from({length:10},(_,i)=>'b'+(i+1)).filter(mnSeg);if(u.k!=='l')return [];const n=u.n;return ['t'+n,'L'+n+'bk','L'+n+'rb','w'+n,'L'+n+'c1','L'+n+'c2','L'+n+'c3','L'+n+'m1','L'+n+'m2','L'+n+'m3','L'+n+'m4'].filter(mnSeg)}
 function mnAu(f){if(!MNA.a[f]){const a=new Audio(f);a.preload='none';a.addEventListener('timeupdate',mnAuTick);a.addEventListener('play',mnAuUI);a.addEventListener('pause',mnAuUI);a.addEventListener('ended',mnAuUI);MNA.a[f]=a}return MNA.a[f]}
@@ -45157,7 +45157,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.468',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.469',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
