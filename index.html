@@ -36400,10 +36400,10 @@ const V5={on:false,i:-1,lp:false,r:1,n:0,tk:0};
 function v5Done(){try{return JSON.parse(localStorage.getItem('myaing.v5d')||'{}')}catch(e){return {}}}
 function v5Mark(n,sp){const d=v5Done(),a=d[n]||[];if(a.indexOf(sp)>-1)return;a.push(sp);d[n]=a;try{localStorage.setItem('myaing.v5d',JSON.stringify(d))}catch(e){}}
 function v5Title(n){return T(`သင်ခန်းစာ ${MMD(n)}`,`第${n}課`,`Lesson ${n}`)}
-function v5Body(c,lockCard){const n=+S.v5l||0;if(V5.n!==n)v5Stop();return n?v5Lesson(c,n,lockCard):v5List(c)}
+function v5Body(c,lockCard){const n=+S.v5l||0;if(V5.n!==n){v5Stop();V5.ct=0;V5.cd=false}return n?v5Lesson(c,n,lockCard):v5List(c)}
 function v5List(c){const d=v5Done(),tot=N5L.reduce((a,x)=>a+x.w.length,0);let last=0;try{last=+localStorage.getItem('myaing.v5last')||0}catch(e){}
  const fin=N5L.filter(x=>(d[x.n]||[]).length>=x.w.length).length;
- return `<div class="v5s"><div><b>${tot}</b><span class="mm">${T('စကားလုံး','語','words')}</span></div><div><b>${fin} / ${N5L.length}</b><span class="mm">${T('ပြီးပြီ','完了','done')}</span></div><div><b>💿</b><span class="mm">${T('CD မကြာမီ','CD 準備中','CD soon')}</span></div></div>`+
+ return `<div class="v5s"><div><b>${tot}</b><span class="mm">${T('စကားလုံး','語','words')}</span></div><div><b>${fin} / ${N5L.length}</b><span class="mm">${T('ပြီးပြီ','完了','done')}</span></div><div><b>💿 ${Object.keys(V5CD).length}/${N5L.length}</b><span class="mm">CD</span></div></div>`+
  N5L.map(x=>{const k=Math.min((d[x.n]||[]).length,x.w.length),p=Math.round(k*100/x.w.length),done=k>=x.w.length,lk=!PRO_OK&&x.n>1;
   return `<button class="v5r${done?' done':''}${x.n===last&&!done?' cur':''}" data-v5l="${x.n}"><span class="v5no"><small>課</small>${x.n}</span><span style="min-width:0"><b>第 ${x.n} 課</b><span class="mm" style="display:block">${T(`သင်ခန်းစာ ${MMD(x.n)} · ${x.w.length} လုံး`,`${x.w.length}語`,`Lesson ${x.n} · ${x.w.length} words`)}</span><span class="v5pb"><i style="width:${p}%"></i></span></span><span class="v5go">${lk?'👑':done?'✓':V5PLAY}</span></button>`}).join('')}
 function v5Lesson(c,n,lockCard){const x=N5L.find(y=>y.n===n);if(!x){S.v5l=0;return v5List(c)}
@@ -36412,23 +36412,37 @@ function v5Lesson(c,n,lockCard){const x=N5L.find(y=>y.n===n);if(!x){S.v5l=0;retu
  const head=`<div class="v5hd"><button data-v5l="0" aria-label="Back">‹</button><div><b>第 ${n} 課</b><span class="mm">${T(`သင်ခန်းစာ ${MMD(n)} · ${len} လုံး · မှတ်ပြီး ${d.size}`,`${len}語 · 覚えた ${d.size}`,`Lesson ${n} · ${len} words · learned ${d.size}`)}</span></div></div>`;
  if(!PRO_OK&&n>1)return head+lockCard(len,'လုံး');
  const on=V5.on&&V5.n===n,i=V5.n===n?V5.i:-1;
- const pl=`<div class="v5pl${on?' on':''}" id="v5pl"><div class="r1"><span class="v5disc"></span><div class="v5in"><b>第 ${n} 課 · <span class="mm">${T('အသံ','音声','Audio')}</span></b><small class="mm"><span id="v5ix">${i<0?0:i+1} / ${len}</span> · TTS</small></div><div class="v5ct"><button data-v5c="lp" class="lp" style="opacity:${V5.lp?1:.45}" aria-label="Loop">⟲</button><button data-v5c="pv" aria-label="Previous">⏮</button><button data-v5c="pl" class="pl" id="v5pb" aria-label="Play">${on?'❚❚':V5PLAY}</button><button data-v5c="nx" aria-label="Next">⏭</button><button data-v5c="rt" id="v5rt" class="rt">${V5.r}×</button></div></div><div class="v5bar"><i id="v5bf" style="width:${i<0?0:Math.round((i+1)*100/len)}%"></i></div></div>`;
+ const pl=`<div class="v5pl${on?' on':''}" id="v5pl"><div class="r1"><span class="v5disc"></span><div class="v5in"><b>第 ${n} 課 · <span class="mm">${T('အသံ','音声','Audio')}</span></b><small class="mm"><span id="v5ix">${v5Cd(n)&&i<0?v5Fmt(V5.n===n?V5.ct||0:0)+' / '+v5Fmt(v5Cd(n)[2]):(i<0?0:i+1)+' / '+len}</span> · ${v5Cd(n)?'💿 CD':'TTS'}</small></div><div class="v5ct"><button data-v5c="lp" class="lp" style="opacity:${V5.lp?1:.45}" aria-label="Loop">⟲</button><button data-v5c="pv" aria-label="Previous">⏮</button><button data-v5c="pl" class="pl" id="v5pb" aria-label="Play">${on?'❚❚':V5PLAY}</button><button data-v5c="nx" aria-label="Next">⏭</button><button data-v5c="rt" id="v5rt" class="rt">${V5.r}×</button></div></div><div class="v5bar"><i id="v5bf" style="width:${i<0?0:Math.round((i+1)*100/len)}%"></i></div></div>`;
  const G=['','I','II','III'];let sec='w',h='';
  x.w.forEach((w,j)=>{if(w.sec!==sec){sec=w.sec;h+=`<div class="mm" style="font-size:12.5px;font-weight:800;color:#6B7486;padding:4px 4px 0">〈${T(N5SEC[sec][0],N5SEC[sec][1],N5SEC[sec][2])}〉</div>`}
   const top=w.k||w.r,sub=w.k&&S.furi?w.r:'',long=top.length>9;
   h+=`<div class="v5w${j===i?' on':''}${d.has(w.sp)?' ok':''}" data-sp="${esc(w.sp)}" data-v5i="${j}"><span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:${long?15:20}px;font-weight:800;line-height:1.35;overflow-wrap:anywhere">${esc(top)}${w.g?` <span style="font-size:10.5px;font-weight:800;color:#fff;background:${c};border-radius:6px;padding:1px 5px;vertical-align:3px">${G[w.g]}</span>`:''}</span>${sub?`<span style="font-size:12px;color:#6B7486">${esc(sub)}</span>`:''}</span><span style="display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);padding-left:10px;min-width:0"><span class="mm" style="font-size:14px;font-weight:600;color:#1F3A68">${esc(w.m)}</span>${w.en?`<span class="wce" style="font-size:13px;color:#4A5468">${esc(w.en)}</span>`:''}</span><button class="v5p" data-v5go="${j}" aria-label="Play from here">${d.has(w.sp)?'✓':V5PLAY}</button></div>`});
  const nav=`<div class="v5nav">${n>1?`<button data-v5l="${n-1}">‹ 第 ${n-1} 課</button>`:'<span></span>'}${n<N5L.length?`<button data-v5l="${n+1}">第 ${n+1} 課 ›</button>`:'<span></span>'}</div>`;
  return head+pl+`<div style="display:flex;flex-direction:column;gap:8px" id="v5wl">${h}</div>`+nav}
+
+/* v1.0.485 N5 Kotoba CD (みんなの日本語 I) — one bundle n5kt1.mp3; V5CD[lesson]=[startSec,lenSec]. All 25 lessons. */
+const V5CDF='n5kt1.mp3',V5CD={"1":[0.0,93.779],"2":[93.779,93.257],"3":[187.037,96.784],"4":[283.82,127.686],"5":[411.507,117.603],"6":[529.11,109.766],"7":[638.876,91.847],"8":[730.723,125.753],"9":[856.476,103.419],"10":[959.895,95.869],"11":[1055.764,120.555],"12":[1176.32,104.594],"13":[1280.914,72.803],"14":[1353.717,97.358],"15":[1451.075,56.007],"16":[1507.082,118.073],"17":[1625.155,70.87],"18":[1696.025,65.776],"19":[1761.802,54.805],"20":[1816.606,47.125],"21":[1863.731,100.153],"22":[1963.885,70.348],"23":[2034.232,55.771],"24":[2090.004,48.718],"25":[2138.722,42.867]};
+function v5Cd(n){const c=V5CD[n];return c?[V5CDF,c[0],c[1]]:null}
+function v5Fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function v5CdTick(){const a=V5.a,c=v5Cd(V5.n);if(!a||!c||!V5.cd)return;let t=a.currentTime-c[1];
+ if(t>=c[2]-0.05){if(V5.lp&&V5.on){a.currentTime=c[1];t=0}else{a.pause();V5.on=false;V5.ct=0;t=0;try{const x=N5L.find(y=>y.n===V5.n);if(x)x.w.forEach(w=>v5Mark(V5.n,w.sp))}catch(e){}if(+S.v5l===V5.n)render();return}}
+ if(V5.on)V5.ct=Math.max(0,t);v5UI()}
+function v5CdPlay(){const n=+S.v5l,c=v5Cd(n);if(!c)return false;if(V5.n!==n){V5.ct=0}V5.n=n;V5.cd=true;V5.on=true;V5.i=-1;V5.tk++;try{speechSynthesis.cancel()}catch(e){}if(typeof stopLines==='function')stopLines();
+ let a=V5.a;if(!a){a=V5.a=new Audio();a.preload='auto';a.addEventListener('timeupdate',v5CdTick);a.addEventListener('ended',v5CdTick)}
+ if(a.src.indexOf(c[0])<0)a.src=c[0];
+ const go=()=>{a.currentTime=c[1]+(V5.ct||0);a.playbackRate=V5.r;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{V5.on=false;v5UI()})};
+ if(a.readyState>=1)go();else a.addEventListener('loadedmetadata',go,{once:true});v5UI();return true}
+function v5CdSeek(d){const a=V5.a,c=v5Cd(+S.v5l);if(!a||!c)return;V5.ct=Math.max(0,Math.min(c[2]-0.5,(V5.ct||0)+d));if(V5.on&&V5.cd)a.currentTime=c[1]+V5.ct;v5UI()}
 function v5Lx(){return N5L.find(y=>y.n===V5.n)}
 function v5UI(){const x=v5Lx();if(!x)return;const len=x.w.length;document.querySelectorAll('.v5w').forEach(e=>e.classList.toggle('on',+e.dataset.v5i===V5.i));
  const f=document.getElementById('v5bf'),ix=document.getElementById('v5ix'),pb=document.getElementById('v5pb'),pl=document.getElementById('v5pl');
- if(f)f.style.width=(V5.i<0?0:Math.round((V5.i+1)*100/len))+'%';if(ix)ix.textContent=(V5.i<0?0:V5.i+1)+' / '+len;if(pb)pb.innerHTML=V5.on?'❚❚':V5PLAY;if(pl)pl.classList.toggle('on',V5.on)}
-function v5Stop(){if(V5.on){V5.on=false;V5.tk++;try{speechSynthesis.cancel()}catch(e){}}v5UI()}
+ const cd=v5Cd(V5.n);if(cd&&(V5.cd||V5.ct>0)&&V5.i<0){if(f)f.style.width=Math.round((V5.ct||0)*100/cd[2])+'%';if(ix)ix.textContent=v5Fmt(V5.ct||0)+' / '+v5Fmt(cd[2])}else{if(f)f.style.width=(V5.i<0?0:Math.round((V5.i+1)*100/len))+'%';if(ix)ix.textContent=(V5.i<0?0:V5.i+1)+' / '+len}if(pb)pb.innerHTML=V5.on?'❚❚':V5PLAY;if(pl)pl.classList.toggle('on',V5.on)}
+function v5Stop(){if(V5.on){V5.on=false;V5.tk++;try{speechSynthesis.cancel()}catch(e){}}try{if(V5.a)V5.a.pause()}catch(e){}v5UI()}
 function v5Step(){const x=v5Lx(),tk=V5.tk;if(!V5.on||!x)return;if(!document.querySelector('.v5w')){V5.on=false;return}
  if(V5.i>=x.w.length){if(V5.lp)V5.i=0;else{V5.on=false;V5.i=-1;v5UI();return}}
  const w=x.w[V5.i];v5UI();const el=document.querySelector(`.v5w[data-v5i="${V5.i}"]`);if(el)el.scrollIntoView({block:'center',behavior:'smooth'});
  speakJa(w.sp,.9*V5.r,()=>{if(tk!==V5.tk||!V5.on)return;v5Mark(V5.n,w.sp);if(el){el.classList.add('ok');const p=el.querySelector('.v5p');if(p)p.textContent='✓'}setTimeout(()=>{if(tk!==V5.tk||!V5.on)return;V5.i++;v5Step()},Math.round(700/V5.r))})}
-function v5Start(i){V5.n=+S.v5l;V5.i=i;V5.on=true;V5.tk++;if(typeof stopLines==='function')stopLines();v5Step()}
+function v5Start(i){try{if(V5.a)V5.a.pause()}catch(e){}V5.cd=false;V5.n=+S.v5l;V5.i=i;V5.on=true;V5.tk++;if(typeof stopLines==='function')stopLines();v5Step()}
 window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bkl],[data-bkml],[data-bko],[data-v5l],[data-v5c],[data-v5go]');
  if(!t){const w=e.target.closest&&e.target.closest('.v5w[data-sp]');if(w){v5Mark(+S.v5l,w.dataset.sp);w.classList.add('ok');const p=w.querySelector('.v5p');if(p)p.textContent='✓'}return}
  e.stopPropagation();e.preventDefault();const d=t.dataset;
@@ -36438,10 +36452,11 @@ window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('
  if(d.v5l!==undefined){v5Stop();S.v5l=+d.v5l;render();const m=document.getElementById('jm');if(m)m.scrollTop=0;return}
  if(d.v5go!==undefined){v5Start(+d.v5go);return}
  if(d.v5c){const x=N5L.find(y=>y.n===+S.v5l);if(!x)return;if(V5.n!==+S.v5l){V5.n=+S.v5l;V5.i=-1}
-  if(d.v5c==='pl'){if(V5.on)v5Stop();else v5Start(V5.i<0||V5.i>=x.w.length?0:V5.i)}
+  if(d.v5c==='pl'){if(V5.on)v5Stop();else if(v5Cd(+S.v5l)&&V5.i<0)v5CdPlay();else v5Start(V5.i<0||V5.i>=x.w.length?0:V5.i)}
+  else if((d.v5c==='nx'||d.v5c==='pv')&&v5Cd(+S.v5l)&&V5.i<0){v5CdSeek(d.v5c==='nx'?5:-5)}
   else if(d.v5c==='nx'||d.v5c==='pv'){const j=Math.max(0,Math.min(x.w.length-1,(V5.i<0?0:V5.i)+(d.v5c==='nx'?1:-1)));if(V5.on)v5Start(j);else{V5.i=j;v5UI();speakJa(x.w[j].sp,.9*V5.r)}}
   else if(d.v5c==='lp'){V5.lp=!V5.lp;t.style.opacity=V5.lp?1:.5}
-  else if(d.v5c==='rt'){const R=[0.75,1,1.25];V5.r=R[(R.indexOf(V5.r)+1)%R.length];t.textContent=V5.r+'×'}}
+  else if(d.v5c==='rt'){const R=[0.75,1,1.25];V5.r=R[(R.indexOf(V5.r)+1)%R.length];t.textContent=V5.r+'×';try{if(V5.a)V5.a.playbackRate=V5.r}catch(e){}}}
 },true);
 
 function owlEmpty(){return `<div class="empty mm" style="display:flex;flex-direction:column;align-items:center;gap:4px">${owl('sad',96)}<b style="font-size:15px;color:#1F3A68">${T('ရှာမတွေ့ပါ','見つかりません','No results')}</b><span style="font-size:12.5px">${T('တခြား စကားလုံးနဲ့ ရှာကြည့်ပါ','別のことばで探してみてね','Try another word')}</span></div>`}
@@ -45922,7 +45937,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.484',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.486',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
