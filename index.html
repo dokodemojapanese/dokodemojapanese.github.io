@@ -36423,16 +36423,20 @@ function v5Lesson(c,n,lockCard){const x=N5L.find(y=>y.n===n);if(!x){S.v5l=0;retu
 
 /* v1.0.485 N5 Kotoba CD (みんなの日本語 I) — one bundle n5kt1.mp3; V5CD[lesson]=[startSec,lenSec]. All 25 lessons. */
 const V5CDF='n5kt1.mp3',V5CD={"1":[0.0,93.779],"2":[93.779,93.257],"3":[187.037,96.784],"4":[283.82,127.686],"5":[411.507,117.603],"6":[529.11,109.766],"7":[638.876,91.847],"8":[730.723,125.753],"9":[856.476,103.419],"10":[959.895,95.869],"11":[1055.764,120.555],"12":[1176.32,104.594],"13":[1280.914,72.803],"14":[1353.717,97.358],"15":[1451.075,56.007],"16":[1507.082,118.073],"17":[1625.155,70.87],"18":[1696.025,65.776],"19":[1761.802,54.805],"20":[1816.606,47.125],"21":[1863.731,100.153],"22":[1963.885,70.348],"23":[2034.232,55.771],"24":[2090.004,48.718],"25":[2138.722,42.867]};
+/* v1.0.488: phones only allow play() during the tap itself, so call play() now (muted) and jump to the lesson once the file's header has loaded */
+function auSeekPlay(a,at,r,fail){a.playbackRate=r;
+ if(a.readyState>=1){try{a.currentTime=at}catch(e){}a.muted=false}
+ else{a.muted=true;a.addEventListener('loadedmetadata',()=>{try{a.currentTime=at}catch(e){}a.addEventListener('seeked',()=>{a.muted=false},{once:true});setTimeout(()=>{a.muted=false},1500)},{once:true});try{a.load()}catch(e){}}
+ const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{a.muted=false;if(fail)fail(e)})}
 function v5Cd(n){const c=V5CD[n];return c?[V5CDF,c[0],c[1]]:null}
 function v5Fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
-function v5CdTick(){const a=V5.a,c=v5Cd(V5.n);if(!a||!c||!V5.cd)return;let t=a.currentTime-c[1];
+function v5CdTick(){const a=V5.a,c=v5Cd(V5.n);if(!a||!c||!V5.cd||a.muted)return;let t=a.currentTime-c[1];
  if(t>=c[2]-0.05){if(V5.lp&&V5.on){a.currentTime=c[1];t=0}else{a.pause();V5.on=false;V5.ct=0;t=0;try{const x=N5L.find(y=>y.n===V5.n);if(x)x.w.forEach(w=>v5Mark(V5.n,w.sp))}catch(e){}if(+S.v5l===V5.n)render();return}}
  if(V5.on)V5.ct=Math.max(0,t);v5UI()}
 function v5CdPlay(){const n=+S.v5l,c=v5Cd(n);if(!c)return false;if(V5.n!==n){V5.ct=0}V5.n=n;V5.cd=true;V5.on=true;V5.i=-1;V5.tk++;try{speechSynthesis.cancel()}catch(e){}if(typeof stopLines==='function')stopLines();
  let a=V5.a;if(!a){a=V5.a=new Audio();a.preload='auto';a.addEventListener('timeupdate',v5CdTick);a.addEventListener('ended',v5CdTick)}
  if(a.src.indexOf(c[0])<0)a.src=c[0];
- const go=()=>{a.currentTime=c[1]+(V5.ct||0);a.playbackRate=V5.r;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{V5.on=false;v5UI()})};
- if(a.readyState>=1)go();else a.addEventListener('loadedmetadata',go,{once:true});v5UI();return true}
+ auSeekPlay(a,c[1]+(V5.ct||0),V5.r,()=>{V5.on=false;v5UI()});v5UI();return true}
 function v5CdSeek(d){const a=V5.a,c=v5Cd(+S.v5l);if(!a||!c)return;V5.ct=Math.max(0,Math.min(c[2]-0.5,(V5.ct||0)+d));if(V5.on&&V5.cd)a.currentTime=c[1]+V5.ct;v5UI()}
 
 /* v1.0.487 N5 会話 (みんなの日本語 I Kaiwa CD) — Dev only. One bundle n5kw1.mp3; MKW[lesson]=[startSec,lenSec]. */
@@ -36443,7 +36447,7 @@ function mkMark(n){try{const d=mkDone();d.add(n);localStorage.setItem('myaing.mk
 function mkTitle(n){try{mnLoad();const D=MNS[5].d;if(!D)return '';const re=new RegExp('第\\s*'+n+'\\s*課');const u=D.U.find(u=>re.test(u.t||''));return u&&u.c?u.c:''}catch(e){return ''}}
 function mkUI(){const c=MKW[MK.n],f=document.getElementById('mkbf'),ix=document.getElementById('mkix'),pb=document.getElementById('mkpb'),pl=document.getElementById('mkpl');if(!c)return;
  if(f)f.style.width=Math.round((MK.ct||0)*100/c[1])+'%';if(ix)ix.textContent=v5Fmt(MK.ct||0)+' / '+v5Fmt(c[1]);if(pb)pb.innerHTML=MK.on?'❚❚':V5PLAY;if(pl)pl.classList.toggle('on',MK.on)}
-function mkTick(){const a=MK.a,c=MKW[MK.n];if(!a||!c)return;let t=a.currentTime-c[0];
+function mkTick(){const a=MK.a,c=MKW[MK.n];if(!a||!c||a.muted)return;let t=a.currentTime-c[0];
  if(t>=c[1]-0.05){if(MK.lp&&MK.on){a.currentTime=c[0];t=0}else{a.pause();MK.on=false;MK.ct=0;mkMark(MK.n);if(S.jtab==='mkw')render();return}}
  if(MK.on)MK.ct=Math.max(0,t);mkUI()}
 function mkStop(){MK.on=false;try{if(MK.a)MK.a.pause()}catch(e){}mkUI()}
@@ -36451,8 +36455,7 @@ function mkPlay(){const n=+S.mkl,c=MKW[n];if(!c)return;if(MK.n!==n)MK.ct=0;MK.n=
  try{if(typeof v5Stop==='function')v5Stop();speechSynthesis.cancel()}catch(e){}if(typeof stopLines==='function')stopLines();
  let a=MK.a;if(!a){a=MK.a=new Audio();a.preload='auto';a.addEventListener('timeupdate',mkTick);a.addEventListener('ended',mkTick)}
  if(a.src.indexOf(MKWF)<0)a.src=MKWF;
- const go=()=>{a.currentTime=c[0]+(MK.ct||0);a.playbackRate=MK.r;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{MK.on=false;mkUI()})};
- if(a.readyState>=1)go();else a.addEventListener('loadedmetadata',go,{once:true});mkUI()}
+ auSeekPlay(a,c[0]+(MK.ct||0),MK.r,()=>{MK.on=false;mkUI()});mkUI()}
 function mkwBody(c){const n=+S.mkl||0;if(MK.n!==n&&MK.on)mkStop();const d=mkDone(),N=Object.keys(MKW).length;
  if(!n){let last=0;try{last=+localStorage.getItem('myaing.mkwlast')||0}catch(e){}
   return `<div class="v5s"><div><b>${N}</b><span class="mm">${T('သင်ခန်းစာ','課','lessons')}</span></div><div><b>${d.size} / ${N}</b><span class="mm">${T('နားထောင်ပြီး','聞いた','heard')}</span></div><div><b>💿 CD</b><span class="mm">会話</span></div></div>`+
@@ -45982,7 +45985,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.487',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.488',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
