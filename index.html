@@ -35614,39 +35614,41 @@ ${done?`<div style="font-size:13px;font-weight:800;color:${ok?'#0F9D58':'#E8463A
  try{if(ix>-1&&S.drawer&&(S.dsub||'')===k){const a=document.querySelector('aside');if(a){const L=[a,...a.querySelectorAll('*')];if(L[ix])L[ix].scrollTop=y}}}catch(e){}return r}})();
 function fontLb(k,full){const f=FONTS[k]||FONTS.round;return f.n?(full?T(f.n[0]+' · '+f.n[2],f.n[1]+' · '+f.n[2],f.n[2]+' · '+f.n[1]):T(f.n[0],f.n[1],f.n[2])):f.lb.split(' ').pop()}
 /* v1.0.464 みんなの日本語 初級I 第2版 本冊 → JLPT N5 (Dev app only, ISKG). mn.json={cr,U,ck,cv}; mnp1..3.json = page images (pdf page → webp) */
-const MN={d:null,l:false,img:{},il:{}};
-function mnLoad(){if(MN.d||MN.l)return;MN.l=true;fetch('mn.json').then(r=>r.ok?r.json():null).then(d=>{MN.l=false;if(d){MN.d=d;mnRe()}}).catch(()=>{MN.l=false})}
-function mnImg(p){const D=MN.d;if(!D)return null;const c=D.ck[String(p)];if(!c)return null;const I=MN.img[c];if(I)return I[String(p)]||null;
- if(!MN.il[c]){MN.il[c]=1;fetch('mnp'+c+'.json').then(r=>r.ok?r.json():{}).then(d=>{MN.img[c]=d||{};MN.il[c]=0;mnRe();mnVPaint()}).catch(()=>{MN.il[c]=0})}return null}
-function mnRe(){if(S.view!=='jlpt'||S.jtab!=='grammar'||S.jl!==5)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
-function mnBp(p){return p>=25?p-23:null}
+const MNS={5:{f:'mn',d:null,l:false,img:{},il:{}},4:{f:'mn4',d:null,l:false,img:{},il:{}}};function MNK(){return S.jl===4?4:5}
+try{Object.defineProperty(window,'MN',{get(){return MNS[MNK()]},configurable:true})}catch(e){}
+function mnLoad(){const B=MN;if(B.d||B.l)return;B.l=true;fetch(B.f+'.json').then(r=>r.ok?r.json():null).then(d=>{B.l=false;if(d){B.d=d;mnRe()}}).catch(()=>{B.l=false})}
+function mnImg(p){const B=MN,D=B.d;if(!D)return null;const c=D.ck[String(p)];if(!c)return null;const I=B.img[c];if(I)return I[String(p)]||null;
+ if(!B.il[c]){B.il[c]=1;fetch(B.f+'p'+c+'.json').then(r=>r.ok?r.json():{}).then(d=>{B.img[c]=d||{};B.il[c]=0;mnRe();mnVPaint()}).catch(()=>{B.il[c]=0})}return null}
+function mnRe(){if(S.view!=='jlpt'||!((S.jtab==='grammar'&&S.jl===5)||(S.jtab==='mnna'&&S.jl===4)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
+function mnBp(p){const D=MN.d,o=(D&&D.bp)||23,e=(D&&D.be)||1e9;return p>=o+2&&p<=e?p-o:null}
 function mnLS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
-function mnDone(){return new Set(mnLS('myaing.mnd',[]))}
+function mnDone(){return new Set(mnLS('myaing.mnd'+(MNK()===4?'4':''),[]))}
 function mnGo(i){mnAuStop();S.mnu=i;mnRe();try{const m=document.getElementById('jm');if(m)m.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
-function mnTog(i){const D=mnDone(),k=MN.d.U[i].t;if(D.has(k))D.delete(k);else{D.add(k);try{owlAns(true)}catch(e){}}try{localStorage.setItem('myaing.mnd',JSON.stringify([...D]))}catch(e){}mnRe()}
+function mnTog(i){const D=mnDone(),k=MN.d.U[i].t;if(D.has(k))D.delete(k);else{D.add(k);try{owlAns(true)}catch(e){}}try{localStorage.setItem('myaing.mnd'+(MNK()===4?'4':''),JSON.stringify([...D]))}catch(e){}mnRe()}
 function mnJump(p){const e=document.getElementById('mnpg'+p);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function mnCol(u){return u.k==='l'?['#2F6FED','#0E9F9A','#E25587','#7C5CE0','#E8863A'][Math.floor((u.n-1)/5)%5]:u.k==='r'?'#B3262E':u.k==='m'?'#B7791F':'#475569'}
 function mnPage(p){const src=mnImg(p),bp=mnBp(p);return `<div id="mnpg${p}" onclick="mnView(${p})" style="position:relative;scroll-margin-top:70px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(20,34,61,.08);aspect-ratio:900/1386">${src?`<img src="${src}" alt="" loading="lazy" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${owlLoad(T('စာမျက်နှာ ဖွင့်နေပါတယ်','読み込み中','Loading'))}</div>`}${bp?`<span style="position:absolute;right:8px;bottom:8px;background:rgba(20,34,61,.72);color:#fff;font-size:11.5px;font-weight:800;border-radius:10px;padding:2px 8px">p.${bp}</span>`:''}<span style="position:absolute;right:8px;top:8px;background:rgba(255,255,255,.9);border-radius:12px;padding:2px 7px;font-size:13px">🔍</span></div>`}
 function mnBody(c){mnLoad();const D=MN.d;
  if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
  if(S.mnu!=null&&D.U[S.mnu])return mnUnit(S.mnu);
- const DN=mnDone(),L=D.U.filter(u=>u.k==='l'),ld=L.filter(u=>DN.has(u.t)).length,last=mnLS('myaing.mnlast',null);
+ const DN=mnDone(),L=D.U.filter(u=>u.k==='l'),ld=L.filter(u=>DN.has(u.t)).length,last=mnLS('myaing.mnlast'+(MNK()===4?'4':''),null);
  let h=`<section style="position:relative;overflow:hidden;border-radius:24px;padding:16px;color:#fff;background:radial-gradient(130% 120% at 100% 0%,#5B8DEF 0%,#1F3A68 50%,#0B1226 100%);box-shadow:0 16px 30px -18px #0B1226">
 <span style="position:absolute;right:-10px;bottom:-46px;font-size:150px;font-weight:900;opacity:.07;line-height:1">日</span>
 <div style="display:flex;gap:12px;align-items:center;position:relative"><img src="${D.cv}" alt="" style="flex:none;width:66px;border-radius:3px 8px 8px 3px;box-shadow:-5px 8px 16px rgba(0,0,0,.45);transform:rotate(-3deg);background:#fff">
-<div style="flex:1;min-width:0"><div style="display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:1px;background:#FFD166;color:#14223D;border-radius:9px;padding:2px 8px">JLPT N5 · 教科書</div><div style="font-size:21px;font-weight:900;line-height:1.25;margin-top:4px">みんなの日本語</div><div style="font-size:12.5px;opacity:.85;font-weight:700">初級I 第2版 本冊 · 第1課〜第25課</div></div>
+<div style="flex:1;min-width:0"><div style="display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:1px;background:#FFD166;color:#14223D;border-radius:9px;padding:2px 8px">JLPT ${D.lv||'N5'} · 教科書</div><div style="font-size:21px;font-weight:900;line-height:1.25;margin-top:4px">みんなの日本語</div><div style="font-size:12.5px;opacity:.85;font-weight:700">${esc(D.sub||'初級I 第2版 本冊 · 第1課〜第25課')}</div></div>
 <span style="flex:none;line-height:0">${owl('read',62)}</span></div>
-<div style="display:flex;align-items:center;gap:10px;margin-top:12px;position:relative"><div style="flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden"><i style="display:block;height:100%;width:${Math.round(ld*100/25)}%;background:#FFD166"></i></div><b style="font-size:13px">${ld} / 25 ${T('ပြီး','課','done')}</b></div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:12px;position:relative"><div style="flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden"><i style="display:block;height:100%;width:${Math.round(ld*100/L.length)}%;background:#FFD166"></i></div><b style="font-size:13px">${ld} / ${L.length} ${T('ပြီး','課','done')}</b></div>
 ${last!=null&&D.U[last]?`<button onclick="mnGo(${last})" style="position:relative;margin-top:12px;width:100%;min-height:46px;border:none;border-radius:23px;background:#FFD166;color:#14223D;font-weight:900;font-size:14px">▶ <span class="mm">${T('ဆက်ဖတ်မယ်','続きから','Continue')}</span> · ${esc(D.U[last].t)}</button>`:''}</section>`;
  const tile=(u,i)=>{const col=mnCol(u),dn=DN.has(u.t),big=u.k==='l';return `<button onclick="mnGo(${i})" style="position:relative;text-align:left;border:none;border-radius:18px;background:#fff;padding:${big?'12px':'10px 12px'};box-shadow:0 3px 12px rgba(20,34,61,.07);display:flex;flex-direction:column;gap:3px;border-top:4px solid ${col};${big?'':'grid-column:span 1;'}"><span style="display:flex;align-items:center;gap:6px"><b style="font-size:${big?17:14.5}px;color:${col}">${esc(u.t)}</b>${dn?'<span style="margin-left:auto;width:22px;height:22px;border-radius:11px;background:#0F9D58;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center">✓</span>':''}</span>${u.c?`<small style="font-size:12px;color:#4A5468;line-height:1.45">${big?'💬 ':''}${esc(u.c)}</small>`:''}<small style="font-size:11px;color:#8A93A5;font-weight:700">${mnBp(u.p[0])?'p.'+mnBp(u.p[0])+'–'+mnBp(u.p[u.p.length-1]):T('အစ','前付け','Front')}</small></button>`};
  h+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${D.U.map((u,i)=>u.k==='l'||u.k==='r'||u.k==='m'?tile(u,i):'').join('')}</div>`;
  h+=`<b style="font-size:13px;color:#4A5468;margin:6px 4px 0">📚 ${T('အခြား','その他','More')}</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${D.U.map((u,i)=>u.k==='l'||u.k==='r'||u.k==='m'?'':tile(u,i)).join('')}</div>`;
   h+=`<div style="text-align:center;font-size:11.5px;color:#8A93A5;padding:4px 0">提供：${esc(D.cr)}</div>`;return h}
-function mnUnit(i){const D=MN.d,u=D.U[i],col=mnCol(u),dn=mnDone().has(u.t),N=D.U.length;try{localStorage.setItem('myaing.mnlast',String(i))}catch(e){}
+function mnUnit(i){const D=MN.d,u=D.U[i],col=mnCol(u),dn=mnDone().has(u.t),N=D.U.length;try{localStorage.setItem('myaing.mnlast'+(MNK()===4?'4':''),String(i))}catch(e){}
  let h=`<div style="display:flex;align-items:center;gap:8px"><button onclick="mnAuStop();S.mnu=null;mnRe()" style="flex:none;min-height:38px;border:none;border-radius:19px;background:#EEF2FA;color:#1E5BD8;font-weight:800;padding:0 14px">‹ ${T('စာရင်း','一覧','List')}</button><b style="flex:1;text-align:center;font-size:13px;color:#6B7486">${u.p.length} ${T('မျက်နှာ','ページ','pages')}</b><button onclick="mnGo(${Math.max(0,i-1)})" style="width:38px;height:38px;border-radius:19px;border:none;background:#EEF2FA;font-size:17px;opacity:${i?1:.35}">‹</button><button onclick="mnGo(${Math.min(N-1,i+1)})" style="width:38px;height:38px;border-radius:19px;border:none;background:#EEF2FA;font-size:17px;opacity:${i<N-1?1:.35}">›</button></div>`;
  h+=`<section style="border-radius:22px;padding:14px 16px;color:#fff;background:linear-gradient(140deg,${col},#14223D);display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><b style="font-size:24px">${esc(u.t)}</b>${u.c?`<div style="font-size:14px;font-weight:700;opacity:.92">${u.k==='l'?'💬 会話：':''}${esc(u.c)}</div>`:''}</div><span style="line-height:0">${owl(dn?'trophy':'read',62)}</span></section>`;
  h+=mnAuCard(u,col);
  if(u.sec)h+=`<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;position:sticky;top:0;z-index:3;background:var(--bg,#F3F5F9)">${u.sec.map(([t,p])=>`<button onclick="mnJump(${p})${t==='会話'?";mnPick('w"+u.n+"')":t==='練習C'?";mnPick('L"+u.n+"c1')":t==='問題'?";mnPick('L"+u.n+"m1')":t==='文型・例文'?";mnPick('L"+u.n+"bk')":''}" style="flex:none;min-height:36px;border-radius:18px;border:1.5px solid ${col};background:#fff;color:${col};font-weight:800;font-size:13px;padding:0 12px">${t}</button>`).join('')}</div>`;
+ if(u.ans)h+=`<div style="display:flex;gap:6px;flex-wrap:wrap">${u.ans.map((p,j)=>`<button onclick="mnView(${p})" style="min-height:36px;border-radius:18px;border:none;background:#FFF3D6;color:#8A5A00;font-weight:800;font-size:13px;padding:0 12px">🔑 ${u.k==='l'?(j?'問題 スクリプト・答え':'練習B・C 答え'):'答え'+(u.ans.length>1?' '+(j+1):'')}</button>`).join('')}</div>`;
  h+=u.p.map(mnPage).join('');
  if(u.k==='l'||u.k==='r'||u.k==='m')h+=`<button onclick="mnTog(${i})" style="min-height:50px;border:none;border-radius:25px;background:${dn?'#0F9D58':'#14223D'};color:#fff;font-weight:900;font-size:15px" class="mm">${dn?'✓ '+T('ပြီးပြီ','完了！','Done!'):'☆ '+T('ပြီးရင် နှိပ်ပါ','終わったらタップ','Tap when finished')}</button>`;
  if(D.U[i+1])h+=`<button onclick="mnGo(${i+1})" style="min-height:48px;border:none;border-radius:24px;background:${mnCol(D.U[i+1])};color:#fff;font-weight:900">${esc(D.U[i+1].t)} ›</button>`;
@@ -37970,8 +37972,8 @@ const [p,jm,m,en,cn,pt,ex]=l.split('|');const exs=ex.split(';').map(x=>{const a=
 o.push({ls,p,jm,m,en,n:cn+(pt?'။'+pt:''),exs,ex:exs[0][0],exm:exs[0][1],nx:false})});return o};
 JGD[5]=[];JGD[4]=gParse(G4_RAW);JGD[3]=gParse(G3_RAW);JGD[2]=g2Parse(G2_RAW);
 const JHIDE={5:['grammar'],4:['kaiwa'],3:['kaiwa'],2:['kaiwa'],1:['kaiwa']}; // sections removed: N5 grammar · 会話 (Kaiwa) is N5 only
-const jHid=(L,k)=>(JHIDE[L]||[]).includes(k)&&!(L===5&&k==='grammar'&&typeof ISKG==='function'&&ISKG());
-const JTABS=[['kotoba','語彙','Kotoba'],['kanji','漢字','Kanji'],['kaiwa','会話','Kaiwa'],['grammar','文法','Grammar'],['reading','読解','Reading'],['listening','聴解','Listening']];
+const jHid=(L,k)=>k==='mnna'?!(L===4&&typeof ISKG==='function'&&ISKG()):(JHIDE[L]||[]).includes(k)&&!(L===5&&k==='grammar'&&typeof ISKG==='function'&&ISKG());
+const JTABS=[['kotoba','語彙','Kotoba'],['kanji','漢字','Kanji'],['kaiwa','会話','Kaiwa'],['grammar','文法','Grammar'],['mnna','みんな','Textbook'],['reading','読解','Reading'],['listening','聴解','Listening']];
 /* v1.0.178 N5 会話 Kaiwa, lessons 1–25: Dokodemo's own videos/audio on the Telegram channel (posts in lesson order).
    KAIWA_TG[n-1] = Telegram post number of lesson n. To fix one lesson, change its number here. */
 const KAIWA_CH='dokodemonihongo';
@@ -44025,7 +44027,7 @@ function renderJlpt(){
 <span class="mm" style="font-size:14px;font-weight:700;color:#14223D">${k.m}</span>${k.en?`<span style="font-size:12px;color:#17699A;font-weight:600">${k.en}</span>`:''}
 <span style="font-size:12px;color:#6B7486">音 ${k.on}</span><span style="font-size:12px;color:#6B7486">訓 ${k.kun}</span>
 <span style="font-size:14px;margin-top:4px;background:#F3F5F9;border-radius:10px;padding:3px 10px">${k.ex}${S.furi?`<small style="color:#6B7486"> ${k.exr}</small>`:''}</span></button>`).join('')+'</div>'+lockCard(JKD[L].length-FREE.kanji,'လုံး');
-  }else if(tab==='grammar'){
+  }else if(tab==='mnna'&&typeof mnBody==='function'){body=mnBody(c)}else if(tab==='grammar'){
     if(L===2&&typeof ISKG==='function'&&ISKG()&&typeof sgkBody==='function'){body=sgkBody(c)}else if(L===5&&typeof ISKG==='function'&&ISKG()&&typeof mnBody==='function'){body=mnBody(c)}else if(L===5||L===4||L===3||L===2){body=g5Body(c,lim,lockCard,L)}else if(L===1){body=n1gBody(c,lim,lockCard)}else body=`<div class="mm" style="font-size:13px;color:#4A5468;text-align:center">${T(`N${L} သဒ္ဒါ ${JGD[L].length} ခု · ဥပမာကို နှိပ်ရင် အသံထွက်ပါတယ်`,`N${L} 文法 ${JGD[L].length}項目 · 例文をタップで発音`,`N${L} · ${JGD[L].length} grammar points · tap example to hear`)}</div>`+lim(JGD[L]).map((g,i)=>`<div style="background:#fff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 3px 10px rgba(20,34,61,.05)">
 <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;font-weight:800;color:#fff;background:${c};border-radius:8px;padding:2px 8px">${i+1}</span><b style="font-size:19px">${g.p}</b></div>
 <div class="mm" style="font-size:15px;font-weight:700;color:#1F3A68">${g.m}</div>
@@ -45155,7 +45157,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.467',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.468',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
