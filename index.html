@@ -35830,6 +35830,59 @@ function zdVPaint(){const o=document.getElementById('zdvov');if(!o||!ZD.d)return
 function zdMaxP(){return ZD.d?ZD.d.n-ZD.d.bp-4:999}
 (function(){const st=document.createElement('style');st.textContent='@keyframes zdPulse{0%,100%{border-color:#FFB020}50%{border-color:#fff}}';document.head.appendChild(st)})();
 
+/* v1.0.474 漢字マスターN1 (Dev only, ISKG) → JLPT N1 漢字 tab. kmn1.json={cr,cv,U,ck,bp}; kmn1p1..2.json = page images */
+const AKM={d:null,l:false,img:{},il:{}};
+function akmLoad(){if(AKM.d||AKM.l)return;AKM.l=true;fetch('kmn1.json').then(r=>r.ok?r.json():null).then(d=>{AKM.l=false;if(d){AKM.d=d;akmRe()}}).catch(()=>{AKM.l=false})}
+function akmImg(p){const D=AKM.d;if(!D)return null;const c=D.ck[String(p)];if(!c)return null;const I=AKM.img[c];if(I)return I[String(p)]||null;
+ if(!AKM.il[c]){AKM.il[c]=1;fetch('kmn1p'+c+'.json').then(r=>r.ok?r.json():{}).then(d=>{AKM.img[c]=d||{};AKM.il[c]=0;akmRe();akmVPaint()}).catch(()=>{AKM.il[c]=0})}return null}
+function akmRe(){if(S.view!=='jlpt'||S.jtab!=='kanji'||S.jl!==1)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
+function akmBp(p){const D=AKM.d;return D&&D.bp[String(p)]||null}
+function akmLS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
+function akmDone(){return new Set(akmLS('myaing.akmd',[]))}
+function akmGo(i){S.akmu=i;try{localStorage.setItem('myaing.akmlast',JSON.stringify(i))}catch(e){}akmRe();try{const m=document.getElementById('jm');if(m)m.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
+function akmTog(i){const D=akmDone(),k=AKM.d.U[i].t;if(D.has(k))D.delete(k);else{D.add(k);try{owlAns(true)}catch(e){}}try{localStorage.setItem('myaing.akmd',JSON.stringify([...D]))}catch(e){}akmRe()}
+function akmSw(off){S.akmOff=off;S.akmu=null;akmRe()}
+function akmBar(c){const on=!S.akmOff,B=(a,l)=>`<button onclick="akmSw(${a?'false':'true'})" style="flex:1;min-height:40px;border:none;border-radius:20px;font-weight:900;font-size:13.5px;background:${a===on?'#14223D':'transparent'};color:${a===on?'#fff':'#4A5468'}">${l}</button>`;
+ return `<div style="display:flex;gap:4px;background:#E9EDF4;border-radius:24px;padding:4px">${B(true,'📘 漢字マスターN1')}${B(false,T('📋 ခန်းဂျီးစာရင်း','📋 漢字リスト','📋 Kanji list'))}</div>`}
+const AKMC={x:'#64748B',l:'#2F6FED',a:'#E8863A',q:'#7C5CE0',m:'#D6336C',r:'#0E9F9A',i:'#475569',n:'#B7791F'};
+function akmCol(u){if(u.k!=='l')return AKMC[u.k]||'#475569';const n=parseInt(u.t)||1;return u.s==='熟達編'?['#0E9F9A','#2B8A3E','#1C7ED6','#5F3DC4'][Math.floor((n-15)/4)%4]:u.s==='難読編'?'#C92A2A':['#2F6FED','#E25587','#7C5CE0','#E8863A','#0E9F9A','#1098AD','#C2255C'][Math.floor((n-1)/2)%7]}
+function akmIco(k){return {x:'📑',l:'漢',a:'🏆',q:'🎯',m:'📝',r:'✨',i:'🔎',n:'🔑'}[k]||'📘'}
+function akmBody(c){akmLoad();const D=AKM.d;
+ if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
+ if(S.akmu!=null&&D.U[S.akmu])return akmUnit(S.akmu);
+ const DN=akmDone(),L=D.U.filter(u=>'laqm'.includes(u.k)),ld=L.filter(u=>DN.has(u.t)).length,last=akmLS('myaing.akmlast',null),pc=Math.round(ld*100/L.length);
+ let h=`<section style="position:relative;overflow:hidden;border-radius:24px;padding:16px;color:#fff;background:radial-gradient(130% 120% at 100% 0%,#FFB020 0%,#E8590C 45%,#2B1205 100%);box-shadow:0 16px 30px -18px #2B1205">
+<div style="display:flex;gap:14px;align-items:center"><img src="${D.cv}" alt="" style="width:76px;border-radius:8px;box-shadow:0 8px 18px -8px #000;flex:none"><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:800;opacity:.85">Kanji for advanced level</div><div style="font-size:25px;font-weight:900;line-height:1.15">漢字マスター N1</div><div class="mm" style="font-size:13px;opacity:.92">${T('必修編・熟達編・難読編 · ၃၀ ခန်း','必修編・熟達編・難読編 · 全30章','Core · Advanced · Hard readings · 30 chapters')}</div></div><span style="flex:none;line-height:0">${owl(pc>=100?'trophy':'read',58)}</span></div>
+<div style="margin-top:12px;height:10px;border-radius:5px;background:rgba(255,255,255,.25);overflow:hidden"><div style="height:100%;width:${pc}%;background:#FFE066;border-radius:5px"></div></div>
+<div class="mm" style="font-size:12.5px;margin-top:4px;opacity:.9">${T(`ပြီးပြီ ${ld}/${L.length}`,`完了 ${ld}/${L.length}`,`Done ${ld}/${L.length}`)} · ${pc}%</div>
+${last!=null&&D.U[last]?`<button onclick="akmGo(${last})" style="margin-top:12px;width:100%;min-height:46px;border:none;border-radius:23px;background:#FFE066;color:#2B1205;font-weight:900;font-size:14px">▶ <span class="mm">${T('ဆက်လေ့လာမယ်','続きから','Continue')}</span> · ${esc(D.U[last].t)}</button>`:''}</section>`;
+ let sec='';
+ D.U.forEach((u,i)=>{const s=u.s||'';if(s!==sec){sec=s;h+=`<b style="font-size:16px;margin-top:6px;color:#14223D">${s==='必修編'?'📗 必修編':s==='熟達編'?'📘 熟達編':s==='難読編'?'📕 難読編':s?'📎 '+s:'📑 '+T('စတင်','はじめに','Start')}</b>`}
+  const col=akmCol(u),dn=DN.has(u.t),bp=akmBp(u.p[0]);
+  h+=`<button onclick="akmGo(${i})" style="display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:none;border-left:5px solid ${col};border-radius:16px;padding:11px 14px;box-shadow:0 2px 8px rgba(20,34,61,.05)"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:${col}1A;color:${col};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:${u.k==='l'?'20px':'19px'}">${u.k==='l'?(parseInt(u.t)||'漢'):akmIco(u.k)}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15px;color:#14223D">${esc(u.t)}</b><span style="font-size:12px;color:#8A93A6">${bp?'p.'+bp+' · ':''}${u.p.length} ${T('မျက်နှာ','ページ','pages')}</span></span>${dn?'<span style="color:#0F9D58;font-size:20px;font-weight:900">✓</span>':`<span style="color:${col};font-size:20px">›</span>`}</button>`});
+ h+=`<div style="text-align:center;font-size:11px;color:#8A93A5;padding-bottom:80px">提供：${esc(D.cr)}</div>`;return h}
+function akmPage(p){const src=akmImg(p),bp=akmBp(p);return `<div id="akmpg${p}" onclick="akmView(${p})" style="position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(20,34,61,.08);aspect-ratio:900/1259">${src?`<img src="${src}" alt="" loading="lazy" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${owlLoad(T('စာမျက်နှာ ဖွင့်နေပါတယ်','読み込み中','Loading'))}</div>`}${bp?`<span style="position:absolute;right:8px;bottom:8px;background:rgba(20,34,61,.75);color:#fff;font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px">p.${bp} 🔍</span>`:''}</div>`}
+function akmUnit(i){const D=AKM.d,u=D.U[i],col=akmCol(u),dn=akmDone().has(u.t),N=D.U.length;
+ let h=`<div style="display:flex;align-items:center;gap:8px"><button onclick="S.akmu=null;akmRe()" style="flex:none;min-height:38px;border:none;border-radius:19px;background:#EEF2FA;color:#1E5BD8;font-weight:800;padding:0 14px">‹ ${T('စာရင်း','一覧','List')}</button><b style="flex:1;text-align:center;font-size:13px;color:#6B7486">${u.p.length} ${T('မျက်နှာ','ページ','pages')}</b><button onclick="akmGo(${Math.max(0,i-1)})" style="width:38px;height:38px;border-radius:19px;border:none;background:#EEF2FA;font-size:17px;opacity:${i?1:.35}">‹</button><button onclick="akmGo(${Math.min(N-1,i+1)})" style="width:38px;height:38px;border-radius:19px;border:none;background:#EEF2FA;font-size:17px;opacity:${i<N-1?1:.35}">›</button></div>
+<section style="border-radius:22px;padding:14px 16px;color:#fff;background:linear-gradient(140deg,${col},#14223D);display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0">${u.s?`<div style="font-size:12px;font-weight:800;opacity:.85">${esc(u.s)}</div>`:''}<b style="font-size:22px;line-height:1.25">${esc(u.t)}</b></div><span style="line-height:0">${owl(dn?'trophy':u.k==='l'?'read':'cheer',60)}</span></section>`;
+ if(u.ans)h+=`<div style="display:flex;gap:6px;flex-wrap:wrap">${u.ans.map((p,j)=>`<button onclick="akmView(${p})" style="min-height:38px;border-radius:19px;border:none;background:#FFF3D6;color:#8A5A00;font-weight:800;font-size:13px;padding:0 14px">🔑 ${T('အဖြေ','解答','Answers')}${u.ans.length>1?' '+(j+1):''} · p.${akmBp(p)}</button>`).join('')}</div>`;
+ h+=u.p.map(akmPage).join('');
+ if('laqm'.includes(u.k))h+=`<button onclick="akmTog(${i})" style="min-height:50px;border:none;border-radius:25px;background:${dn?'#0F9D58':'#14223D'};color:#fff;font-weight:900;font-size:15px" class="mm">${dn?'✓ '+T('ပြီးပြီ','完了！','Done!'):'☆ '+T('ပြီးရင် နှိပ်ပါ','終わったらタップ','Tap when finished')}</button>`;
+ if(D.U[i+1])h+=`<button onclick="akmGo(${i+1})" style="min-height:48px;border:none;border-radius:24px;background:${akmCol(D.U[i+1])};color:#fff;font-weight:900">${esc(D.U[i+1].t)} ›</button>`;
+ h+=`<div style="text-align:center;font-size:11px;color:#8A93A5;padding-bottom:80px">提供：${esc(D.cr)}</div>`;return h}
+/* full-screen viewer */
+const AKMV={p:0,z:1};
+function akmView(p){AKMV.p=p;AKMV.z=1;let o=document.getElementById('akmvov');if(!o){o=document.createElement('div');o.id='akmvov';o.style.cssText='position:fixed;inset:0;z-index:9990;background:#0B1226;display:flex;flex-direction:column';document.body.appendChild(o);
+ let sx=0,sy=0;o.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});o.addEventListener('touchend',e=>{if(AKMV.z>1)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)akmVStep(dx<0?1:-1)},{passive:true})}
+ akmVPaint()}
+function akmVStep(d){const p=AKMV.p+d;if(p>=1&&p<=238){AKMV.p=p;AKMV.z=1;akmVPaint()}}
+function akmVZoom(d){AKMV.z=Math.max(1,Math.min(3,AKMV.z+d));akmVPaint()}
+function akmVClose(){const o=document.getElementById('akmvov');if(o)o.remove();const e=document.getElementById('akmpg'+AKMV.p);if(e)e.scrollIntoView({block:'center'})}
+function akmVPaint(){const o=document.getElementById('akmvov');if(!o)return;const p=AKMV.p,src=akmImg(p),bp=akmBp(p),B='min-width:44px;height:44px;border-radius:22px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:18px;font-weight:900';
+ o.innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px"><button onclick="akmVClose()" style="${B}">✕</button><b style="flex:1;text-align:center;color:#fff;font-size:15px">${bp?'p.'+bp:''}</b><button onclick="akmVZoom(-.5)" style="${B}">−</button><button onclick="akmVZoom(.5)" style="${B}">＋</button></div>
+<div style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom"><div style="width:${AKMV.z*100}%;margin:0 auto">${src?`<img src="${src}" alt="" style="display:block;width:100%;background:#fff">`:`<div style="padding:80px 0;text-align:center;color:#fff">${owlLoad()}</div>`}</div></div>
+<div style="display:flex;gap:10px;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 10px)"><button onclick="akmVStep(-1)" style="${B};flex:1">‹</button><button onclick="akmVStep(1)" style="${B};flex:1">›</button></div>`}
+
 function owlEmpty(){return `<div class="empty mm" style="display:flex;flex-direction:column;align-items:center;gap:4px">${owl('sad',96)}<b style="font-size:15px;color:#1F3A68">${T('ရှာမတွေ့ပါ','見つかりません','No results')}</b><span style="font-size:12.5px">${T('တခြား စကားလုံးနဲ့ ရှာကြည့်ပါ','別のことばで探してみてね','Try another word')}</span></div>`}
 /* ---------- Tile open / close animation (zoom from tile) ---------- */
 const TA={rect:null,txt:'',tab:''};
@@ -44153,7 +44206,7 @@ function renderJlpt(){
       return `<button class="wc" data-sp="${say}" style="content-visibility:auto;contain-intrinsic-size:auto 64px;width:100%;border:none;background:#fff;border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;text-align:left;box-shadow:0 3px 10px rgba(20,34,61,.05);min-height:56px;${S.kSay===say?'outline:2px solid #E8463A;':''}"><span style="display:flex;flex-direction:column"><span style="font-size:20px;font-weight:800;line-height:1.3">${top}</span>${sub?`<span style="font-size:12px;color:#6B7486">${sub}</span>`:''}</span><span style="display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);padding-left:10px"><span class="mm" style="font-size:14px;font-weight:600;color:#1F3A68">${w.m}</span>${w.en?`<span class="wce" style="font-size:13px;color:#4A5468">${w.en}</span>`:''}</span></button>`}).join('')+lockCard(ws.length-FREE.kotoba,'လုံး');
     if(L!==5&&TG(L)){body=tgBar(L,c)+(tgOn(L)?tgBody(L,c,lockCard):body)}
   }else if(tab==='kanji'&&(L===5||L===4||L===2||L===1||(L===3&&S.k3v!==1))){
-    body=(L===3?k3vBar(c):'')+kmBar(L,c)+kanjiLessons(c);
+    body=(L===1&&typeof akmBody==='function'&&typeof ISKG==='function'&&ISKG())?akmBar(c)+(S.akmOff?kmBar(L,c)+kanjiLessons(c):akmBody(c)):(L===3?k3vBar(c):'')+kmBar(L,c)+kanjiLessons(c);
   }else if(tab==='kanji'){
     body=(L===3?k3vBar(c):'')+`<div class="mm" style="font-size:13px;color:#4A5468;text-align:center">${T(`N${L} Kanji ${JKD[L].length} လုံး · နှိပ်ရင် ဥပမာ အသံထွက်ပါတယ်`,`N${L} 漢字 ${JKD[L].length}字 · タップで例を発音`,`N${L} · ${JKD[L].length} kanji · tap for example`)}</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">`+lim(JKD[L]).map(k=>`<button onclick="kdOpenK('${k.k}')" style="content-visibility:auto;contain-intrinsic-size:auto 200px;border:2px solid ${S.kSay===k.exr?'#E8463A':'transparent'};background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 3px 10px rgba(20,34,61,.06);text-align:center">
 <span style="font-size:46px;font-weight:700;line-height:1.1;color:${c}">${k.k}</span>
@@ -45290,7 +45343,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.473',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.474',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
