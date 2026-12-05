@@ -36348,16 +36348,20 @@ Object.assign(S,{bk:null,bkL:0,v5l:0,bkmL:5});
 .v5r b{font-size:16px;color:#14223D}.v5r .mm{font-size:12px;color:#6B7486}
 .v5pb{height:5px;background:#E3E7EF;border-radius:3px;margin-top:6px;overflow:hidden}.v5pb i{display:block;height:100%;background:#126B5A}
 .v5go{width:40px;height:40px;border-radius:50%;background:#1F3A68;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
-.v5hd{display:flex;align-items:center;gap:10px}.v5hd button{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #E1E6EF;background:#fff;font-size:20px;color:#1F3A68}
+.v5hd{display:flex;align-items:center;gap:10px}
+.kvr{grid-template-columns:46px minmax(0,1fr) 30px}.kvr .v5no{background:color-mix(in srgb,var(--kc) 12%,#fff);color:var(--kc)}.kvr.done .v5no{background:var(--kc);color:#fff}.kvr.cur{border-color:var(--kc)}.kvr .v5pb i{background:var(--kc)}.kvr .v5go{width:30px;height:30px;background:color-mix(in srgb,var(--kc) 12%,#fff);color:var(--kc);font-size:18px;font-weight:800}.kvr.done .v5go{background:var(--kc);color:#fff}.kvs b{color:var(--kc)}
+.kvpn{display:flex;gap:6px;flex:none}.kvpn button{width:38px;height:38px;border-radius:50%;border:1px solid #E1E6EF;background:#fff;font-size:18px;color:#1F3A68}.kvpn span{width:38px}.v5hd button{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #E1E6EF;background:#fff;font-size:20px;color:#1F3A68}
 .v5hd b{font-size:18px;color:#14223D;display:block}.v5hd span{font-size:12px;color:#6B7486}
-.v5pl{position:sticky;top:-2px;z-index:3;box-shadow:0 6px 16px rgba(20,34,61,.18);border-radius:20px;background:linear-gradient(135deg,#126B5A,#1F3A68);color:#fff;padding:12px 14px}
-.v5pl .r1{display:flex;align-items:center;gap:10px}.v5disc{width:44px;height:44px;border-radius:50%;flex:none;background:radial-gradient(circle,#fff 0 4px,#9FD8CB 5px 9px,#E8F3F0 10px 20px,#126B5A 21px)}
+.v5pl{position:sticky;top:-6px;z-index:3;box-shadow:0 -9px 0 5px #F3F5F9,0 4px 12px rgba(20,34,61,.22);border-radius:16px;background:linear-gradient(120deg,#126B5A,#1F3A68);color:#fff;padding:0;overflow:visible}
+.v5pl .r1{display:flex;align-items:center;gap:7px;padding:8px 8px 7px 10px}
+.v5disc{width:28px;height:28px;border-radius:50%;flex:none;background:radial-gradient(circle,#fff 0 2px,#9FD8CB 3px 5px,#E8F3F0 6px 12px,#126B5A 13px)}
 .v5pl.on .v5disc{animation:v5spin 2.4s linear infinite}@keyframes v5spin{to{transform:rotate(360deg)}}
-.v5pl b{font-size:15px}.v5pl small{display:block;font-size:11.5px;opacity:.85}
-.v5bar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin:10px 0 6px;overflow:hidden}.v5bar i{display:block;height:100%;background:#FFD23F;transition:width .3s}
-.v5ct{display:flex;align-items:center;justify-content:space-between;font-size:12.5px}.v5ct div{display:flex;gap:7px}
-.v5ct button{display:flex;align-items:center;justify-content:center;padding:0;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:800}
-.v5ct button.pl{width:44px;height:44px;background:#fff;color:#1F3A68;font-size:17px}
+.v5in{flex:1;min-width:0}.v5pl b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v5pl small{display:block;font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v5bar{height:3px;background:rgba(255,255,255,.18);border-radius:0 0 16px 16px;overflow:hidden}.v5bar i{display:block;height:100%;background:#FFD23F;transition:width .3s}
+.v5ct{display:flex;align-items:center;gap:5px;flex:none}
+.v5ct button{display:flex;align-items:center;justify-content:center;padding:0;width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:12px;font-weight:800}
+.v5ct button.lp{width:26px;height:26px;background:none;font-size:15px}.v5ct button.rt{width:34px;border-radius:16px;font-size:11.5px}
+.v5ct button.pl{width:40px;height:40px;background:#fff;color:#1F3A68;font-size:15px}
 .v5w{width:100%;background:#fff;border-radius:16px;padding:10px 12px 10px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:10px;align-items:center;text-align:left;box-shadow:0 3px 10px rgba(20,34,61,.05);min-height:56px;border:2px solid transparent;cursor:pointer}
 .v5w.on{border-color:#FFD23F;background:#FFFBEA}
 .v5w .v5p{width:34px;height:34px;border-radius:50%;border:none;background:#E8F3F0;color:#126B5A;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0}
@@ -36405,9 +36409,7 @@ function v5Lesson(c,n,lockCard){const x=N5L.find(y=>y.n===n);if(!x){S.v5l=0;retu
  const head=`<div class="v5hd"><button data-v5l="0" aria-label="Back">‹</button><div><b>第 ${n} 課</b><span class="mm">${T(`သင်ခန်းစာ ${MMD(n)} · ${len} လုံး · မှတ်ပြီး ${d.size}`,`${len}語 · 覚えた ${d.size}`,`Lesson ${n} · ${len} words · learned ${d.size}`)}</span></div></div>`;
  if(!PRO_OK&&n>1)return head+lockCard(len,'လုံး');
  const on=V5.on&&V5.n===n,i=V5.n===n?V5.i:-1;
- const pl=`<div class="v5pl${on?' on':''}" id="v5pl"><div class="r1"><span class="v5disc"></span><div><b>🔊 ${T('အသံ · အစဉ်လိုက်','音声 · 順番に再生','Audio · in order')}</b><small class="mm">${T('CD ဖိုင် ရရင် CD အသံနဲ့ အစားထိုးပါမယ်','CD音声は準備中','CD audio coming soon')}</small></div></div>
-<div class="v5bar"><i id="v5bf" style="width:${i<0?0:Math.round((i+1)*100/len)}%"></i></div>
-<div class="v5ct"><span id="v5ix">${i<0?0:i+1} / ${len}</span><div><button data-v5c="lp" style="opacity:${V5.lp?1:.5}">⟲</button><button data-v5c="pv">⏮</button><button data-v5c="pl" class="pl" id="v5pb">${on?'❚❚':V5PLAY}</button><button data-v5c="nx">⏭</button><button data-v5c="rt" id="v5rt">${V5.r}×</button></div></div></div>`;
+ const pl=`<div class="v5pl${on?' on':''}" id="v5pl"><div class="r1"><span class="v5disc"></span><div class="v5in"><b>第 ${n} 課 · <span class="mm">${T('အသံ','音声','Audio')}</span></b><small class="mm"><span id="v5ix">${i<0?0:i+1} / ${len}</span> · TTS</small></div><div class="v5ct"><button data-v5c="lp" class="lp" style="opacity:${V5.lp?1:.45}" aria-label="Loop">⟲</button><button data-v5c="pv" aria-label="Previous">⏮</button><button data-v5c="pl" class="pl" id="v5pb" aria-label="Play">${on?'❚❚':V5PLAY}</button><button data-v5c="nx" aria-label="Next">⏭</button><button data-v5c="rt" id="v5rt" class="rt">${V5.r}×</button></div></div><div class="v5bar"><i id="v5bf" style="width:${i<0?0:Math.round((i+1)*100/len)}%"></i></div></div>`;
  const G=['','I','II','III'];let sec='w',h='';
  x.w.forEach((w,j)=>{if(w.sec!==sec){sec=w.sec;h+=`<div class="mm" style="font-size:12.5px;font-weight:800;color:#6B7486;padding:4px 4px 0">〈${T(N5SEC[sec][0],N5SEC[sec][1],N5SEC[sec][2])}〉</div>`}
   const top=w.k||w.r,sub=w.k&&S.furi?w.r:'',long=top.length>9;
@@ -44164,12 +44166,29 @@ function strokeBoxOld(K,c){
 <div class="mm" style="font-size:11px;color:#8A93A5;text-align:center">${T('ဆွဲချက်ပုံကို ရိုးရှင်းအောင် ပြထားတာပါ — အစဉ်နဲ့ ဦးတည်ရာကို ကြည့်ပါ','簡略化した図です。順番と方向を見てください','Simplified diagram — follow the order and direction')}</div></div>`;
 }
 function fixStrokes(){try{document.querySelectorAll('path.kst').forEach(p=>{const L=Math.ceil(p.getTotalLength())+2;p.style.strokeDasharray=L;p.style.strokeDashoffset=L})}catch(e){}}
+/* v1.0.483 Dev: 漢字 lessons as a vertical list (like N5 語彙); open a lesson → kanji strip + card as before */
+function kvKey(KLX){return S.jl+':'+(KLX.km?'km':KLX===KL1?'k1':'d')+':'+KLX.length+':'+(S.k3v||0)}
+function kvSeenSet(){try{return new Set(JSON.parse(localStorage.getItem('myaing.kvs')||'[]'))}catch(e){return new Set()}}
+function kvSeen(k){try{const a=kvSeenSet();if(a.has(k))return;a.add(k);localStorage.setItem('myaing.kvs',JSON.stringify([...a]))}catch(e){}}
+function kvTitle(x){return x.wd?T(`${MMD(x.wd.split('-')[0])} ပတ် ${MMD(x.wd.split('-')[1])} ရက်`,`第${x.wd.split('-')[0]}週 ${x.wd.split('-')[1]}日目`,`Week ${x.wd.split('-')[0]} · Day ${x.wd.split('-')[1]}`):(x.t?T(...x.t):'')}
+function kvList(c,KLX,ky){const seen=kvSeenSet();let last=-1;try{last=+(JSON.parse(localStorage.getItem('myaing.kvl')||'{}')[ky]);if(isNaN(last))last=-1}catch(e){}
+ const tot=KLX.reduce((n,x)=>n+x.K.length,0),kn=KLX.reduce((n,x)=>n+x.K.filter(k=>seen.has(k.k)).length,0),fin=KLX.filter(x=>x.K.every(k=>seen.has(k.k))).length;
+ let ch=null,h='';
+ KLX.forEach((x,i)=>{if(x.ch!=null&&x.ch!==ch){ch=x.ch;const tt=x.ct?x.ct[1]:(x.t?x.t[1]:'').replace(/\s*[①-⑥]$/,'');const tm=x.ct?x.ct[0]:(x.t?x.t[0]:'').replace(/\s*[①-⑥]$/,'');h+=`<div style="padding:8px 4px 0;display:flex;align-items:baseline;gap:8px"><b style="font-size:15px;color:${c}">第${ch}章 ${esc(tt)}</b><span class="mm" style="font-size:12px;color:#6B7486">${esc(tm)}</span></div>`}
+  const k=x.K.filter(q=>seen.has(q.k)).length,p=Math.round(k*100/(x.K.length||1)),done=x.K.length&&k>=x.K.length,lk=!PRO_OK&&i>=2;
+  h+=`<button class="v5r kvr${done?' done':''}${i===last&&!done?' cur':''}" data-kl="${i}" style="--kc:${c}"><span class="v5no"><small>${x.ch!=null?'課':'No.'}</small>${i+1}</span><span style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="mm">${esc(kvTitle(x))}</b><span style="display:block;font-size:15px;color:#14223D;letter-spacing:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.K.slice(0,8).map(q=>q.k).join('')}${x.K.length>8?'…':''}</span><span class="mm" style="display:block">${T(`ကန်ဂျီ ${MMD(x.K.length)} လုံး`,`${x.K.length}字`,`${x.K.length} kanji`)}</span><span class="v5pb"><i style="width:${p}%"></i></span></span><span class="v5go">${lk?'👑':done?'✓':'›'}</span></button>`});
+ return `<div class="v5s kvs" style="--kc:${c}"><div><b>${tot}</b><span class="mm">${T('ကန်ဂျီ','漢字','kanji')}</span></div><div><b>${kn}</b><span class="mm">${T('ကြည့်ပြီး','見た','seen')}</span></div><div><b>${fin} / ${KLX.length}</b><span class="mm">${T('ပြီးပြီ','完了','done')}</span></div></div><div style="display:flex;flex-direction:column;gap:8px">${h}</div>`}
+function kvHead(c,ls,KLX){const i=KLX.indexOf(ls);try{const o=JSON.parse(localStorage.getItem('myaing.kvl')||'{}');o[kvKey(KLX)]=i;localStorage.setItem('myaing.kvl',JSON.stringify(o))}catch(e){}
+ const n=ls.K.length,nb=(j,t)=>j>=0&&j<KLX.length?`<button data-kl="${j}">${t}</button>`:'<span></span>';
+ return `<div class="v5hd"><button data-kvb="1" aria-label="Back">‹</button><div style="min-width:0;flex:1"><b class="mm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i+1}. ${esc(kvTitle(ls))}</b><span class="mm">${ls.ch!=null?`第${ls.ch}章 · `:''}${T(`ကန်ဂျီ ${MMD(n)} လုံး`,`${n}字`,`${n} kanji`)} · ${i+1} / ${KLX.length}</span></div></div>`}
 /* v1.0.221 N2 漢字 credit line (AKI JLC vocabulary) */
 function kl2Credit(ls){return ''}
-function kanjiLessons(c){const KLX=KLA();
+function kanjiLessons(c){const KLX=KLA();const KV=typeof ISKG==='function'&&ISKG();
+  if(KV&&S.kvo!==kvKey(KLX))return kvList(c,KLX,kvKey(KLX));
   const ls=KLX[S.kl]||KLX[0],K=ls.K[S.kk]||ls.K[0];if(KLX.km)kmW(K);
   const total=KLX.reduce((n,x)=>n+x.K.length,0);let start=0;for(let i=0;i<S.kl;i++)start+=KLX[i].K.length;
-  const lchips=KLX===KL1?kl1Head(c,ls,KLX):KLX.km?kmHead(c,ls,KLX):`<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px">${KLX.map((x,i)=>`<button data-kl="${i}" style="flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid ${i===S.kl?c:'#D5DCE8'};background:${i===S.kl?c:'#fff'};color:${i===S.kl?'#fff':'#1F3A68'};font-size:14px;font-weight:700;white-space:nowrap">${x.wd?`<span style="opacity:.75;font-size:12px">${T(`${MMD(x.wd.split('-')[0])} ပတ် ${MMD(x.wd.split('-')[1])} ရက်`,`第${x.wd.split('-')[0]}週 ${x.wd.split('-')[1]}日目`,`W${x.wd.split('-')[0]}·D${x.wd.split('-')[1]}`)}</span> `:`${i+1}. `}${T(...x.t)}</button>`).join('')}</div>${KLX===KL2?kl2Credit(ls):''}`;
+  if(KV)kvSeen(K.k);
+  const lchips=KV?kvHead(c,ls,KLX):KLX===KL1?kl1Head(c,ls,KLX):KLX.km?kmHead(c,ls,KLX):`<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px">${KLX.map((x,i)=>`<button data-kl="${i}" style="flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid ${i===S.kl?c:'#D5DCE8'};background:${i===S.kl?c:'#fff'};color:${i===S.kl?'#fff':'#1F3A68'};font-size:14px;font-weight:700;white-space:nowrap">${x.wd?`<span style="opacity:.75;font-size:12px">${T(`${MMD(x.wd.split('-')[0])} ပတ် ${MMD(x.wd.split('-')[1])} ရက်`,`第${x.wd.split('-')[0]}週 ${x.wd.split('-')[1]}日目`,`W${x.wd.split('-')[0]}·D${x.wd.split('-')[1]}`)}</span> `:`${i+1}. `}${T(...x.t)}</button>`).join('')}</div>${KLX===KL2?kl2Credit(ls):''}`;
   const ktabs=`<div style="display:flex;overflow-x:auto;background:#fff;border-radius:16px;box-shadow:0 3px 10px rgba(20,34,61,.05)">${ls.K.map((x,i)=>`<button data-kk="${i}" aria-label="${x.k}" style="flex:0 0 auto;min-width:56px;min-height:56px;border:none;background:transparent;border-bottom:3px solid ${i===S.kk?'#E8463A':'transparent'};font-size:28px;font-weight:${i===S.kk?800:500};color:${i===S.kk?'#14223D':'#A3ABBA'}">${x.k}</button>`).join('')}</div>`;
   const head=`<div style="background:${c};border-radius:22px;padding:18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;color:#fff">
 <button data-sp="${K.W[0].r}" style="border:none;background:rgba(255,255,255,.12);border-radius:18px;width:120px;padding:8px 0;display:flex;flex-direction:column;align-items:center;color:#fff"><span style="font-size:76px;line-height:1.1;font-weight:500">${K.k}</span>${K.st?`<span style="font-size:13px;opacity:.9">${K.st} ${T('ချက်','画','strokes')}</span>`:''}</button>
@@ -45900,7 +45919,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.481',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.483',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -54436,7 +54455,8 @@ if(b.dataset.jch!==undefined){S.jch=b.dataset.jch;const m0=document.querySelecto
   if(b.dataset.w3p){S.w3p=+b.dataset.w3p;S.w3u=0;S.kSay='';render();const m=document.getElementById('jm');if(m)m.scrollTop=0;return}
   if(b.dataset.w3u!==undefined){S.w3u=+b.dataset.w3u;S.kSay='';render();const m=document.getElementById('jm');if(m)m.scrollTop=0;return}
   if(b.dataset.k3v){S.k3v=+b.dataset.k3v;S.kl=0;S.kk=0;S.ksn=null;S.kSay='';try{localStorage.setItem('myaing.k3v',String(S.k3v))}catch(e){}render();const m=document.getElementById('jm');if(m)m.scrollTop=0;return}
-  if(b.dataset.kl){if(!PRO_OK&&+b.dataset.kl>=2){toast(T('Kanji သင်ခန်းစာ ၁–၂ က အစမ်းပါ · ကျန်တာကို Pro နဲ့ ဖွင့်ပါ','レッスン1〜2は無料体験 · 続きはProで','Lessons 1–2 are free · unlock the rest with Pro'));S.view='paywall';render();return}S.kl=+b.dataset.kl;S.kk=0;S.ksn=null;S.kSay='';render();const m=document.getElementById('jm');if(m)m.scrollTop=0;return}
+  if(b.dataset.kvb){S.kvo='';render();const m=document.getElementById('jm');if(m)m.scrollTop=0;return}
+  if(b.dataset.kl){if(!PRO_OK&&+b.dataset.kl>=2){toast(T('Kanji သင်ခန်းစာ ၁–၂ က အစမ်းပါ · ကျန်တာကို Pro နဲ့ ဖွင့်ပါ','レッスン1〜2は無料体験 · 続きはProで','Lessons 1–2 are free · unlock the rest with Pro'));S.view='paywall';render();return}S.kl=+b.dataset.kl;S.kk=0;S.ksn=null;S.kSay='';if(typeof kvKey==='function'&&typeof KLA==='function')S.kvo=kvKey(KLA());render();const m=document.getElementById('jm');if(m)m.scrollTop=0;return}
   if(b.dataset.kk){S.kk=+b.dataset.kk;S.kSay='';S.ksn=null;const m0=document.getElementById('jm'),top=m0?m0.scrollTop:0;render();const m1=document.getElementById('jm');if(m1)m1.scrollTop=top;return}
   if(b.dataset.ks){const K=(KLA()[S.kl]||KLA()[0]).K[S.kk],n=(KS[K.k]||[]).length,a=b.dataset.ks;if(a==='play')S.ksn=null;else if(a==='next')S.ksn=Math.min(n,(S.ksn===null?0:S.ksn)+1);else S.ksn=Math.max(1,(S.ksn===null?n:S.ksn)-1);S.kanim++;const m0=document.getElementById('jm'),top=m0?m0.scrollTop:0;render();const m1=document.getElementById('jm');if(m1)m1.scrollTop=top;return}
   if(b.dataset.kstep){kStep(+b.dataset.kstep);render();const m=document.getElementById('jm');if(m)m.scrollTop=0;return}
