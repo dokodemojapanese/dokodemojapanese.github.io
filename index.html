@@ -35312,7 +35312,7 @@ talk:[['般', '一般', 'いっぱん', 'သာမန်သုံး'], ['病', 
 practice:[...((typeof ISKG==='function'&&ISKG())?[['み', 'みんな I', 'みんなのにほんご I', 'Minna No Nihongo I'],['み', 'みんな II', 'みんなのにほんご II', 'Minna No Nihongo II'],['本', 'Books', 'ほん', 'စာအုပ်များ · Books'],['歌', '歌', 'うた', 'သီချင်း · Music']]:[]), ['習', 'Study Room', 'じしゅうしつ', 'လေ့လာခန်း'], ['⭐', 'Star', 'スター', 'Star စု · Spin · Pro လဲ'], ['🏆', 'JLPT Game', 'ランキング', 'အဆင့်ပြိုင်ပွဲ'], ['試', 'JLPT', 'N5 – N1', 'အဆင့်လိုက် လေ့လာ'], ['模', 'JLPT模試', 'もし', 'JLPT စမ်းသပ်စာမေးပွဲ · N5–N1'], ['票', '投票', 'とうひょう', 'စစ်တမ်း'], ['声', 'Podcast', 'ポッドキャスト', 'အသံဖိုင်'], ['鏡', 'Mirror', 'ミラー', 'ပြောင်းပြန်စကား'], ['反', '反対語', 'はんたいご', 'ဆန့်ကျင်ဘက်'], ['類', 'Same Meaning', 'るいぎご', 'အဓိပ္ပာယ်တူ'], ['総', '総まとめN1', 'そうまとめ', 'N1 ဝေါဟာရ'], ['動', 'Verbs', 'どうし', 'ကြိယာ'], ['読', 'Readings Vocabulary', 'よみかた', 'ခန်းဂျိ ဖတ်နည်း ဝေါဟာရ'], ['若', '若者言葉', 'わかものことば', 'လူငယ်သုံးစကား'], ['❓', 'クイズ', 'クイズ', 'ဂျပန် · မြန်မာ Quiz'], ['問', 'Quiz JP', 'クイズ', 'ဂျပန် မေးခွန်း'], ['答', 'Quiz MM', 'クイズ', 'မြန်မာ မေးခွန်း'], ['星', '有名人', 'ゆうめいじん', 'ထင်ရှားသူများ'], ['合', 'Matching', 'マッチング', 'စကားလုံးတွဲမယ်'], ['並', 'Scramble', 'ならべかえ', 'စာလုံးစီမယ်'], ['信', 'TextMe', 'メッセージ', 'စာပို့မယ်'], ['豆', 'Wow', 'まめちしき', 'စိတ်ဝင်စားစရာ'], ['書', '書き取り', 'かきとり', 'ကြားရာရေး'], ['宿', '宿題', 'しゅくだい', 'အိမ်စာ'], ['物', '物語', 'ものがたり', 'ပုံပြင်များ'], ['章', 'Reading', 'よみもの', 'စာဖတ်'], ['聴', 'Listening', 'リスニング', 'နားထောင်'], ['技', 'JLPT Tips', 'ごうかくのコツ', 'JLPT အမှတ်ယူနည်း'], ['記', 'Note', 'メモ', 'မှတ်စု'], ['諺', 'ことわざ', '', 'စကားပုံများ'], ['裏', 'Dark Side', 'うらがわ', 'ရိုင်းစိုင်းစကား'], ['敬', '敬語', 'けいご', 'ယဉ်ကျေးစကား'], ['商', 'Business Japanese', 'ビジネス', 'လုပ်ငန်းသုံး'], ['契', 'Contract', 'けいやく', 'အလုပ်စာချုပ်'], ['音', 'オノマトペ', '', 'အသံစွဲစကား']]
 };
 /* v1.0.333 文法 tile (Dev app only for now) */
-/* v1.0.500: Pro = study only — fun/community tiles move to Discovery; 字典 (Dev) sits next to 辞書 */
+/* v1.0.501: Pro = study only — fun/community tiles move to Discovery; 字典 (Dev) sits next to 辞書 */
 const TMOVE=new Set(['Driving','有名人','TextMe','投票','Wow','字典']);
 try{['Wow','有名人','TextMe','投票'].forEach(j=>{const i=DATA.practice.findIndex(x=>x[1]===j);if(i>-1){DATA.words.push(DATA.practice[i]);DATA.practice.splice(i,1)}});if(typeof ISKG==='function'&&ISKG())DATA.words.push(['字','字典','じてん','ခန်းဂျိ အဘိဓာန် · 2500'])}catch(e){}
 try{{const a=DATA.words,i=a.findIndex(x=>x[1]==='助詞');a.splice(i<0?a.length:i,0,['文','文法','ぶんぽう','သဒ္ဒါ N5–N1'])}}catch(e){} /* v1.0.342: all apps */
@@ -36441,6 +36441,7 @@ function BKS(){const r=[];const add=(L,id,k,n,t,sub,cd,c1,c2,jl,jt,ok)=>{if(ok)r
  add(5,'tg5','単語',tg5?tg5.w.length:'','Tango',T('Chapter ၁၀ ခု','10チャプター','10 chapters'),0,'#D9473A','#8E2219',5,'kotoba',!!tg5);
  add(5,'pdf5','会話','PDF','N5 Conversation',T('စကားပြော · PDF','会話 · PDF','Conversation · PDF'),0,'#3F6FB5','#1F3A68',5,'kotoba',typeof PDFS!=='undefined'&&PDFS.length>0&&typeof pdfN5==='function');
  {const t4=typeof TG==='function'&&TG(4);add(4,'tg4','単語',t4?t4.w.length:'','Tango N4',T('Chapter အလိုက်','チャプター別','By chapter'),0,'#D9473A','#8E2219',4,'kotoba',!!t4)}
+ {const n1=n1L(),c1=n1.reduce((a,x)=>a+x.w.length,0);add(1,'n1w','語彙',c1,'JLPT N1 ことば',T(`Set ${MMD(n1.length)} ခု · ၅၀ လုံးစီ`,`${n1.length}セット · 50語ずつ`,`${n1.length} sets · 50 words each`),0,'#C0392B','#6E1A12',1,'kotoba',c1>0)}
  add(1,'spm','語彙','2800','Speed Master 2800',T('N1 ဝေါဟာရ','語彙 ADVANCED','Vocab · Advanced'),0,'#8E5BC9','#4B2A7A',1,'kotoba',typeof spmBody==='function');
  add(1,'akm','漢字','N1','漢字マスター N1',T('Unit ၅၆ ခု','56ユニット','56 units'),0,'#3A3A46','#15151C',1,'kanji',typeof akmBody==='function');
  add(0,'kd','字典','2500','漢字字典 2500',T('ခန်းဂျိ အဘိဓာန်','漢字辞典','Kanji dictionary'),0,'#2F7FA8','#174560',5,'kdic',typeof zdBody==='function');
@@ -36453,9 +36454,9 @@ function renderBooks(){const f=+S.bkL||0,B=BKS();
  document.getElementById('app').innerHTML=`<header><button class="hbtn" data-a="kback" aria-label="Back">${BACK}</button><div class="htitle"><b>📚 Books</b><span class="mm">${T('စာအုပ်များ · N5–N1','本 · N5〜N1','Books · N5–N1')}</span></div><span style="width:44px"></span></header>
 <div class="bkchips">${[0,5,4,3,2,1].map(l=>`<button data-bkl="${l}" class="${l===f?'on':''}">${l?'N'+l:T('အားလုံး','すべて','All')}</button>`).join('')}</div>
 <main id="bkm" style="display:flex;flex-direction:column;gap:12px">${grp}</main>`}
-function bkOpen(id){const b=BKS().find(x=>x.id===id);if(!b)return;S.bk=id;S.view='jlpt';S.jl=b.jl;S.jtab=b.jt;render();const m=document.getElementById('jm');if(m)m.scrollTop=0}
+function bkOpen(id){const b=BKS().find(x=>x.id===id);if(!b)return;if(S.bk!==id){S.v5l=0;try{v5Stop()}catch(e){}}S.bk=id;S.view='jlpt';S.jl=b.jl;S.jtab=b.jt;render();const m=document.getElementById('jm');if(m)m.scrollTop=0}
 function bkBody(L,c,lockCard){const b=BKS().find(x=>x.id===S.bk);if(!b){S.bk=null;return null}const id=b.id;let h='';
- if(id==='tg5')h=tgBody(5,c,lockCard);else if(id==='tg4')h=tgBody(4,c,lockCard);else if(id==='pdf5')h=pdfN5();else if(id==='mn4')h=mnBody(c);else if(id==='spm')h=spmBody(c);else if(id==='akm')h=akmBody(c);else if(id==='kd')h=zdBody(c);else if(id==='my'){const m=S.bkmL||5;h=`<div class="bkchips" style="border:none;background:transparent;padding:0">${[5,4,3,2,1].map(l=>`<button data-bkml="${l}" class="${l===m?'on':''}">N${l}</button>`).join('')}</div>`+myWordsPanel(m)}
+ if(id==='tg5')h=tgBody(5,c,lockCard);else if(id==='tg4')h=tgBody(4,c,lockCard);else if(id==='pdf5')h=pdfN5();else if(id==='mn4')h=mnBody(c);else if(id==='n1w')h=v5Body(c,lockCard);else if(id==='spm')h=spmBody(c);else if(id==='akm')h=akmBody(c);else if(id==='kd')h=zdBody(c);else if(id==='my'){const m=S.bkmL||5;h=`<div class="bkchips" style="border:none;background:transparent;padding:0">${[5,4,3,2,1].map(l=>`<button data-bkml="${l}" class="${l===m?'on':''}">N${l}</button>`).join('')}</div>`+myWordsPanel(m)}
  document.getElementById('app').innerHTML=`<header style="background:${b.c2}"><button class="hbtn" data-a="kback" aria-label="Back">${BACK}</button><div class="htitle"><b>📚 ${esc(b.t)}</b><span class="mm" style="color:rgba(255,255,255,.8)">${b.L?'N'+b.L+' · ':''}Books</span></div><span style="width:44px"></span></header><main id="jm">${h}</main>`;return true}
 
 /* ---- N5 語彙: vertical lessons ---- */
@@ -36465,11 +36466,19 @@ const V5={on:false,i:-1,lp:false,r:1,n:0,tk:0};
 /* v482: みんなの日本語 I CD「ことば」track per 課 (mnkt.mp3 — same file as the みんな textbook) */
 const V5KT={"1":["mnkt.mp3",0.0,93.91],"2":["mnkt.mp3",94.41,187.79],"3":["mnkt.mp3",188.29,285.2],"4":["mnkt.mp3",285.7,413.51],"5":["mnkt.mp3",414.01,531.74],"6":["mnkt.mp3",532.24,642.14],"7":["mnkt.mp3",642.64,734.61],"8":["mnkt.mp3",735.11,860.99],"9":["mnkt.mp3",861.49,965.04],"10":["mnkt.mp3",965.54,1061.53],"11":["mnkt.mp3",1062.03,1182.72],"12":["mnkt.mp3",1183.22,1287.94],"13":["mnkt.mp3",1288.44,1361.37],"14":["mnkt.mp3",1361.87,1459.35],"15":["mnkt.mp3",1459.85,1515.99],"16":["mnkt.mp3",1516.49,1634.69],"17":["mnkt.mp3",1635.19,1706.18],"18":["mnkt.mp3",1706.68,1772.59],"19":["mnkt.mp3",1773.09,1828.02],"20":["mnkt.mp3",1828.52,1875.77],"21":["mnkt.mp3",1876.27,1976.55],"22":["mnkt.mp3",1977.05,2047.53],"23":["mnkt.mp3",2048.03,2103.92],"24":["mnkt.mp3",2104.42,2153.27],"25":["mnkt.mp3",2153.77,2196.76]};
 Object.assign(V5KT,{"26":["mn4cd1.mp3",0,144.98],"27":["mn4cd1.mp3",628.51,724.66],"28":["mn4cd1.mp3",1210.49,1333.84],"29":["mn4cd1.mp3",1839.65,1948.63],"30":["mn4cd1.mp3",2442.53,2574.76],"31":["mn4cd2.mp3",0,87.2],"32":["mn4cd2.mp3",553.46,692.17],"33":["mn4cd2.mp3",1199.83,1302.81],"34":["mn4cd2.mp3",1791.42,1895.47],"35":["mn4cd2.mp3",2428.55,2540.2],"36":["mn4cd3.mp3",0,105.14],"37":["mn4cd3.mp3",612.7,722.39],"38":["mn4cd3.mp3",1197.43,1290.92],"39":["mn4cd3.mp3",1802.55,1910.62],"40":["mn4cd3.mp3",2394.62,2530.4],"41":["mn4cd4.mp3",0,106.16],"42":["mn4cd4.mp3",608.05,722.68],"43":["mn4cd4.mp3",1194.42,1280.6],"44":["mn4cd4.mp3",1735.42,1838.47],"45":["mn4cd4.mp3",2338.12,2418.31],"46":["mn4cd5.mp3",0,70.66],"47":["mn4cd5.mp3",552.12,643.14],"48":["mn4cd5.mp3",1094.74,1160.52],"49":["mn4cd5.mp3",1643.05,1731.87],"50":["mn4cd5.mp3",2165.05,2271.71]});
-function vL(){return S.jl===4&&typeof N4L!=='undefined'?N4L:N5L}
-function vLast(){return 'myaing.v5last'+(S.jl===4?'4':'')}
+/* v1.0.501 JLPT N1 ことば (all N1 words in the app) as a Book: 50 words per Set, same vertical player as N5/N4 */
+let N1L=null;
+function n1L(){if(N1L)return N1L;let ws=[];try{const base=GOJU.flatMap(g=>g.words.filter(w=>w.lv===1)),have=new Set(base.map(w=>w.r||w.k));ws=(JEX[1]||[]).filter(w=>!have.has(w.r||w.k)).concat(base)}catch(e){}
+ const seen=new Set();ws=ws.filter(w=>{const k=(w.k||'')+'|'+(w.r||'');if(seen.has(k))return false;seen.add(k);return true}).map(w=>({k:w.k&&w.r&&w.k!==w.r?w.k:'',r:w.r||w.k,m:w.m||'',en:w.en||'',sp:w.r||w.k,sec:'w',lv:1}));
+ N1L=[];for(let i=0;i<ws.length;i+=50)N1L.push({n:N1L.length+1,w:ws.slice(i,i+50)});return N1L}
+function vB1(){return S.bk==='n1w'}
+function vN(n){return vB1()?`Set ${n}`:`第 ${n} 課`}
+function vKT(n){return vB1()?null:V5KT[n]}
+function vL(){return vB1()?n1L():S.jl===4&&typeof N4L!=='undefined'?N4L:N5L}
+function vLast(){return 'myaing.v5last'+(vB1()?'n1':S.jl===4?'4':'')}
 const V5C={a:null};
-function v5Mode(){return (S.v5m||'cd')==='cd'&&V5KT[S.v5l]?'cd':'tts'}
-function v5Seg(){const k=V5KT[S.v5l];return k?[k[1],k[2]]:[0,0]}
+function v5Mode(){return (S.v5m||'cd')==='cd'&&vKT(S.v5l)?'cd':'tts'}
+function v5Seg(){const k=vKT(S.v5l);return k?[k[1],k[2]]:[0,0]}
 function v5Au(){const k=V5KT[S.v5l],f=k?k[0]:'mnkt.mp3';if(V5C.a&&V5C.f!==f){V5C.a.pause();V5C.a=null}if(!V5C.a){V5C.f=f;V5C.a=new Audio(f);V5C.a.preload='metadata';V5C.a.addEventListener('timeupdate',v5Tick);['play','pause','loadedmetadata'].forEach(e=>V5C.a.addEventListener(e,v5CUI))}V5C.a.playbackRate=V5.r;return V5C.a}
 function v5Fmt(x){x=Math.max(0,Math.round(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
 function v5CGo(t){const a=v5Au(),g=v5Seg(),go=()=>{try{a.currentTime=g[0]+Math.max(0,Math.min(g[1]-g[0]-.2,t))}catch(e){}a.muted=false;v5CUI()};if(a.readyState>=1)go();else{a.addEventListener('loadedmetadata',go,{once:true});try{a.load()}catch(e){}}}
@@ -36483,23 +36492,23 @@ function v5CPlay(){const a=v5Au(),g=v5Seg();if(!a.paused){a.pause();return}V5.n=
  /* phones only allow play() inside the tap: call it now (muted until we can seek), then jump to this 課 and unmute */
  if(a.readyState>=1){if(a.currentTime<g[0]-.5||a.currentTime>=g[1]-.2)a.currentTime=g[0];a.muted=false;a.play().catch(()=>{});return}
  a.muted=true;const p=a.play();if(p&&p.catch)p.catch(()=>{});a.addEventListener('loadedmetadata',()=>{try{a.currentTime=g[0]}catch(e){}setTimeout(()=>{a.muted=false},120);v5CUI()},{once:true})}
-function v5Done(){try{return JSON.parse(localStorage.getItem('myaing.v5d')||'{}')}catch(e){return {}}}
-function v5Mark(n,sp){const d=v5Done(),a=d[n]||[];if(a.indexOf(sp)>-1)return;a.push(sp);d[n]=a;try{localStorage.setItem('myaing.v5d',JSON.stringify(d))}catch(e){}}
+function v5Done(){try{return JSON.parse(localStorage.getItem(vB1()?'myaing.v1d':'myaing.v5d')||'{}')}catch(e){return {}}}
+function v5Mark(n,sp){const d=v5Done(),a=d[n]||[];if(a.indexOf(sp)>-1)return;a.push(sp);d[n]=a;try{localStorage.setItem(vB1()?'myaing.v1d':'myaing.v5d',JSON.stringify(d))}catch(e){}}
 function v5Title(n){return T(`သင်ခန်းစာ ${MMD(n)}`,`第${n}課`,`Lesson ${n}`)}
 function v5Body(c,lockCard){const n=+S.v5l||0;if(V5.n!==n)v5Stop();return n?v5Lesson(c,n,lockCard):v5List(c)}
 function v5List(c){const d=v5Done(),tot=vL().reduce((a,x)=>a+x.w.length,0);let last=0;try{last=+localStorage.getItem(vLast())||0}catch(e){}
  const fin=vL().filter(x=>(d[x.n]||[]).length>=x.w.length).length;
- return `<div class="v5s"><div><b>${tot}</b><span class="mm">${T('စကားလုံး','語','words')}</span></div><div><b>${fin} / ${vL().length}</b><span class="mm">${T('ပြီးပြီ','完了','done')}</span></div><div><b>💿</b><span class="mm">CD ${T('ပါပြီ','あり','ready')}</span></div></div>`+
+ return `<div class="v5s"><div><b>${tot}</b><span class="mm">${T('စကားလုံး','語','words')}</span></div><div><b>${fin} / ${vL().length}</b><span class="mm">${T('ပြီးပြီ','完了','done')}</span></div>${vB1()?`<div><b>🔊</b><span class="mm">${T('အသံ ပါ','音声あり','audio')}</span></div>`:`<div><b>💿</b><span class="mm">CD ${T('ပါပြီ','あり','ready')}</span></div>`}</div>`+
  vL().map(x=>{const k=Math.min((d[x.n]||[]).length,x.w.length),p=Math.round(k*100/x.w.length),done=k>=x.w.length,lk=!PRO_OK&&x.n>vL()[0].n;
-  return `<button class="v5r${done?' done':''}${x.n===last&&!done?' cur':''}" data-v5l="${x.n}"><span class="v5no"><small>課</small>${x.n}</span><span style="min-width:0"><b>第 ${x.n} 課</b><span class="mm" style="display:block">${T(`သင်ခန်းစာ ${MMD(x.n)} · ${x.w.length} လုံး`,`${x.w.length}語`,`Lesson ${x.n} · ${x.w.length} words`)}</span><span class="v5pb"><i style="width:${p}%"></i></span></span><span class="v5go">${lk?'👑':done?'✓':V5PLAY}</span></button>`}).join('')+(S.jl===4&&vL()[vL().length-1].n<50?`<div class="v5r" style="opacity:.6;cursor:default"><span class="v5no"><small>課</small>…</span><span><b>第 ${vL()[vL().length-1].n+1}–50 課</b><span class="mm" style="display:block">${T('မကြာမီ ထည့်ပါမယ်','準備中','Coming soon')}</span></span><span></span></div>`:'')}
+  return `<button class="v5r${done?' done':''}${x.n===last&&!done?' cur':''}" data-v5l="${x.n}"><span class="v5no"><small>${vB1()?'Set':'課'}</small>${x.n}</span><span style="min-width:0"><b>${vB1()?esc(x.w[0].r+' 〜 '+x.w[x.w.length-1].r):vN(x.n)}</b><span class="mm" style="display:block">${vB1()?T(`Set ${MMD(x.n)} · ${x.w.length} လုံး`,`Set ${x.n} · ${x.w.length}語`,`Set ${x.n} · ${x.w.length} words`):T(`သင်ခန်းစာ ${MMD(x.n)} · ${x.w.length} လုံး`,`${x.w.length}語`,`Lesson ${x.n} · ${x.w.length} words`)}</span><span class="v5pb"><i style="width:${p}%"></i></span></span><span class="v5go">${lk?'👑':done?'✓':V5PLAY}</span></button>`}).join('')+(!vB1()&&S.jl===4&&vL()[vL().length-1].n<50?`<div class="v5r" style="opacity:.6;cursor:default"><span class="v5no"><small>課</small>…</span><span><b>第 ${vL()[vL().length-1].n+1}–50 課</b><span class="mm" style="display:block">${T('မကြာမီ ထည့်ပါမယ်','準備中','Coming soon')}</span></span><span></span></div>`:'')}
 function v5Lesson(c,n,lockCard){if(!N5SEC.Y)N5SEC.Y=['読み物','読み物','Reading'];const x=vL().find(y=>y.n===n);if(!x){S.v5l=0;return v5List(c)}
  try{localStorage.setItem(vLast(),n)}catch(e){}
  const d=new Set(v5Done()[n]||[]),len=x.w.length;
- const head=`<div class="v5hd"><button data-v5l="0" aria-label="Back">‹</button><div><b>第 ${n} 課</b><span class="mm">${T(`သင်ခန်းစာ ${MMD(n)} · ${len} လုံး · မှတ်ပြီး ${d.size}`,`${len}語 · 覚えた ${d.size}`,`Lesson ${n} · ${len} words · learned ${d.size}`)}</span></div></div>`;
+ const head=`<div class="v5hd"><button data-v5l="0" aria-label="Back">‹</button><div><b>${vN(n)}</b><span class="mm">${(vB1()?T(`${esc(x.w[0].r)} 〜 ${esc(x.w[len-1].r)} · ${len} လုံး · မှတ်ပြီး ${d.size}`,`${esc(x.w[0].r)} 〜 ${esc(x.w[len-1].r)} · ${len}語 · 覚えた ${d.size}`,`${esc(x.w[0].r)} 〜 ${esc(x.w[len-1].r)} · ${len} words · learned ${d.size}`):T(`သင်ခန်းစာ ${MMD(n)} · ${len} လုံး · မှတ်ပြီး ${d.size}`,`${len}語 · 覚えた ${d.size}`,`Lesson ${n} · ${len} words · learned ${d.size}`))}</span></div></div>`;
  if(!PRO_OK&&n>vL()[0].n)return head+lockCard(len,'လုံး');
  const on=V5.on&&V5.n===n,i=V5.n===n?V5.i:-1;
  const cd=v5Mode()==='cd',g=v5Seg();
- const modes=V5KT[n]?`<div class="v5md"><button data-v5m="cd" class="${cd?'on':''}">💿 CD</button><button data-v5m="tts" class="${cd?'':'on'}">🔊 ${T('တစ်လုံးချင်း','1語ずつ','Word by word')}</button></div>`:'';
+ const modes=vKT(n)?`<div class="v5md"><button data-v5m="cd" class="${cd?'on':''}">💿 CD</button><button data-v5m="tts" class="${cd?'':'on'}">🔊 ${T('တစ်လုံးချင်း','1語ずつ','Word by word')}</button></div>`:'';
  const pl=cd?`<div class="v5pl" id="v5pl">${modes}<div class="r1"><span class="v5disc"></span><div><b>💿 CD · ことば · 第 ${n} 課</b><small class="mm">みんなの日本語 ${S.jl===4?'II':'I'} · ${T('စကားလုံး အသံ','語彙','Vocabulary')}</small></div></div>
 <div class="v5bar" data-v5seek="1" style="height:8px;cursor:pointer"><i id="v5bf" style="width:0%"></i></div>
 <div class="v5ct"><span id="v5ix">0:00 / ${v5Fmt(g[1]-g[0])}</span><div><button data-v5c="lp" style="opacity:${V5.lp?1:.5}">⟲</button><button data-v5c="pv">−5</button><button data-v5c="pl" class="pl" id="v5pb">${V5PLAY}</button><button data-v5c="nx">+5</button><button data-v5c="rt" id="v5rt">${V5.r}×</button></div></div></div>`
@@ -36508,9 +36517,9 @@ function v5Lesson(c,n,lockCard){if(!N5SEC.Y)N5SEC.Y=['読み物','読み物','Re
 <div class="v5ct"><span id="v5ix">${i<0?0:i+1} / ${len}</span><div><button data-v5c="lp" style="opacity:${V5.lp?1:.5}">⟲</button><button data-v5c="pv">⏮</button><button data-v5c="pl" class="pl" id="v5pb">${on?'❚❚':V5PLAY}</button><button data-v5c="nx">⏭</button><button data-v5c="rt" id="v5rt">${V5.r}×</button></div></div></div>`;
  const G=['','I','II','III'];let sec='w',h='';
  x.w.forEach((w,j)=>{if(w.sec!==sec){sec=w.sec;h+=`<div class="mm" style="font-size:12.5px;font-weight:800;color:#6B7486;padding:4px 4px 0">〈${T(N5SEC[sec][0],N5SEC[sec][1],N5SEC[sec][2])}〉</div>`}
-  const CX=/\s*[\[［][^\]］]*〜[^\]］]*[\]］]/g,src=w.k||w.r,top=src.replace(CX,''),cx=(src.match(CX)||[]).map(x=>x.trim()).join(' '),rr=w.r.replace(CX,''),sub=[w.k&&S.furi?rr:'',cx].filter(Boolean).join(' · '),long=top.length>9;
+  const CX=/\s*[\[［][^\]］]*〜[^\]］]*[\]］]/g,src=w.k||w.r,top=src.replace(CX,''),cx=(src.match(CX)||[]).map(x=>x.trim()).join(' '),rr=w.r.replace(CX,''),sub=[w.k&&(S.furi||vB1())?rr:'',cx].filter(Boolean).join(' · '),long=top.length>9;
   h+=`<div class="v5w${j===i?' on':''}${d.has(w.sp)?' ok':''}" data-sp="${esc(w.sp)}" data-v5i="${j}"><span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:${long?15:20}px;font-weight:800;line-height:1.35;overflow-wrap:anywhere">${esc(top)}${w.g?` <span style="font-size:10.5px;font-weight:800;color:#fff;background:${c};border-radius:6px;padding:1px 5px;vertical-align:3px">${G[w.g]}</span>`:''}</span>${sub?`<span style="font-size:12px;color:#6B7486">${esc(sub)}</span>`:''}</span><span style="display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);padding-left:10px;min-width:0"><span class="mm" style="font-size:14px;font-weight:600;color:#1F3A68">${esc(w.m)}</span>${w.en?`<span class="wce" style="font-size:13px;color:#4A5468">${esc(w.en)}</span>`:''}</span><button class="v5p" data-v5go="${j}" aria-label="Play from here">${d.has(w.sp)?'✓':V5PLAY}</button></div>`});
- const nav=`<div class="v5nav">${vL().some(y=>y.n===n-1)?`<button data-v5l="${n-1}">‹ 第 ${n-1} 課</button>`:'<span></span>'}${vL().some(y=>y.n===n+1)?`<button data-v5l="${n+1}">第 ${n+1} 課 ›</button>`:'<span></span>'}</div>`;
+ const nav=`<div class="v5nav">${vL().some(y=>y.n===n-1)?`<button data-v5l="${n-1}">‹ ${vN(n-1)}</button>`:'<span></span>'}${vL().some(y=>y.n===n+1)?`<button data-v5l="${n+1}">${vN(n+1)} ›</button>`:'<span></span>'}</div>`;
  if(cd)setTimeout(v5CUI,0);
  return head+pl+`<div style="display:flex;flex-direction:column;gap:8px" id="v5wl">${h}</div>`+nav}
 function v5Lx(){return vL().find(y=>y.n===V5.n)}
@@ -46113,7 +46122,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.500',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.501',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
