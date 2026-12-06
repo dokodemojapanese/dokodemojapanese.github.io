@@ -35312,7 +35312,7 @@ talk:[['般', '一般', 'いっぱん', 'သာမန်သုံး'], ['病', 
 practice:[...((typeof ISKG==='function'&&ISKG())?[['み', 'みんな I', 'みんなのにほんご I', 'Minna No Nihongo I'],['み', 'みんな II', 'みんなのにほんご II', 'Minna No Nihongo II'],['本', 'Books', 'ほん', 'စာအုပ်များ · Books'],['歌', '歌', 'うた', 'သီချင်း · Music']]:[]), ['習', 'Study Room', 'じしゅうしつ', 'လေ့လာခန်း'], ['⭐', 'Star', 'スター', 'Star စု · Spin · Pro လဲ'], ['🏆', 'JLPT Game', 'ランキング', 'အဆင့်ပြိုင်ပွဲ'], ['試', 'JLPT', 'N5 – N1', 'အဆင့်လိုက် လေ့လာ'], ['模', 'JLPT模試', 'もし', 'JLPT စမ်းသပ်စာမေးပွဲ · N5–N1'], ['票', '投票', 'とうひょう', 'စစ်တမ်း'], ['声', 'Podcast', 'ポッドキャスト', 'အသံဖိုင်'], ['鏡', 'Mirror', 'ミラー', 'ပြောင်းပြန်စကား'], ['反', '反対語', 'はんたいご', 'ဆန့်ကျင်ဘက်'], ['類', 'Same Meaning', 'るいぎご', 'အဓိပ္ပာယ်တူ'], ['総', '総まとめN1', 'そうまとめ', 'N1 ဝေါဟာရ'], ['動', 'Verbs', 'どうし', 'ကြိယာ'], ['読', 'Readings Vocabulary', 'よみかた', 'ခန်းဂျိ ဖတ်နည်း ဝေါဟာရ'], ['若', '若者言葉', 'わかものことば', 'လူငယ်သုံးစကား'], ['❓', 'クイズ', 'クイズ', 'ဂျပန် · မြန်မာ Quiz'], ['問', 'Quiz JP', 'クイズ', 'ဂျပန် မေးခွန်း'], ['答', 'Quiz MM', 'クイズ', 'မြန်မာ မေးခွန်း'], ['星', '有名人', 'ゆうめいじん', 'ထင်ရှားသူများ'], ['合', 'Matching', 'マッチング', 'စကားလုံးတွဲမယ်'], ['並', 'Scramble', 'ならべかえ', 'စာလုံးစီမယ်'], ['信', 'TextMe', 'メッセージ', 'စာပို့မယ်'], ['豆', 'Wow', 'まめちしき', 'စိတ်ဝင်စားစရာ'], ['書', '書き取り', 'かきとり', 'ကြားရာရေး'], ['宿', '宿題', 'しゅくだい', 'အိမ်စာ'], ['物', '物語', 'ものがたり', 'ပုံပြင်များ'], ['章', 'Reading', 'よみもの', 'စာဖတ်'], ['聴', 'Listening', 'リスニング', 'နားထောင်'], ['技', 'JLPT Tips', 'ごうかくのコツ', 'JLPT အမှတ်ယူနည်း'], ['記', 'Note', 'メモ', 'မှတ်စု'], ['諺', 'ことわざ', '', 'စကားပုံများ'], ['裏', 'Dark Side', 'うらがわ', 'ရိုင်းစိုင်းစကား'], ['敬', '敬語', 'けいご', 'ယဉ်ကျေးစကား'], ['商', 'Business Japanese', 'ビジネス', 'လုပ်ငန်းသုံး'], ['契', 'Contract', 'けいやく', 'အလုပ်စာချုပ်'], ['音', 'オノマトペ', '', 'အသံစွဲစကား']]
 };
 /* v1.0.333 文法 tile (Dev app only for now) */
-/* v1.0.499: Pro = study only — fun/community tiles move to Discovery; 字典 (Dev) sits next to 辞書 */
+/* v1.0.500: Pro = study only — fun/community tiles move to Discovery; 字典 (Dev) sits next to 辞書 */
 const TMOVE=new Set(['Driving','有名人','TextMe','投票','Wow','字典']);
 try{['Wow','有名人','TextMe','投票'].forEach(j=>{const i=DATA.practice.findIndex(x=>x[1]===j);if(i>-1){DATA.words.push(DATA.practice[i]);DATA.practice.splice(i,1)}});if(typeof ISKG==='function'&&ISKG())DATA.words.push(['字','字典','じてん','ခန်းဂျိ အဘိဓာန် · 2500'])}catch(e){}
 try{{const a=DATA.words,i=a.findIndex(x=>x[1]==='助詞');a.splice(i<0?a.length:i,0,['文','文法','ぶんぽう','သဒ္ဒါ N5–N1'])}}catch(e){} /* v1.0.342: all apps */
@@ -36239,6 +36239,11 @@ function zdBadge(k){if(typeof ISKG!=='function'||!ISKG())return '';if(!ZD.d){zdL
  return `<button type="button" class="zdbg" data-zk="${k}" onclick="event.stopPropagation();zdBgGo(this)">📕${h?' p.'+zdBp(h.p):''}</button>`}
 function zdBgFill(){if(!ZD.d)return;document.querySelectorAll('.zdbg').forEach(b=>{const h=zdHits(b.dataset.zk)[0];if(h&&h.p)b.textContent='📕 p.'+zdBp(h.p);else b.remove()})}
 function zdBgGo(b){if(!ZD.d){zdLoad();return}const h=zdHits(b.dataset.zk)[0];if(h&&h.p)zdOpen(h.p,h.c)}
+/* v1.0.500 handwriting / IME fix: while the keyboard is still composing (handwriting strokes, kana before conversion), don't re-render the search page — that broke the composition and left strokes like 「一一//、」. Search runs once the text is committed. */
+(function(){const ID={dq:1,kq:1,zdq:1,q:1};let C=0;
+ document.addEventListener('compositionstart',e=>{if(e.target&&ID[e.target.id])C=1},true);
+ document.addEventListener('compositionend',e=>{const t=e.target;if(!t||!ID[t.id])return;C=0;setTimeout(()=>{try{if(document.body.contains(t))t.dispatchEvent(new Event('input',{bubbles:true}))}catch(x){}},0)},true);
+ document.addEventListener('input',e=>{const t=e.target;if(t&&ID[t.id]&&(e.isComposing||C))e.stopImmediatePropagation()},true)})();
 
 /* v1.0.474 漢字マスターN1 (Dev only, ISKG) → JLPT N1 漢字 tab. kmn1.json={cr,cv,U,ck,bp}; kmn1p1..2.json = page images */
 const AKM={d:null,l:false,img:{},il:{}};
@@ -46108,7 +46113,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.499',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.500',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
