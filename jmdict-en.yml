@@ -1,0 +1,23 @@
+name: Dictionary English words (JMdict)
+
+# v1.0.502 — makes dicten/ (all JMdict words Dokodemo does not have yet, English meaning).
+# Upload as .github/workflows/jmdict-en.yml and jmen.js to the repo root, then Actions → this workflow → Run workflow.
+# No secret needed. Runs again by itself on the 1st of each month to pick up new JMdict words.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 19 1 * *'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --max-old-space-size=4096 jmen.js
