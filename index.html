@@ -45081,6 +45081,7 @@ function renderJlpt(){
 <div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;font-weight:800;color:#fff;background:${c};border-radius:8px;padding:2px 8px">${i+1}</span><b style="font-size:19px">${g.p}</b></div>
 <div class="mm" style="font-size:15px;font-weight:700;color:#1F3A68">${g.m}</div>
 <button data-sp="${g.ex}" style="text-align:left;border:none;background:#F3F5F9;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;${S.kSay===g.ex?'outline:2px solid #E8463A;':''}"><span style="font-size:16px;line-height:1.7">${g.ex}</span><span class="mm" style="font-size:13px;color:#4A5468">${g.exm}</span></button></div>`).join('')+lockCard(JGD[L].length-FREE.grammar,'ခု');
+  }else if(tab==='reading'&&L===3&&typeof ISKG==='function'&&ISKG()&&typeof s3rkBody==='function'){body=s3rkBody(c);
   }else if(tab==='reading'&&(L>=1&&L<=5)){
     body=(L===2&&typeof ISKG==='function'&&ISKG()&&typeof srkBody==='function')?srkBody(c):sr5Body(c,lim,lockCard);
   }else if(tab==='listening'&&L===2&&typeof ISKG==='function'&&ISKG()&&typeof slkBody==='function'){body=slkBody(c);}else if(tab==='listening'&&SLD[L]){
@@ -46206,7 +46207,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.508',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.510',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -55530,5 +55531,69 @@ function ocClick(b,e){const a=b.dataset.oc,o=S.oc||{};
 <script>/* v1.0.176: let the splash paint first, then run the app code in order (Do Do-style instant splash) */
 (function(){var done=false;function run(){if(done)return;done=true;var L=document.querySelectorAll('script[type="text/dk"]');for(var i=0;i<L.length;i++){var o=L[i],x=document.createElement('script');x.textContent=o.textContent;o.parentNode.replaceChild(x,o)}}
 requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(run,0)})});setTimeout(run,250)})();</script>
+<script>/* v509 新完全マスター読解 N3 (clone of N2 module) (スリーエーネットワーク) — Dev app only. n3r.json = {g,q,ck,th,cr}; n3r1..30.json = page images. */
+const R3U=['第1部','第2部','第3部','第4部','模擬'],R3C=['#2F6FED','#0E9F9A','#E25587','#E8863A','#3B4A8C'];
+function r3kD(){return KGD.n3r&&KGD.n3r.q?KGD.n3r:null}
+
+let R3K_L=false;
+function r3kLoad(){if(KGD.n3r||R3K_L)return;R3K_L=true;fetch('n3r.json').then(r=>r.ok?r.json():null).then(d=>{R3K_L=false;if(d)KGD.n3r=d;if(S.view==='jlpt')n2dRe()}).catch(()=>{R3K_L=false})}
+function r3kImg(ck){const k='n3r'+ck;if(KGI[k]||KGI_L[k])return;KGI_L[k]=1;fetch('n3r'+ck+'.json').then(r=>r.ok?r.json():{}).then(d=>{KGI[k]=d||{};KGI_L[k]=0;if(S.view==='jlpt'&&S.jtab==='reading')n2dRe()}).catch(()=>{KGI_L[k]=0})}
+function r3kA(){try{return JSON.parse(localStorage.getItem('myaing.n3ra')||'{}')}catch(e){return {}}}
+function r3kAns(id,i,j){const D=r3kD();if(!D)return;const q=D.q.find(x=>x.id===id);if(!q)return;const A=r3kA();A[id]=A[id]||{};if(A[id][i]!=null)return;A[id][i]=j;try{localStorage.setItem('myaing.n3ra',JSON.stringify(A))}catch(e){}try{if(navigator.vibrate)navigator.vibrate(q.a[i]===j+1?20:[40,60,40]);owlAns(q.a[i]===j+1)}catch(e){}n2dRe()}
+function r3kReset(id){const A=r3kA();delete A[id];try{localStorage.setItem('myaing.n3ra',JSON.stringify(A))}catch(e){}n2dRe()}
+function r3kSec(k){S.r3s=k;S.r3o=null;n2dRe();try{const ch=document.querySelector('[data-rks="'+k+'"]');if(ch&&ch.parentNode){const p=ch.parentNode;p.scrollLeft=ch.offsetLeft-(p.clientWidth-ch.offsetWidth)/2}}catch(e){}}
+function r3kPart(gi){const D=r3kD();if(!D)return;const q=D.q.find(x=>x.s[0]===gi);if(q)r3kSec(q.s.join('-'))}
+function r3kTog(id){S.r3o=S.r3o===id?null:id;n2dRe();if(S.r3o){try{const e=document.getElementById('r3_'+id);if(e)e.scrollIntoView({block:'start'})}catch(x){}}}
+function r3kPg(lab){const m=document.getElementById('jm');S.n3y=m?m.scrollTop:0;S.kgRet=S.view;S.view='kaigo';S.kgb='n3r';S.drawer=false;kgLoad();const F=KGD.n3r?n3Flat():[];const i=F.findIndex(f=>String(f.n)===String(lab));S.kgo=i<0?{m:'home'}:{m:'pg',i};render();try{const n=document.getElementById('pm');if(n)n.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
+function n3rLesson(k,ci){S.kgRet=null;S.view='jlpt';S.jl=3;S.jtab='reading';S.r3s=(k+1)+'-'+ci;S.r3o=null;render();try{const m=document.getElementById('jm');if(m)m.scrollTop=0}catch(e){}}
+function s3rkBody(c){n3rInit();r3kLoad();const D=r3kD();
+ if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
+ const A=r3kA();let tot=0,done=0,ok=0;D.q.forEach(q=>q.a.forEach((a,i)=>{tot++;const v=(A[q.id]||{})[i];if(v!=null){done++;if(v+1===a)ok++}}));
+ const pct=Math.round(done*100/tot);
+ const secs=[];D.q.forEach(q=>{const k=q.s.join('-');if(!secs.includes(k))secs.push(k)});
+ if(!S.r3s||!secs.includes(S.r3s))S.r3s=secs[0];
+ const [gi,ci]=S.r3s.split('-').map(Number),col=R3C[gi-1]||'#3B4A8C',ch=D.g[gi].c[ci];
+ const TH=D.th||{};
+ let h=`<section style="position:relative;overflow:hidden;border-radius:24px;padding:16px;color:#fff;background:${SBC.n3r.grad};box-shadow:0 16px 30px -18px #2A0F14">
+<span style="position:absolute;right:-6px;bottom:-46px;font-size:150px;font-weight:900;opacity:.08;line-height:1">読</span>
+<div style="display:flex;gap:12px;align-items:center;position:relative">${TH.cover?`<img src="${TH.cover}" alt="" onclick="sbOpen('n3r',null)" style="flex:none;width:64px;border-radius:3px 8px 8px 3px;box-shadow:-5px 8px 16px rgba(0,0,0,.45);transform:rotate(-3deg)">`:''}
+<div style="flex:1;min-width:0"><div style="display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:1px;background:#FFD166;color:#14223D;border-radius:9px;padding:2px 8px">JLPT N3 読解</div><div style="font-size:20px;font-weight:900;line-height:1.25;margin-top:4px">新完全マスター読解</div><div class="mm" style="font-size:12.5px;opacity:.85;line-height:1.6">${T('မူရင်းစာအုပ် · ပုစ္ဆာ ၁၅၉ ခုကို app ထဲမှာ ဖြေမယ်','本のとおり・159問をアプリで解く','Original book · 159 questions in-app')}</div></div></div>
+<div style="margin-top:12px;position:relative"><div style="display:flex;justify-content:space-between;font-size:12px;opacity:.9;margin-bottom:5px"><span class="mm">${T('ဖြေပြီး','解答','Answered')} ${done}/${tot}</span><b>✓ ${ok} · ${pct}%</b></div><div style="height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:#FFD166;border-radius:3px"></i></div></div>
+<div style="display:flex;gap:8px;margin-top:12px;position:relative"><button onclick="sbOpen('n3r',null)" style="flex:1.4;min-height:46px;border:none;border-radius:23px;background:#FFD166;color:#14223D;font-weight:900;font-size:14px">📖 <span class="mm">${T('စာအုပ် ဖတ်မယ်','本を読む','Read book')}</span></button><button onclick="sbOpen('n3r',5,0)" style="flex:1;min-height:46px;border:1.5px solid rgba(255,255,255,.4);border-radius:23px;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:14px">🔑 別冊</button></div></section>`;
+ h+=`<div style="display:flex;gap:6px">${R3U.map((u,k)=>{const on=gi===k+1;return `<button onclick="r3kPart(${k+1})" style="flex:1;min-height:42px;border-radius:14px;border:1.5px solid ${on?R3C[k]:'#D5DCE8'};background:${on?R3C[k]:'#fff'};color:${on?'#fff':R3C[k]};font-weight:900;font-size:13px;padding:0 4px">${u}</button>`}).join('')}</div>`;
+ h+=`<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px">${secs.filter(k=>+k.split('-')[0]===gi).map(k=>{const [g,c2]=k.split('-').map(Number),on=k===S.r3s,qs=D.q.filter(q=>q.s[0]===g&&q.s[1]===c2),n=qs.reduce((a,q)=>a+q.a.length,0),d=qs.reduce((a,q)=>a+q.a.filter((x,i)=>(A[q.id]||{})[i]!=null).length,0);return `<button data-rks="${k}" onclick="r3kSec('${k}')" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid ${on?col:'#D5DCE8'};background:${on?col:'#fff'};color:${on?'#fff':'#14223D'};font-size:13px;font-weight:800;white-space:nowrap">${d>=n?'✓ ':''}${esc(D.g[g].c[c2].t[0])}</button>`}).join('')}</div>`;
+ const qs=D.q.filter(q=>q.s[0]===gi&&q.s[1]===ci);
+ h+=`<div style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 3px 10px rgba(20,34,61,.06)"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:${col};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px">読</span><div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#8A93A5">${esc(D.g[gi].t[1])}</div><b style="display:block;font-size:15px;color:#14223D;line-height:1.4">${esc(ch.t[1])}</b></div><button onclick="sbOpen('n3r',${gi},${ci})" style="flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid #D5DCE8;background:#fff;color:#14223D;font-weight:800;font-size:12.5px">📖 p.${ch.pg[0].n}</button></div>`;
+ let mn=0;if(gi===5)D.q.filter(q=>q.s[0]===4).some(q=>{if(q===qs[0])return true;mn+=q.a.length;return false});
+ qs.forEach(q=>{const kind=q.id.startsWith('例題')?'例題':q.id.startsWith('練習')?'練習':'問題',num=q.id.replace(/^(例題|練習|模)/,''),a=A[q.id]||{},nd=q.a.filter((x,i)=>a[i]!=null).length,nok=q.a.filter((x,i)=>a[i]===x-1).length,open=S.r3o===q.id,all=nd===q.a.length;
+  const kc=kind==='例題'?'#B7791F':kind==='練習'?col:'#14223D';
+  h+=`<div id="r3_${q.id}" style="background:#fff;border-radius:20px;box-shadow:0 3px 12px rgba(20,34,61,.07);overflow:hidden;scroll-margin-top:8px">
+<button onclick="r3kTog('${q.id}')" style="width:100%;border:none;background:${open?'color-mix(in srgb,'+kc+' 8%,#fff)':'#fff'};display:flex;align-items:center;gap:10px;padding:12px 14px;text-align:left">
+<span style="flex:none;min-width:52px;height:40px;border-radius:12px;background:${all?(nok===q.a.length?'#0F9D58':'#E8A33D'):'color-mix(in srgb,'+kc+' 14%,#fff)'};color:${all?'#fff':kc};display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:0 6px"><small style="font-size:10px;font-weight:800">${kind}</small><b style="font-size:16px">${all?(nok===q.a.length?'✓':nok+'/'+q.a.length):num}</b></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15.5px;color:#14223D">${kind}${num}${kind==='問題'?'':' '}</b><small style="font-size:12px;color:#8A93A5;font-weight:700">p.${q.pg.join('·')} · ${q.a.length}${T(' မေးခွန်း','問',' Q')}${nd&&!all?' · '+nd+'/'+q.a.length:''}</small></span><span style="color:#B0B8C6;font-size:18px;transform:rotate(${open?90:0}deg);transition:transform .2s">›</span></button>`;
+  if(open){
+   h+=`<div style="padding:0 10px 12px;display:flex;flex-direction:column;gap:10px">`;
+   q.pg.forEach(lab=>{const ck=D.ck[String(lab)];r3kImg(ck);const IM=KGI['n3r'+ck],src=IM&&IM[String(lab)]&&IM[String(lab)][0];
+    h+=`<div style="position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #EEF1F6,0 8px 20px -14px rgba(20,34,61,.5);background:#fff;aspect-ratio:1000/1391">${src?`<img src="${src}" alt="" onclick="kgZoom(this.src)" style="display:block;width:100%;height:100%;object-fit:contain">`:`<div class="mm" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6B7486;font-size:14px">${owlLoad()}</div>`}<span style="position:absolute;right:8px;bottom:8px;background:${kc};color:#fff;font-size:11px;font-weight:900;border-radius:9px;padding:3px 8px;opacity:.92">p.${lab}</span></div>`});
+   h+=`<div class="mm" style="text-align:center;font-size:12px;color:#8A93A5;margin-top:-4px">👆 ${T('စာမျက်နှာကို နှိပ်ရင် ချဲ့ကြည့်လို့ရ','タップで拡大','Tap page to zoom')}</div>`;
+   h+=`<div style="background:#F7F9FC;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:12px"><b class="mm" style="font-size:13.5px;color:#14223D">✍️ ${T('အဖြေ ရွေးပါ','答えを選びましょう','Choose your answer')}</b>`;
+   q.a.forEach((ans,i)=>{const v=a[i],lb=kind==='問題'?'['+(mn+i+1)+']':q.a.length>1?'問'+(i+1):'問い';
+    h+=`<div style="display:flex;align-items:center;gap:8px"><b style="flex:none;min-width:46px;text-align:center;background:#14223D;color:#fff;border-radius:8px;padding:4px 6px;font-size:12.5px">${lb}</b><div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px">${[1,2,3,4].map(j=>{const cor=v!=null&&j===ans,bad=v!=null&&v+1===j&&j!==ans;return `<button onclick="r3kAns('${q.id}',${i},${j-1})" style="min-height:48px;border-radius:13px;border:2px solid ${cor?'#0F9D58':bad?'#D93A2E':'#D5DCE8'};background:${cor?'#E6F7EE':bad?'#FDECEA':'#fff'};color:${cor?'#0F6B5C':bad?'#B3261E':'#14223D'};font-size:19px;font-weight:900">${cor?'✓':bad?'✕':j}</button>`}).join('')}</div></div>`;
+    if(v!=null)h+=`<div class="mm" style="font-size:13px;font-weight:800;margin:-6px 0 0 54px;color:${v+1===ans?'#0F6B5C':'#B3261E'}">${v+1===ans?'🎉 '+T('မှန်ပါတယ်','正解！','Correct!'):'✕ '+T('အဖြေမှန် —','正解は','Answer:')+' '+ans}</div>`});
+   if(kind==='問題')mn+=q.a.length;
+   h+=`<div style="display:flex;gap:8px;margin-top:2px">${nd?`<button onclick="r3kReset('${q.id}')" class="mm" style="flex:none;min-height:44px;padding:0 12px;border:none;border-radius:14px;background:#EEF1F6;color:#4A5468;font-weight:800;font-size:13px">↺ ${T('ပြန်ဖြေ','やり直す','Reset')}</button>`:''}<button onclick="r3kPg('${q.k}')" style="flex:1;min-height:44px;border-radius:14px;border:none;background:${all?kc:'#fff'};color:${all?'#fff':kc};box-shadow:inset 0 0 0 1.5px ${kc};font-weight:900;font-size:13.5px">🔑 ${kind==='例題'?'解説':'別冊 解説'} · p.${q.k}</button></div></div></div>`;
+  }else if(kind==='問題')mn+=q.a.length;
+  h+=`</div>`});
+ h+=`<div style="font-size:11px;color:#8A93A5;text-align:center;line-height:1.7">${esc(D.cr||'')}</div>`;
+ return `<div style="display:flex;flex-direction:column;gap:12px">${h}</div>`}
+
+function n3rInit(){try{if(typeof SBC==='undefined'||SBC.n3r)return;SBC.n3r={n:5,cn:(ci,k)=>k<4?ci:ci+1,col:R3C,um:['အခြေခံ စွမ်းရည် · ရေးစာ · အမြန်ဖတ်','စာအမျိုးမျိုး · မေးလ် · စာ · essay','ကြော်ငြာ · အသိပေးစာ · အချက်အလက်ရှာ','လက်တွေ့ စာမေးပွဲပုံစံ','စာမေးပွဲ အစမ်း'],lp:'myaing.n3r',ar:'1145/1577',mk:'序',lf:'n3rLesson',ulab:'PARTS',ulabT:['အပိုင်း ၅ ပိုင်း','実力養成編・模擬試験','5 parts'],moreT:['အဖြေ · နိဒါန်း','解答・はじめに','Answers · intro'],readU:['ဒီအပိုင်းကို ဖတ်မယ်','この部を読む','Read this part'],
+ sc:(k,ci)=>{const D=KGD.n3r;return D&&D.g[k+1]&&D.g[k+1].c[ci]?D.g[k+1].c[ci].t[1]:''},isM:(ci,k)=>k<4&&ci===0,hasD:(ci,k)=>{const D=r3kD();return !!(D&&D.q.some(q=>q.s[0]===k+1&&q.s[1]===ci))},ul:k=>R3U[k],strip:/^第\d部\s*/,p0:k=>{const D=KGD.n3r;return D&&D.g[k+1]?D.g[k+1].c[0].pg[0].n:''},
+ title:'新完全マスター読解 N3',pub:['スリーエーネットワーク · မူရင်းစာအုပ်','スリーエーネットワーク','3A Network'],grad:'radial-gradient(120% 120% at 100% 0%,#5CC8A8 0%,#14806A 45%,#0B2A26 100%)',wm:'読',badge:'JLPT N3 読解',sub:'新完全マスター',big1:'N3<span style="color:#FFD166">読解</span>',big2:'日本語能力試験',mml:['JLPT N3 စာဖတ်ပိုင်း · ပုစ္ဆာ ၁၄၆ ခု · အဖြေ','N3読解・146問・解答付き','N3 reading · 146 questions'],
+ stats:()=>[['80',T('ပုဒ်','題','sets')],['146','問']],
+ ex:()=>[['a',6,0,'🔑',T('အဖြေ·ရှင်းလင်းချက်','別冊 解答と解説','Answers'),'#B7791F'],['i',1,1,'📝',T('ပထမ သင်ခန်း','文体・問題1','First lesson'),'#2F6FED'],['x',0,0,'📖',T('နိဒါန်း·မာတိကာ','はじめに・目次','Intro'),'#7C5CE0']]};
+KGB.n3r={f:'n3r.json',img:'n3r',tag:'新完全マスター読解 · スリーエーネットワーク',big:'読',h:['新完全マスター読解 N3','新完全マスター読解 N3','Shin Kanzen Master N3 Reading'],t:['N3 စာဖတ်','N3読解','N3 Reading'],s:['','',''],note:['','','']};}catch(e){}}
+try{document.addEventListener('DOMContentLoaded',n3rInit);window.addEventListener('load',n3rInit)}catch(e){}
+</script>
 </body>
 </html>
