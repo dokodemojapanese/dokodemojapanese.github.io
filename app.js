@@ -1,4 +1,4 @@
-/*dkv:516*/
+/*dkv:518*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -1694,6 +1694,7 @@ ${ADMUI()?`<button class="row" data-a="ntcadm">${MI('mega')}<span class="lb">${T
 <button class="row" data-a="fav"><svg width="22" height="22" viewBox="0 0 24 24" fill="#E8463A"><path d="M12 21s-7.5-4.6-9.6-9.2A5.2 5.2 0 0 1 12 6.3a5.2 5.2 0 0 1 9.6 5.5C19.5 16.4 12 21 12 21z"/></svg><span class="lb">${T('နှစ်သက်ရာ','お気に入り','Favorite')}</span>${FAV.length?`<span style="font-weight:700;color:#E8463A">${FAV.length}</span>`:''}${CH}</button>
 <button class="row" data-a="study"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F3A68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span class="lb">${T('လေ့လာရန်','学習','Study')}</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14223D" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14a4.5 4.5 0 0 1 4.5 6"/></svg></button>
 <button class="row" data-a="exch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F6B5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span class="lb">${T('ငွေလဲနှုန်း','両替','Exchange')} <small style="color:#6B7486">¥ ↔ Ks</small></span>${CH}</button>
+<button class="row" onclick="S.view='mmt';S.drawer=false;S.mmq='';S.mmo='';render()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F7A5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg><span class="lb">${T('မြန်မာ မြို့နယ်များ','ミャンマーの地名','Myanmar Places')} <small style="color:#6B7486">330</small></span>${CH}</button>
 <button class="row" data-a="tips"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A5A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span class="lb">${T('သိကောင်းစရာ','ヒント','Tips')}</span>${CH}</button>
 </div>
 <span class="sec">${T('လူမှုကွန်ရက်','SNS','Social Links')}</span>
@@ -10915,7 +10916,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.516',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.518',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -19871,3 +19872,421 @@ function dmCard(){const v=dmGet();return `<div class="dmc" style="background:#ff
 #app main div:has(>button[data-kk]){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px!important;overflow:visible!important}
 #app main div:has(>button[data-kk])>button{width:auto!important;min-width:0!important;flex:none!important}
 #app main :is(div:has(>button[onclick^="KWLV="]),div:has(>button[onclick^="S.kwl="]),div:has(>button[onclick^="S.g3u="])){flex-wrap:wrap!important;overflow:visible!important;row-gap:6px!important}`;document.head.appendChild(st)}catch(e){}})();
+
+/* ---------- v517: 🗺 Myanmar townships (my / en / ja) — view 'mmt' ---------- */
+const MMT_RAW=`@ကချင်ပြည်နယ်|Kachin State|カチン州|#3FA34D
+*ပူတာအို|Putao|プータオ
+ခေါင်လန်ဖူး|Khaunglanhpu|カウンランプー
+ဆွမ်ပရာဘွမ်|Sumprabum|スンプラブン
+နောင်မွန်း|Nawngmun|ナウンムン
+မချမ်းဘော|Machanbaw|マチャンボー
+*မြစ်ကြီးနား|Myitkyina|ミッチーナー
+ချီဖွေ|Chipwi|チプウェ
+ဆော့လော်|Tsawlaw|ソーロー
+တနိုင်း|Tanai|タナイン
+ဝိုင်းမော်|Waingmaw|ワインモー
+အင်ဂျန်းယန်|Injangyang|インジャンヤン
+*မိုးညှင်း|Mohnyin|モーニン
+ဖားကန့်|Hpakant|パカン
+မိုးကောင်း|Mogaung|モーガウン
+*ဗန်းမော်|Bhamo|バモー
+မံစီ|Mansi|マンシ
+မိုးမောက်|Momauk|モーマウ
+ရွှေကူ|Shwegu|シュエグー
+@စစ်ကိုင်းတိုင်းဒေသကြီး|Sagaing Region|ザガイン地方域|#D9568F
+*ခန္တီး|Hkamti|カムティ
+နန်းယွန်း|Nanyun|ナンユン
+လဟယ်|Lahe|ラヘー
+လေရှီး|Lay Shi|レーシー
+ဟုမ္မလင်း|Homalin|ホマリン
+*ကသာ|Katha|カター
+ကောလင်း|Kawlin|コーリン
+ထီးချိုင့်|Tigyaing|ティージャイン
+ပင်လည်ဘူး|Pinlebu|ピンレブー
+ဗန်းမောက်|Banmauk|バンマウ
+ဝန်းသို|Wuntho|ウントー
+အင်းတော်|Indaw|インドー
+*မော်လိုက်|Mawlaik|モーライッ
+ဖောင်းပြင်|Paungbyin|パウンビン
+*တမူး|Tamu|タムー
+*ကလေး|Kale|カレー
+ကလေးဝ|Kalewa|カレーワ
+မင်းကင်း|Mingin|ミンキン
+*ကန့်ဘလူ|Kanbalu|カンバル
+ကျွန်းလှ|Kyunhla|チュンラ
+*ရွှေဘို|Shwebo|シュエボー
+ခင်ဦး|Khin-U|キンウー
+တန့်ဆည်|Taze|タンセー
+ဒီပဲယင်း|Tabayin (Depayin)|デーペーイン
+ရေဦး|Ye-U|イェーウー
+ဝက်လက်|Wetlet|ウェッレッ
+*မုံရွာ|Monywa|モンユワ
+ချောင်းဦး|Chaung-U|チャウンウー
+ဘုတလင်|Budalin|ブダリン
+အရာတော်|Ayadaw|アヤードー
+*ယင်းမာပင်|Yinmabin|インマービン
+ကနီ|Kani|カニ
+ဆားလင်းကြီး|Salingyi|サーリンジー
+ပုလဲ|Pale|パレー
+*စစ်ကိုင်း|Sagaing|ザガイン
+မြင်းမူ|Myinmu|ミンムー
+မြောင်|Myaung|ミャウン
+@ချင်းပြည်နယ်|Chin State|チン州|#3B8FD9
+*ဖလမ်း|Falam|ファラム
+တွန်းဇံ|Tonzang|トンザン
+တီးတိန်|Tedim|ティディム
+*ဟားခါး|Hakha|ハカ
+ထန်တလန်|Thantlang|タンタラン
+*မင်းတပ်|Mindat|ミンダッ
+ကန်ပက်လက်|Kanpetlet|カンペッレッ
+ပလက်ဝ|Paletwa|パレッワ
+မတူပီ|Matupi|マトゥーピー
+@ရခိုင်ပြည်နယ်|Rakhine State|ラカイン州|#E0952B
+*မောင်တော|Maungdaw|マウンドー
+ဘူးသီးတောင်|Buthidaung|ブーディーダウン
+*မြောက်ဦး|Mrauk-U|ミャウウー
+ကျောက်တော်|Kyauktaw|チャウトー
+မင်းပြား|Minbya|ミンビャー
+မြေပုံ|Myebon|ミェーボン
+*စစ်တွေ|Sittwe|シットウェー
+ပုဏ္ဏားကျွန်း|Ponnagyun|ポンナージュン
+ပေါက်တော|Pauktaw|パウトー
+ရသေ့တောင်|Rathedaung|ヤテーダウン
+*ကျောက်ဖြူ|Kyaukpyu|チャウピュー
+မာန်အောင်|Munaung|マナウン
+ရမ်းဗြဲ|Ramree|ヤンビェー
+အမ်း|Ann|アン
+*သံတွဲ|Thandwe|タンドウェー
+ဂွ|Gwa|グワ
+တောင်ကုတ်|Toungup|タウンゴウ
+@မကွေးတိုင်းဒေသကြီး|Magway Region|マグウェ地方域|#B565C9
+*ဂန့်ဂေါ|Gangaw|ガンゴー
+ဆော|Saw|ソー
+ထီးလင်း|Tilin|ティーリン
+*ပခုက္ကူ|Pakokku|パコック
+ဆိပ်ဖြူ|Seikphyu|セイッピュー
+ပေါက်|Pauk|パウ
+မြိုင်|Myaing|ミャイン
+ရေစကြို|Yesagyo|イェーサジョー
+*မင်းဘူး|Minbu|ミンブー
+ငဖဲ|Ngape|ンガペー
+စလင်း|Salin|サリン
+စေတုတ္တရာ|Sidoktaya|セイトウタヤー
+ပွင့်ဖြူ|Pwintbyu|プウィンビュー
+*မကွေး|Magway|マグウェ
+ချောက်|Chauk|チャウ
+တောင်တွင်းကြီး|Taungdwingyi|タウンドウィンジー
+နတ်မောက်|Natmauk|ナッマウ
+မြို့သစ်|Myothit|ミョーティッ
+ရေနံချောင်း|Yenangyaung|イェナンジャウン
+*သရက်|Thayet|タイェッ
+ကံမ|Kamma|カンマ
+ဆင်ပေါင်ဝဲ|Sinbaungwe|シンバウンウェー
+မင်းတုန်း|Mindon|ミンドン
+မင်းလှ|Minhla|ミンラ
+အောင်လံ|Aunglan|アウンラン
+@မန္တလေးတိုင်းဒေသကြီး|Mandalay Region|マンダレー地方域|#6C6FD8
+*ပြင်ဦးလွင်|Pyin Oo Lwin|ピンウールウィン
+စဉ့်ကူး|Singu|シングー
+မတ္တရာ|Madaya|マダヤー
+မိုးကုတ်|Mogoke|モーゴウ
+သပိတ်ကျင်း|Thabeikkyin|タベイッチン
+#မန္တလေး|Mandalay|マンダレー
+ချမ်းမြသာစည်|Chanmyathazi|チャンミャターズィー
+ချမ်းအေးသာဇံ|Chanayethazan|チャンエーターザン
+ပြည်ကြီးတံခွန်|Pyigyitagon|ピージータゴン
+ပုသိမ်ကြီး|Patheingyi|パテインジー
+မဟာအောင်မြေ|Mahaaungmyay|マハーアウンミェー
+အမရပူရ|Amarapura|アマラプラ
+အောင်မြေသာဇံ|Aungmyethazan|アウンミェーターザン
+*ကျောက်ဆည်|Kyaukse|チャウセー
+စဉ့်ကိုင်|Sintgaing|シンガイン
+တံတားဦး|Tada-U|タダウー
+မြစ်သား|Myittha|ミッター
+*မြင်းခြံ|Myingyan|ミンジャン
+ငါန်းဇွန်|Ngazun|ンガーズン
+တောင်သာ|Taungtha|タウンター
+နွားထိုးကြီး|Natogyi|ナトージー
+*ညောင်ဦး|Nyaung-U|ニャウンウー
+ကျောက်ပန်းတောင်း|Kyaukpadaung|チャウパダウン
+*မိတ္ထီလာ|Meiktila|メイッティーラ
+မလှိုင်|Mahlaing|マライン
+ဝမ်းတွင်း|Wundwin|ウンドウィン
+သာစည်|Thazi|ターズィー
+*ရမည်းသင်း|Yamethin|ヤメーティン
+ပျော်ဘွယ်|Pyawbwe|ピョーブエ
+@ပဲခူးတိုင်းဒေသကြီး|Bago Region|バゴー地方域|#C9A227
+*တောင်ငူ|Taungoo|タウングー
+ကျောက်ကြီး|Kyaukkyi|チャウジー
+ထန်းတပင်|Htantabin|タンタビン
+ဖြူး|Phyu|ピュー
+ရေတာရှည်|Yedashe|イェーダシェー
+အုတ်တွင်း|Oktwin|オウトウィン
+*ပဲခူး|Bago|バゴー
+ကျောက်တံခါး|Kyauktaga|チャウタガー
+ကဝ|Kawa|カワ
+ညောင်လေးပင်|Nyaunglebin|ニャウンレービン
+ဒိုက်ဦး|Daik-U|ダイウー
+ရွှေကျင်|Shwegyin|シュエジン
+ဝေါ|Waw|ウォー
+သနပ်ပင်|Thanatpin|タナッピン
+*ပြည်|Pyay|ピイ
+ပန်းတောင်း|Padaung|パダウン
+ပေါက်ခေါင်း|Paukkhaung|パウカウン
+ပေါင်းတည်|Paungde|パウンデー
+ရွှေတောင်|Shwedaung|シュエダウン
+သဲကုန်း|Thegon|テーゴン
+*သာယာဝတီ|Tharrawaddy|ターヤーワディ
+ကြို့ပင်ကောက်|Gyobingauk|ジョービンガウ
+ဇီးကုန်း|Zigon|ズィーゴン
+နတ်တလင်း|Nattalin|ナッタリン
+မင်းလှ|Minhla|ミンラ
+မိုးညို|Monyo|モーニョー
+လက်ပံတန်း|Letpadan|レッパダン
+အုတ်ဖို|Okpho|オウポー
+@နေပြည်တော်|Nay Pyi Taw|ネピドー連邦領|#E0604F
+#ဥတ္တရ|Ottara|オッタラ
+ဇေယျာသီရိ|Zeyarthiri|ゼーヤーティリ
+တပ်ကုန်း|Tatkon|タッコン
+ပုဗ္ဗသီရိ|Pobbathiri|ポッバティリ
+ဥတ္တရသီရိ|Ottarathiri|オッタラティリ
+#ဒက္ခိဏ|Dekkhina|デッキナ
+ဇမ္ဗူသီရိ|Zabuthiri|ザブーティリ
+ဒက္ခိဏသီရိ|Dekkhinathiri|デッキナティリ
+ပျဉ်းမနား|Pyinmana|ピンマナー
+လယ်ဝေး|Lewe|レーウェー
+@ရှမ်းပြည်နယ်|Shan State|シャン州|#2FA39A
+*ကျိုင်းတုံ|Kengtung|チャイントン
+မိုင်းခတ်|Mongkhet|モンケッ
+မိုင်းပျဉ်း|Mongping|モンピン
+မိုင်းယန်း|Mongyang|モンヤン
+မိုင်းလား|Mongla|モンラー
+*တာချီလိတ်|Tachileik|タチレク
+မိုင်းဖြတ်|Monghpyak|モンピャッ
+မိုင်းယောင်း|Mongyawng|モンヨーン
+*မိုင်းဆတ်|Monghsat|モンサッ
+မိုင်းတုံ|Mongton|モントン
+*မူဆယ်|Muse|ムセ
+ကွတ်ခိုင်|Kutkai|クッカイン
+နမ့်ခမ်း|Namhkan|ナンカン
+*မိုးမိတ်|Mongmit|モーメイッ
+မဘိမ်း|Mabein|マベイン
+*ကျောက်မဲ|Kyaukme|チャウメー
+နမ္မတူ|Namtu|ナムトゥー
+နမ့်ဆန်|Namhsan|ナンサン
+နောင်ချို|Nawnghkio|ナウンチョー
+မန်တုံ|Manton|マントン
+သီပေါ|Hsipaw|シーポー
+*လားရှိုး|Lashio|ラーショー
+ကွမ်းလုံ|Kunlong|クンロン
+တန့်ယန်း|Tangyan|タンヤン
+မိုင်းရယ်|Mongyai|モンヤイ
+သိန္နီ|Hseni|テインニー
+*လောက်ကိုင်|Laukkaing|ラウカイン
+ကုန်းကြမ်း|Konkyan|コンジャン
+*ဟိုပန်|Hopang|ホーパン
+ပန်ဝိုင်|Pangwaun|パンワイン
+မိုင်းမော|Mongmao|モンマオ
+*မက်မန်း|Matman|メッマン
+နားဖန်း|Narphan|ナーパン
+ပန်ဆန်း|Pangsang|パンサン
+*လွိုင်လင်|Loilen|ロイレン
+ကျေးသီး|Kyethi|チェーティー
+ကွန်ဟိန်း|Kunhing|クンヘイン
+နမ့်စန်|Nansang|ナンサン
+မိုင်းကိုင်|Mongkaing|モンカイン
+မိုင်းရှူး|Monghsu|モンシュー
+လဲချား|Laihka|レーチャー
+*တောင်ကြီး|Taunggyi|タウンジー
+ကလော|Kalaw|カロー
+ဆီဆိုင်|Hsihseng|シーサイン
+ညောင်ရွှေ|Nyaungshwe|ニャウンシュエ
+ပင်းတယ|Pindaya|ピンダヤ
+ပင်လောင်း|Pinlaung|ピンラウン
+ဖယ်ခုံ|Pekon|ペーコン
+ရပ်စောက်|Lawksawk|ヤッソー
+ရွာငံ|Ywangan|ユワンガン
+ဟိုပုံး|Hopong|ホーポン
+*လင်းခေး|Langkho|リンケー
+မိုးနဲ|Mongnai|モーネー
+မိုင်းပန်|Mongpan|モンパン
+မောက်မယ်|Mawkmai|マウメー
+@ကယားပြည်နယ်|Kayah State|カヤー州|#5578C9
+*လွိုင်ကော်|Loikaw|ロイコー
+ဒီးမော့ဆို|Demoso|ディーモーソー
+ဖရူဆို|Hpruso|プルーソー
+ရှားတော|Shadaw|シャードー
+*ဘော်လခဲ|Bawlake|ボーラケー
+မယ်စဲ့|Mese|メーセ
+ဖားဆောင်း|Hpasawng|パーサウン
+@ဧရာဝတီတိုင်းဒေသကြီး|Ayeyarwady Region|エーヤワディ地方域|#4BAF6A
+*ဟင်္သာတ|Hinthada|ヒンタダ
+ကြံခင်း|Kyangin|チャンキン
+ဇလွန်|Zalun|ザルン
+မြန်အောင်|Myanaung|ミャナウン
+လေးမျက်နှာ|Lemyethna|レーミェッナー
+အင်္ဂပူ|Ingapu|インガプー
+*မအူပင်|Maubin|マウービン
+ညောင်တုန်း|Nyaungdon|ニャウンドン
+ဓနုဖြူ|Danubyu|ダヌビュー
+ပန်းတနော်|Pantanaw|パンタノー
+*မြောင်းမြ|Myaungmya|ミャウンミャ
+ဝါးခယ်မ|Wakema|ワーケマ
+အိမ်မဲ|Einme|エインメー
+*ပုသိမ်|Pathein|パテイン
+ကန်ကြီးထောင့်|Kangyidaunt|カンジーダウン
+ကျုံပျော်|Kyonpyaw|チョンピョー
+ကျောင်းကုန်း|Kyaunggon|チャウンゴン
+ငပုတော|Ngaputaw|ンガプードー
+ရေကြည်|Yegyi|イェージー
+သာပေါင်း|Thabaung|タバウン
+*ဖျာပုံ|Pyapon|ピャーポン
+ကျိုက်လတ်|Kyaiklat|チャイッラッ
+ဒေးဒရဲ|Dedaye|デーダイェー
+ဘိုကလေး|Bogale|ボーガレー
+*လပွတ္တာ|Labutta|ラプッター
+မော်လမြိုင်ကျွန်း|Mawlamyinegyun|モーラミャインジュン
+@ရန်ကုန်တိုင်းဒေသကြီး|Yangon Region|ヤンゴン地方域|#E8A93A
+#ရန်ကုန် (မြောက်ပိုင်း)|Yangon (North)|ヤンゴン北部
+တိုက်ကြီး|Taikkyi|タイッチー
+ထန်းတပင်|Htantabin|タンタビン
+မင်္ဂလာဒုံ|Mingaladon|ミンガラドン
+မှော်ဘီ|Hmawbi|モービー
+ရွှေပြည်သာ|Shwepyitha|シュエピーター
+လှည်းကူး|Hlegu|レーグー
+လှိုင်သာယာ|Hlaingthaya|ラインターヤー
+အင်းစိန်|Insein|インセイン
+#ရန်ကုန် (အရှေ့ပိုင်း)|Yangon (East)|ヤンゴン東部
+တောင်ဥက္ကလာပ|South Okkalapa|南オッカラパ
+မြောက်ဥက္ကလာပ|North Okkalapa|北オッカラパ
+မင်္ဂလာတောင်ညွန့်|Mingala Taungnyunt|ミンガラータウンニュン
+တာမွေ|Tamwe|タームウェ
+ဒဂုံမြို့သစ် (ဆိပ်ကမ်း)|Dagon Myothit (Seikkan)|ダゴンミョーティッ（セイッカン）
+ဒဂုံမြို့သစ် (တောင်ပိုင်း)|Dagon Myothit (South)|ダゴンミョーティッ（南）
+ဒဂုံမြို့သစ် (မြောက်ပိုင်း)|Dagon Myothit (North)|ダゴンミョーティッ（北）
+ဒဂုံမြို့သစ် (အရှေ့ပိုင်း)|Dagon Myothit (East)|ダゴンミョーティッ（東）
+ဒေါပုံ|Dawbon|ドーボン
+ပုဇွန်တောင်|Pazundaung|パズンダウン
+ဗိုလ်တထောင်|Botahtaung|ボータタウン
+ရန်ကင်း|Yankin|ヤンキン
+သင်္ဃန်းကျွန်း|Thingangyun|ティンガンジュン
+သာကေတ|Thaketa|ターケータ
+#ရန်ကုန် (အနောက်ပိုင်း)|Yangon (West)|ヤンゴン西部
+ကမာရွတ်|Kamayut|カマユッ
+ကျောက်တံတား|Kyauktada|チャウタダー
+ကြည့်မြင်တိုင်|Kyimyindaing|チーミンダイン
+စမ်းချောင်း|Sanchaung|サンチャウン
+ဆိပ်ကမ်း|Seikkan|セイッカン
+ဒဂုံ|Dagon|ダゴン
+ပန်းဘဲတန်း|Pabedan|パベーダン
+ဗဟန်း|Bahan|バハン
+မရမ်းကုန်း|Mayangone|マヤンゴン
+လမ်းမတော်|Lanmadaw|ランマドー
+လသာ|Latha|ラター
+လှိုင်|Hlaing|ライン
+အလုံ|Ahlone|アローン
+#ရန်ကုန် (တောင်ပိုင်း)|Yangon (South)|ヤンゴン南部
+ကျောက်တန်း|Kyauktan|チャウタン
+ကွမ်းခြံကုန်း|Kungyangon|クンジャンゴン
+ကိုကိုးကျွန်း|Cocokyun|ココ諸島
+ကော့မှူး|Kawhmu|コームー
+ခရမ်း|Kayan|カヤン
+ဆိပ်ကြီးခနောင်တို|Seikgyi Kanaungto|セイッジーカナウントー
+တွံတေး|Twante|トゥンテー
+ဒလ|Dala|ダラ
+သန်လျင်|Thanlyin|タンリン
+သုံးခွ|Thongwa|トンワ
+@ကရင်ပြည်နယ်|Kayin State|カレン州|#E07C5A
+*ဖာပွန်|Hpapun|パープン
+*ဘားအံ|Hpa-An|パアン
+လှိုင်းဘွဲ့|Hlaingbwe|ラインブエ
+သံတောင်ကြီး|Thandaunggyi|タンダウンジー
+*မြဝတီ|Myawaddy|ミャワディ
+ကော့ကရိတ်|Kawkareik|コーカレイッ
+ကြာအင်းဆိပ်ကြီး|Kyainseikgyi|チャーインセイッジー
+@မွန်ပြည်နယ်|Mon State|モン州|#D9B13B
+*သထုံ|Thaton|タトン
+ကျိုက်ထို|Kyaikto|チャイットー
+ပေါင်|Paung|パウン
+ဘီးလင်း|Bilin|ビーリン
+*မော်လမြိုင်|Mawlamyine|モーラミャイン
+ကျိုက်မရော|Kyaikmaraw|チャイッマヨー
+ချောင်းဆုံ|Chaungzon|チャウンゾン
+မုဒုံ|Mudon|ムドン
+ရေး|Ye|イェー
+သံဖြူဇရပ်|Thanbyuzayat|タンビューザヤッ
+@တနင်္သာရီတိုင်းဒေသကြီး|Tanintharyi Region|タニンダーリ地方域|#E05A6B
+*ထားဝယ်|Dawei|ダウェー
+ရေဖြူ|Yebyu|イェービュー
+လောင်းလုံ|Launglon|ラウンロン
+သရက်ချောင်း|Thayetchaung|タイェッチャウン
+*မြိတ်|Myeik|ベイ（ミェイッ）
+ကျွန်းစု|Kyunsu|チュンズ
+တနင်္သာရီ|Tanintharyi|タニンダーリ
+ပုလော|Palaw|パロー
+*ကော့သောင်း|Kawthoung|コータウン
+ဘုတ်ပြင်း|Bokpyin|ボッピン`;
+let _MMT=null;
+function mmtData(){if(_MMT)return _MMT;const R=[];let r=null,d=null;
+  MMT_RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;const c=l[0];
+    if(c==='@'){const p=l.slice(1).split('|');r={my:p[0],en:p[1],ja:p[2],col:p[3],D:[],n:0};R.push(r);d=null;return}
+    const seat=c==='*',hd=c==='#',p=(seat||hd?l.slice(1):l).split('|'),t={my:p[0],en:p[1],ja:p[2],seat};
+    if(hd||seat||!d){d={my:p[0],en:p[1],ja:p[2],T:[]};r.D.push(d)}
+    if(!hd){d.T.push(t);r.n++}});
+  return _MMT=R}
+const mmtN=n=>SET&&SET.lang==='my'?String(n).replace(/\d/g,x=>'၀၁၂၃၄၅၆၇၈၉'[x]):String(n);
+const mmtKata=s=>(s||'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+const mmtJaB=s=>s.replace(/（.*?）/g,'');
+function mmtDistJa(d){return /北部|東部|西部|南部/.test(d.ja)?d.ja.replace(/部$/,'部県'):mmtJaB(d.ja)+'県'}
+function mmtHomeGet(){try{return JSON.parse(localStorage.getItem('myaing.mmhome')||'null')}catch(e){return null}}
+function mmtHome(ri,di,ti){const h=mmtHomeGet(),same=h&&h[0]===ri&&h[1]===di&&h[2]===ti;
+  try{if(same)localStorage.removeItem('myaing.mmhome');else localStorage.setItem('myaing.mmhome',JSON.stringify([ri,di,ti]))}catch(e){}
+  toast(same?T('ဇာတိ ဖြုတ်လိုက်ပါပြီ','出身地を解除しました','Hometown cleared'):T('🏠 ဇာတိ အဖြစ် မှတ်ထားပါပြီ','🏠 出身地に設定しました','🏠 Saved as your hometown'));renderMmt()}
+function mmtIntro(R,d,t){return `ミャンマーの${mmtJaB(t.ja)}から来ました。`}
+function mmtAddr(R,d,t){return {ja:`${R.ja} ${mmtDistJa(d)} ${mmtJaB(t.ja)}郡区`,en:`${t.en} Township, ${d.en}${/\(/.test(d.en)?'':' District'}, ${R.en}`,my:`${R.my}၊ ${d.my} ခရိုင်၊ ${t.my} မြို့နယ်`}}
+function mmtCopy(s){try{navigator.clipboard.writeText(s);toast(T('ကူးယူပြီးပါပြီ 📋','コピーしました 📋','Copied 📋'))}catch(e){}}
+function mmtCard(ri,di,ti,showR){const M=mmtData(),R=M[ri],d=R.D[di],t=d.T[ti],key=ri+'.'+di+'.'+ti,op=S.mmo===key,h=mmtHomeGet(),isH=h&&h[0]===ri&&h[1]===di&&h[2]===ti,q=s=>s.replace(/'/g,'');
+  const A=mmtAddr(R,d,t),intro=mmtIntro(R,d,t);
+  return `<div style="background:#fff;border-radius:18px;box-shadow:0 3px 12px rgba(20,34,61,.06);border-left:5px solid ${R.col};overflow:hidden">
+<button onclick="S.mmo=S.mmo==='${key}'?'':'${key}';mmtList()" style="display:flex;width:100%;align-items:center;gap:10px;border:none;background:none;padding:11px 12px;text-align:left">
+<div style="flex:1;min-width:0"><b class="mm" style="font-size:17px;color:#14223D;line-height:1.6">${t.my}</b>${t.seat?` <span class="mm" style="font-size:10.5px;font-weight:800;color:${R.col};background:${R.col}1F;border-radius:8px;padding:1px 6px;vertical-align:2px">★ ${T('ခရိုင်','県都','District')}</span>`:''}${isH?' <span style="font-size:13px">🏠</span>':''}
+<div style="font-size:12.5px;color:#6B7486;font-weight:700">${esc(t.en)}${showR?` · <span class="mm" style="color:${R.col}">${T(R.my,R.ja,R.en)}</span>`:''}</div></div>
+<span style="flex:none;text-align:right"><b style="font-size:16px;color:#1F3A68">${t.ja}</b><div style="font-size:11px;color:#8A93A5">${op?'▲':'▼'}</div></span></button>
+${op?`<div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:8px">
+<div style="background:#F4F7FC;border-radius:14px;padding:10px 12px"><div class="mm" style="font-size:11px;font-weight:800;color:#8A93A5">💬 ${T('ကိုယ့်ကိုယ်ကို မိတ်ဆက်','自己紹介','Self-introduction')}</div>
+<button onclick="ninSay('${q(intro)}')" style="border:none;background:none;padding:2px 0;text-align:left;font-size:16px;font-weight:800;color:#14223D">${intro} 🔊</button>
+<div class="mm" style="font-size:13px;color:#2B3446">${T(`မြန်မာနိုင်ငံ ${t.my} က လာပါတယ်။`,`I'm from ${esc(t.en)}, Myanmar.`,`I'm from ${esc(t.en)}, Myanmar.`)}</div></div>
+<div style="background:#F4F7FC;border-radius:14px;padding:10px 12px"><div class="mm" style="font-size:11px;font-weight:800;color:#8A93A5">📍 ${T('လိပ်စာ (履歴書 အတွက်)','住所表記（履歴書など）','Address (for forms)')}</div>
+<div style="font-size:14.5px;font-weight:800;color:#14223D">${A.ja}</div><div style="font-size:12.5px;color:#6B7486">${esc(A.en)}</div><div class="mm" style="font-size:12.5px;color:#6B7486">${A.my}</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button onclick="mmtHome(${ri},${di},${ti})" class="mm" style="height:40px;border-radius:14px;border:1.5px solid ${R.col};background:${isH?R.col:'#fff'};color:${isH?'#fff':R.col};font-size:13px;font-weight:800">🏠 ${isH?T('ဇာတိ ✓','出身地 ✓','Hometown ✓'):T('ကျွန်ုပ်ရဲ့ ဇာတိ','出身地にする','My hometown')}</button>
+<button onclick="mmtCopy('${q(A.ja+'\\n'+A.en)}')" class="mm" style="height:40px;border-radius:14px;border:none;background:#1F3A68;color:#fff;font-size:13px;font-weight:800">📋 ${T('လိပ်စာ ကူးမယ်','住所をコピー','Copy address')}</button></div></div>`:''}</div>`}
+function mmtList(){const el=document.getElementById('mmtL');if(!el)return;const M=mmtData(),q=(S.mmq||'').trim();let h='';
+  if(q){const ql=q.toLowerCase().replace(/[\s\-]/g,''),qk=mmtKata(q);const hit=[];
+    M.forEach((R,ri)=>R.D.forEach((d,di)=>d.T.forEach((t,ti)=>{if(t.my.indexOf(q)>-1||t.en.toLowerCase().replace(/[\s\-]/g,'').indexOf(ql)>-1||t.ja.indexOf(qk)>-1)hit.push([ri,di,ti])})));
+    h=hit.length?`<div class="mm" style="font-size:12.5px;font-weight:800;color:#6B7486;padding:0 4px">🔎 ${T(`${mmtN(hit.length)} ခု တွေ့ပါတယ်`,`${hit.length}件`,`${hit.length} found`)}</div>`+hit.slice(0,80).map(x=>mmtCard(x[0],x[1],x[2],1)).join(''):`<div class="mm" style="text-align:center;color:#8A93A5;padding:30px 0">${T('မတွေ့ပါ 🙏','見つかりません 🙏','No match 🙏')}</div>`}
+  else if(S.mmr>=0&&M[S.mmr]){const ri=S.mmr,R=M[ri];
+    h=`<div style="display:flex;align-items:center;gap:10px;padding:2px 4px"><span style="width:12px;height:12px;border-radius:6px;background:${R.col}"></span><b class="mm" style="font-size:17px;color:#14223D">${R.my}</b><span style="font-size:13px;color:#6B7486;font-weight:700">${R.ja} · ${R.en}</span></div>`+
+    R.D.map((d,di)=>`<div style="display:flex;align-items:center;gap:8px;margin-top:4px;padding:0 4px"><span class="mm" style="font-size:12px;font-weight:900;color:#fff;background:${R.col};border-radius:10px;padding:2px 9px">🏛 ${d.my}</span><span style="font-size:12px;color:#6B7486;font-weight:700">${mmtDistJa(d)} · ${esc(d.en)}${/\(/.test(d.en)?'':' District'}</span><span style="flex:1;height:1px;background:${R.col}44"></span></div>`+d.T.map((t,ti)=>mmtCard(ri,di,ti)).join('')).join('')}
+  else{h=`<div style="background:#fff;border-radius:18px;padding:14px;box-shadow:0 3px 12px rgba(20,34,61,.06)"><div class="mm" style="font-size:13px;font-weight:800;color:#8A93A5">💡 ${T('ဂျပန်လို ပြောကြည့်ရအောင်','言ってみよう','Try saying it')}</div>
+<button onclick="ninSay('ミャンマーのマンダレーから来ました。')" style="border:none;background:none;padding:4px 0;text-align:left;font-size:17px;font-weight:800;color:#14223D">ミャンマーのマンダレーから来ました。 🔊</button>
+<div class="mm" style="font-size:13px;color:#2B3446;line-height:1.8">${T('မြန်မာနိုင်ငံ မန္တလေးက လာပါတယ်။ — ပြည်နယ်/တိုင်း တစ်ခု ရွေးပြီး ကိုယ့်မြို့နယ်ကို နှိပ်ပါ။','ミャンマーのマンダレーから来ました。— 州・地方域を選んで、自分の町をタップ！','“I’m from Mandalay, Myanmar.” — pick a state/region and tap your township.')}</div></div>`}
+  el.innerHTML=h}
+function renderMmt(){const M=mmtData(),tot=M.reduce((a,R)=>a+R.n,0),h=mmtHomeGet();if(S.mmr===undefined)S.mmr=-1;
+  let home='';if(h&&M[h[0]]&&M[h[0]].D[h[1]]&&M[h[0]].D[h[1]].T[h[2]]){const R=M[h[0]],t=R.D[h[1]].T[h[2]];
+    home=`<button onclick="S.mmq='';S.mmr=${h[0]};S.mmo='${h.join('.')}';renderMmt()" style="display:flex;align-items:center;gap:10px;margin-top:12px;width:100%;border:none;text-align:left;background:rgba(255,255,255,.14);border-radius:16px;padding:9px 12px;color:#fff"><span style="font-size:22px">🏠</span><span style="flex:1;min-width:0"><span class="mm" style="font-size:11px;opacity:.8">${T('ကျွန်ုပ်ရဲ့ ဇာတိ','わたしの出身地','My hometown')}</span><br><b class="mm" style="font-size:15px">${t.my}</b> <b style="font-size:14px;color:#FFD36B">${t.ja}</b></span><span style="opacity:.8">›</span></button>`}
+  const tile=(R,ri)=>{const on=S.mmr===ri&&!S.mmq;return `<button onclick="S.mmr=S.mmr===${ri}?-1:${ri};S.mmq='';S.mmo='';renderMmt()" style="border:none;border-radius:16px;padding:9px 6px 8px;text-align:left;background:${on?R.col:'#fff'};color:${on?'#fff':'#14223D'};box-shadow:0 2px 8px rgba(20,34,61,.07);border-top:4px solid ${R.col};min-width:0">
+<b class="mm" style="display:block;font-size:12.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${R.my.replace(/တိုင်းဒေသကြီး$/,'တိုင်း')}</b><span style="display:block;font-size:11px;font-weight:800;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${R.ja.replace(/地方域$|連邦領$/,'')}</span><span style="font-size:10.5px;opacity:.7">${R.en.replace(/ (State|Region)$/,'')} · ${mmtN(R.n)}</span></button>`};
+  document.getElementById('app').innerHTML=`${pageHead(T('မြန်မာ မြို့နယ်များ','ミャンマーの地名','Myanmar Places'),T('မြန်မာ · English · 日本語','ミャンマー語 · 英語 · 日本語','Myanmar · English · 日本語'))}
+<main id="mmtm">
+<section style="position:relative;overflow:hidden;background:linear-gradient(135deg,#1F7A5C,#1F3A68 60%,#14223D);border-radius:26px;padding:16px 16px 14px;color:#fff">
+<div style="position:absolute;right:-6px;top:-10px;font-size:84px;opacity:.16">🗺</div>
+<div style="font-size:12px;letter-spacing:3px;color:#FFD36B;font-weight:800">MYANMAR · ミャンマー</div>
+<div class="mm" style="font-size:21px;font-weight:900;margin-top:4px">${T('ပြည်နယ်/တိုင်း ၁၅ · မြို့နယ် '+mmtN(tot),'15の州・地方域 · '+tot+'の郡区','15 states & regions · '+tot+' townships')}</div>
+<div class="mm" style="font-size:12.5px;opacity:.85;margin-top:2px">${T('မြို့နယ်ကို နှိပ်ရင် ဂျပန်လို မိတ်ဆက်စာနဲ့ လိပ်စာ ပေါ်ပါမယ်','タップで自己紹介と住所表記','Tap a township for a Japanese intro & address')}</div>${home}</section>
+<div style="position:relative"><input id="mmtq" value="${esc(S.mmq||'')}" oninput="S.mmq=this.value;S.mmo='';mmtList()" placeholder="${T('ရှာရန် — ပဲခူး / Bago / バゴー','検索 — バゴー / Bago / ပဲခူး','Search — Bago / バゴー / ပဲခူး')}" class="mm" style="width:100%;box-sizing:border-box;height:48px;border-radius:16px;border:1.5px solid #DDE3EE;background:#fff;padding:0 42px 0 16px;font-size:15px;outline:none"><span style="position:absolute;right:14px;top:13px;font-size:18px;opacity:.55">🔎</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${M.map(tile).join('')}</div>
+<div id="mmtL" style="display:flex;flex-direction:column;gap:10px"></div>
+</main>`;
+  mmtList();if(S.mmo){setTimeout(()=>{try{const b=document.querySelector('#mmtL [style*="F4F7FC"]');if(b)b.scrollIntoView({block:'center'})}catch(e){}},60)}}
+{const _r0=_render;_render=function(){if(S.view==='mmt'&&!(typeof wgateNeed==='function'&&wgateNeed())){renderMmt();return}return _r0.apply(this,arguments)}}
