@@ -1,4 +1,4 @@
-/*dkv:545*/
+/*dkv:546*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10919,7 +10919,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.545',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.546',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20662,11 +20662,11 @@ try{document.addEventListener('DOMContentLoaded',n1lInit);window.addEventListene
 */
 function n2gInit(){try{if(typeof SBC==='undefined'||SBC.n2g)return;const C=['#2F6FED','#0E9F9A','#E25587','#3B4A8C'];
  SBC.n2g={n:4,cn:(ci,k)=>{const D=KGD.n2g;const c=D&&D.g[k+1]&&D.g[k+1].c[ci];const m=c&&String(c.t[1]).match(/^(\d+)課/);return m?m[1]:(c&&/^問題/.test(c.t[1])?'問':c&&/^IV/.test(c.t[1])?'IV':ci+1)},col:C,um:['文の文法1 · ၂၆ 課 · သဒ္ဒါ ပုံစံ ၂၁၁ ခု','文の文法2 · ဝါကျ တည်ဆောက်ပုံ','文章の文法 · စာပိုဒ်အလိုက် သဒ္ဒါ','စာမေးပွဲ အစမ်း ၂ ကြိမ်'],lp:'myaing.n2g',ar:'1000/1295',mk:'部',lf:'n2gLesson',ulab:'PARTS',ulabT:['အပိုင်း ၄ ပိုင်း','第1部〜第3部・模擬試験','4 parts'],moreT:['အဖြေ · နိဒါန်း','解答・はじめに','Answers · intro'],readU:['ဒီအပိုင်းကို ဖတ်မယ်','この部を読む','Read this part'],
- sc:(k,ci)=>{const D=KGD.n2g;return D&&D.g[k+1]&&D.g[k+1].c[ci]?D.g[k+1].c[ci].t[1]:''},isM:(ci,k)=>k===0&&ci===0,hasD:()=>false,ul:k=>['第1部','第2部','第3部','模擬'][k],strip:/^$/,p0:k=>{const D=KGD.n2g;return D&&D.g[k+1]?D.g[k+1].c[0].pg[0].n:''},
+ sc:(k,ci)=>{const D=KGD.n2g;return D&&D.g[k+1]&&D.g[k+1].c[ci]?D.g[k+1].c[ci].t[1]:''},isM:(ci,k)=>(k===0||k===2)&&ci===0,hasD:()=>false,ul:k=>['第1部','第2部','第3部','模擬'][k],strip:/^$/,p0:k=>{const D=KGD.n2g;return D&&D.g[k+1]?D.g[k+1].c[0].pg[0].n:''},
  title:'新完全マスター文法 N2',pub:['スリーエーネットワーク · မူရင်းစာအုပ် + မြန်မာ ရှင်းလင်းချက်','スリーエーネットワーク','3A Network'],grad:'radial-gradient(120% 120% at 100% 0%,#7FD6A4 0%,#1F8A5B 45%,#0B2A1C 100%)',wm:'文',badge:'JLPT N2 文法',sub:'新完全マスター',big1:'N2<span style="color:#FFD166">文法</span>',big2:'日本語能力試験',mml:['JLPT N2 သဒ္ဒါ · ပုံစံ ၂၁၁ ခု · မြန်မာ ရှင်းလင်းချက်','N2文法・211項目・ミャンマー語解説','N2 grammar · 211 items · Myanmar notes'],
  stats:()=>[['211',T('ပုံစံ','項目','items')],['229','p.']],
  pgx:f=>n2gNote(f)+`<div style="display:flex;gap:6px;padding:2px 0 4px">${sbDkB()}</div>`,ex:()=>[['a',5,1,'🔑',T('အဖြေ (別冊)','別冊 解答','Answers'),'#B7791F'],['i',1,1,'📝',T('ပထမ သင်ခန်း','1課','First lesson'),'#2F6FED'],['x',0,0,'📖',T('နိဒါန်း·မာတိကာ','はじめに・目次','Intro'),'#7C5CE0']]};
- KGB.n2g={f:'n2g.json?v=545',img:'n2g',tag:'新完全マスター文法 · スリーエーネットワーク',big:'文',h:['新完全マスター文法 N2','新完全マスター文法 N2','Shin Kanzen Master N2 Grammar'],t:['N2 သဒ္ဒါ','N2文法','N2 Grammar'],s:['','',''],note:['','','']};}catch(e){}}
+ KGB.n2g={f:'n2g.json?v=546',img:'n2g',tag:'新完全マスター文法 · スリーエーネットワーク',big:'文',h:['新完全マスター文法 N2','新完全マスター文法 N2','Shin Kanzen Master N2 Grammar'],t:['N2 သဒ္ဒါ','N2文法','N2 Grammar'],s:['','',''],note:['','','']};}catch(e){}}
 try{n2gInit();document.addEventListener('DOMContentLoaded',n2gInit)}catch(e){}
 function n2gBody(c){n2gInit();return `<div style="margin:6px 0 12px;border-radius:24px;padding:18px 16px 16px;color:#fff;background:${SBC.n2g.grad};box-shadow:0 14px 30px -14px rgba(11,42,28,.6)">
  <div style="display:inline-block;font-size:11px;font-weight:900;background:#FFD166;color:#3A2A00;border-radius:8px;padding:2px 8px">JLPT N2 文法</div>
