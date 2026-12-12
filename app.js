@@ -1,4 +1,4 @@
-/*dkv:536*/
+/*dkv:537*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10916,7 +10916,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.536',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.537',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20406,3 +20406,18 @@ function dlpCanon(p){try{let l=document.querySelector('link[rel=canonical]');if(
   document.title=M[1]+' – Dokodemo';const go=()=>{S.view='xp';S.xp=M[0];S.xsec=0;render()};go();
   let n=0;const iv=setInterval(()=>{n++;if(S.view==='main'&&!S._dlpDone){go()}if(n>10){clearInterval(iv)}},300);
   document.addEventListener('click',()=>{S._dlpDone=1},{capture:true,once:true})}catch(e){console.warn('dlp',e)}})();
+
+/* v537: big data blocks moved out of index.html → ix/*.txt, loaded when needed (smaller first load on the website) */
+const IXQ={};
+function ixEl(id){const e=document.getElementById(id);return e&&e.dataset&&e.dataset.ext&&!e.textContent.length?e:null}
+function ixLoad(id){if(IXQ[id])return IXQ[id];const el=ixEl(id);if(!el)return IXQ[id]=Promise.resolve();
+  return IXQ[id]=fetch(el.dataset.ext).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{el.textContent=t;
+    if(id==='xfuriraw')XF=null;else if(id==='jlx')JLX=null;else if(id==='mfphoto')_MFPH=null;else if(/^tg\d$/.test(id))delete TGD[+id.slice(2)];ixRe()}).catch(e=>{delete IXQ[id];console.warn('ix',id,e)})}
+function ixNeed(id){if(!IXQ[id]&&ixEl(id))ixLoad(id)}
+let _ixT=0;function ixRe(){clearTimeout(_ixT);_ixT=setTimeout(()=>{try{const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;const ms=[...document.querySelectorAll('main')].map(m=>m.scrollTop);render();document.querySelectorAll('main').forEach((m,i)=>{if(ms[i])m.scrollTop=ms[i]})}catch(e){}},150)}
+{const a=xfMk;xfMk=function(j){ixNeed('xfuriraw');return a.apply(this,arguments)}}
+{const a=jlx;jlx=function(){ixNeed('jlx');return a.apply(this,arguments)}}
+{const a=mfPhotos;mfPhotos=function(){ixNeed('mfphoto');return a.apply(this,arguments)}}
+{const a=fest12;fest12=function(){ixNeed('fest12img');if(ixEl('fest12img'))return '';return a.apply(this,arguments)}}
+{const a=TG;TG=function(L){ixNeed('tg'+L);return a.apply(this,arguments)}}
+setTimeout(()=>{const go=()=>{let L=['xfuriraw','jlx'];try{if(ISKG()||!WEBSITE())L=['tg5','tg4','tg1','tg2','tg3'].concat(L,['mfphoto','fest12img'])}catch(e){}L.reduce((p,id)=>p.then(()=>ixLoad(id)),Promise.resolve())};(window.requestIdleCallback||setTimeout)(go,{timeout:2500})},(()=>{try{return ISKG()?200:1200}catch(e){return 1200}})());
