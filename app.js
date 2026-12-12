@@ -1,4 +1,4 @@
-/*dkv:532*/
+/*dkv:533*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10915,7 +10915,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.532',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.533',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -19045,7 +19045,7 @@ function thWrap(icon,lan){return THD()?`<span class="thi">${icon}<span class="th
 const GA_ID='G-RML4B2XTPV';
 function gaOn(){return !!GA_ID&&!SET.noga&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent|localhost|127\.0\.0\.1/.test(location.hostname)}
 let _gaInit=false,_gaLast='';
-function gaInit(){if(_gaInit||!gaOn())return;_gaInit=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{send_page_view:false,user_id:proUID(),anonymize_ip:true});gtag('set','user_properties',{app_pro:PRO_OK?'pro':'free',app_id:proUID()});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(sc)}
+function gaInit(){if(_gaInit||!gaOn())return;_gaInit=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{send_page_view:false,user_id:proUID(),anonymize_ip:true});let _pf='app',_lg='guest';try{_pf=WEBSITE()?(IS_IOS()?'website_ios':'website'):(PLAY()?'play_app':'app')}catch(e){}try{_lg=ACCT()?'login':'guest'}catch(e){}gtag('set','user_properties',{app_pro:PRO_OK?'pro':'free',app_id:proUID(),app_platform:_pf,app_login:_lg,app_lang:(SET&&SET.lang)||'my'});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(sc)}
 function gaPath(){const v=S.view;if(v==='main')return '/'+(S.tab==='words'?'discovery':S.tab==='talk'?'dialog':S.tab==='practice'?'pro':S.tab);if(v==='dlg')return '/dialog/'+S.dlg;if(v==='xp')return '/'+({dict:'dictionary',cal:'calendar',dham:'dhamma',know:'knowledge',burma:'burma',japan:'japan'}[S.xp]||S.xp);if(v==='topic')return '/discovery/'+S.topic;if(v==='jlpt')return '/jlpt/N'+S.jl+'/'+S.jtab;if(v==='kana')return '/kana/'+S.kana;if(v==='pro')return '/pro/'+S.pro;return '/'+v}
 function gaView(){if(!gaOn())return;gaInit();const p=gaPath();if(p===_gaLast)return;_gaLast=p;try{gtag('event','page_view',{page_path:p,page_location:location.origin+location.pathname+'#'+p,page_title:p})}catch(e){}}
 /* ---------- v1.0.242 Tester gate: during the Play closed test, NEW Android visitors in the browser (no User ID yet, not the Play app)
