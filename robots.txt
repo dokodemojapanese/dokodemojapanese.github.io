@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /delete-account.html
+Disallow: /Dokodemo.apk
+
+Sitemap: https://dokodemojapanese.github.io/sitemap.xml

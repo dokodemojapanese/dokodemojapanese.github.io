@@ -1,4 +1,4 @@
-/*dkv:535*/
+/*dkv:536*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10916,7 +10916,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.535',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.536',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20398,3 +20398,11 @@ function homeCal(){try{const n=new Date(),y=n.getFullYear(),m=n.getMonth()+1,d=n
 <span class="mm" style="font-size:12.5px;opacity:.9">${m}月${d}日（${WJ[t.w]}）· ${T(`${MMD(t.x.my)} ခုနှစ်`,yrJ(t.x),yrE(t.x))}</span>
 ${tags?`<span style="display:flex;flex-wrap:wrap;gap:5px;margin-top:3px">${tags}</span>`:''}
 </span><span style="font-size:22px;opacity:.7;flex:none">›</span></button>`}catch(e){return ''}}
+
+/* v536: deep links ?p=calendar|dictionary|dhamma|knowledge|burma|japan (website SEO / sharing) + per-page title & canonical */
+const DLP={calendar:['cal','ミャンマー暦 · Myanmar Calendar · မြန်မာ ပြက္ခဒိန်'],dictionary:['dict','どこでも辞書 · Japanese–Myanmar Dictionary · ဂျပန်-မြန်မာ အဘိဓာန်'],dhamma:['dham','仏教 · Dhamma · ဓမ္မ'],knowledge:['know','知識 · Knowledge · ဗဟုသုတ'],burma:['burma','ミャンマー · Myanmar · မြန်မာ'],japan:['japan','日本 · Japan · ဂျပန်']};
+function dlpCanon(p){try{let l=document.querySelector('link[rel=canonical]');if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l)}l.href='https://dokodemojapanese.github.io/'+(p?'?p='+p:'')}catch(e){}}
+(function(){try{const p=(location.search.match(/[?&]p=(\w+)/)||[])[1],M=p&&DLP[p];dlpCanon(M?p:'');if(!M)return;
+  document.title=M[1]+' – Dokodemo';const go=()=>{S.view='xp';S.xp=M[0];S.xsec=0;render()};go();
+  let n=0;const iv=setInterval(()=>{n++;if(S.view==='main'&&!S._dlpDone){go()}if(n>10){clearInterval(iv)}},300);
+  document.addEventListener('click',()=>{S._dlpDone=1},{capture:true,once:true})}catch(e){console.warn('dlp',e)}})();
