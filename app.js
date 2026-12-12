@@ -1,4 +1,4 @@
-/*dkv:534*/
+/*dkv:535*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -1567,7 +1567,7 @@ function body(){
   const bOn=betaOn();
   let h=`<label class="search${(S.tab==='home'&&!S.q)||bOn?' tm':''}"><span class="sv" style="display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14223D" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>${S.tab==='home'&&!S.q?`<span class="te" aria-hidden="true">${timeIcon()}</span>`:''}${bOn?'<span class="te" aria-hidden="true">🆕</span>':''}<input id="q" aria-label="Search" placeholder="${S.tab==='home'||bOn?'':PHF()[S.tab]}" value="${esc(S.q)}">${S.tab==='home'&&!S.q?`<span class="marq mm" aria-hidden="true">${(()=>{const hm=homeMarq();return `<span style="animation-duration:${Math.max(12,Math.round(hm.replace(/<[^>]*>/g,'').length*0.16))}s">${hm}</span>`})()}</span>`:''}${bOn?`<span class="marq mm" aria-hidden="true" style="right:46px;color:#1E6FD9;font-weight:700"><span style="animation-duration:${Math.max(16,Math.round(betaTxt().length*0.17))}s">${betaTxt()}</span></span><button type="button" class="bx" onpointerdown="event.preventDefault()" onclick="event.preventDefault();event.stopPropagation();betaHide()" aria-label="Hide notice" style="position:absolute;right:8px;top:50%;margin-top:-16px;width:32px;height:32px;border:none;border-radius:16px;background:#EEF1F6;color:#4A5468;font-size:14px;z-index:1">✕</button>`:''}</label>`;
   if(S.tab==='home'&&DODO()){
-    h+=`<div class="list pray">${HOME.map(t=>{const x=HOME_TR[HOME.indexOf(t)];const fx=LC()==='ja'||LC()==='en';return fx&&x?`<button class="mm" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0"><span style="font-size:18px;letter-spacing:.3px">${x[0]}</span><small style="font-size:12.5px;font-weight:600;color:#9A7A3A">${T('',x[1],x[2])}</small></button>`:`<button class="mm">${t}</button>`}).join('')}</div>${q?'':owlWel()}`;
+    h+=`<div class="list pray">${HOME.map(t=>{const x=HOME_TR[HOME.indexOf(t)];const fx=LC()==='ja'||LC()==='en';return fx&&x?`<button class="mm" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0"><span style="font-size:18px;letter-spacing:.3px">${x[0]}</span><small style="font-size:12.5px;font-weight:600;color:#9A7A3A">${T('',x[1],x[2])}</small></button>`:`<button class="mm">${t}</button>`}).join('')}</div>${q?'':homeCal()}${q?'':owlWel()}`;
   }else if(S.tab==='home'){
     const r=HOME.filter(t=>!q||t.includes(q));
     h+=r.length?`${q?'':homeNews()}<div class="list pray">${r.map(t=>{const x=HOME_TR[HOME.indexOf(t)];const fx=LC()==='ja'||LC()==='en';return fx&&x?`<button class="mm" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0"><span style="font-size:18px;letter-spacing:.3px">${x[0]}</span><small style="font-size:12.5px;font-weight:600;color:#9A7A3A">${T('',x[1],x[2])}</small></button>`:`<button class="mm">${t}</button>`}).join('')}${q?'':homeTop()}</div>${q?'':owlWel()}`:`${owlEmpty()}`;
@@ -10916,7 +10916,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.534',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.535',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20385,3 +20385,16 @@ function appOnlyShow(){let o=document.getElementById('aoov');if(o)o.remove();o=d
 {const _ds=devShelf;devShelf=function(){if(!ISKG()&&typeof WEBSITE==='function'&&WEBSITE())return appOnlyCard();return _ds.apply(this,arguments)}}
 {const _bks=BKS;BKS=function(){const r=_bks.apply(this,arguments);return (!ISKG()&&typeof WEBSITE==='function'&&WEBSITE())?r.filter(b=>b.id==='my'):r}}
 {const _bo=bkOpen;bkOpen=function(id){if(!ISKG()&&typeof WEBSITE==='function'&&WEBSITE()&&id!=='my'){appOnlyShow();return}return _bo.apply(this,arguments)}}
+
+/* v535: Home · today's ミャンマー暦 card (tap → calendar) */
+function homeCal(){try{const n=new Date(),y=n.getFullYear(),m=n.getMonth()+1,d=n.getDate(),t=xpDayInfo(y,m,d);if(!t.x)return '';
+  const ph=MPH[t.x.mp]||['','','',''];const bd=(txt,bg,fg)=>`<span class="mm" style="display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:11px;background:${bg};color:${fg};font-size:11.5px;font-weight:700">${txt}</span>`;
+  const tags=[t.x.sb===1?bd('☸️ '+T('ဥပုသ်နေ့','布薩日','Sabbath'),'#FCEBD0','#8A5A12'):t.x.sb===2?bd(T('ဥပုသ်အကြို','布薩の前日','Sabbath eve'),'#F3F5F9','#8A5A12'):'',t.jh?bd('🇯🇵 '+T((JPH[t.jh]||[t.jh])[0],t.jh,(JPH[t.jh]||[,t.jh])[1]),'#FDE3E1','#C8102E'):'',...(t.x.hol||[]).map(h=>{const q=MMH[h]||[h,h];return bd('🇲🇲 '+T(q[0],q[1],h),'#DDF3EA','#0F6B5C')})].join('');
+  return `<button type="button" data-xp="cal" class="hcal" aria-label="${T('မြန်မာ ပြက္ခဒိန်','ミャンマー暦','Myanmar calendar')}" style="display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:14px 14px;border:1px solid #E6EAF2;border-radius:20px;background:linear-gradient(135deg,#1F3A68,#2C5596);color:#fff;text-align:left;font:inherit;cursor:pointer">
+<span style="font-size:38px;line-height:1;flex:none">${ph[3]||'🌙'}</span>
+<span style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1">
+<small style="font-size:11.5px;font-weight:700;opacity:.8;letter-spacing:.3px">📅 ${T('ယနေ့ · မြန်မာ ပြက္ခဒိန်','今日 · ミャンマー暦','Today · Myanmar calendar')}</small>
+<b class="mm" style="font-size:16px;color:#FFD98A;line-height:1.6">${T(t.mt[0],t.mt[1],t.mt[2])}</b>
+<span class="mm" style="font-size:12.5px;opacity:.9">${m}月${d}日（${WJ[t.w]}）· ${T(`${MMD(t.x.my)} ခုနှစ်`,yrJ(t.x),yrE(t.x))}</span>
+${tags?`<span style="display:flex;flex-wrap:wrap;gap:5px;margin-top:3px">${tags}</span>`:''}
+</span><span style="font-size:22px;opacity:.7;flex:none">›</span></button>`}catch(e){return ''}}
