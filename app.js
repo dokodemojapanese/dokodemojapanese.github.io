@@ -1,4 +1,4 @@
-/*dkv:531*/
+/*dkv:532*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10915,7 +10915,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.531',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.532',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -19554,7 +19554,7 @@ if(b.dataset.jch!==undefined){S.jch=b.dataset.jch;const m0=document.querySelecto
 /* v1.0.172: show the Login / Sign-up screen after the splash on every app start while not logged in
    (before it was shown only once, so after tapping Guest it never came back). Skipped for update reloads and ?tab= shortcuts. */
 (function(){let upd=false,sc=false;try{upd=!!sessionStorage.getItem('myaing.updr');sc=/[?&]tab=/.test(location.search)}catch(e){}
-  if(tgateOn())S.view='tgate';else if(!welcomed()||(!ACCT()&&isLive()&&!upd&&!sc&&!(typeof WEBSITE==='function'&&WEBSITE())))S.view='welcome'})();
+  if(typeof WEBSITE==='function'&&WEBSITE()){try{if(!welcomed())localStorage.setItem('myaing.welcomed',String(Date.now()))}catch(e){}}else if(tgateOn())S.view='tgate';else if(!welcomed()||(!ACCT()&&isLive()&&!upd&&!sc&&!(typeof WEBSITE==='function'&&WEBSITE())))S.view='welcome'})();
 /* v1.0.348 dokodemonihongo.com opens the app inside its own page: ?embed=1&tab=words&jl=5 / &v=gram */
 (function(){try{const q=location.search;if(!/[?&](embed=1|from=home)/.test(q))return;if(/[?&]embed=1/.test(q))document.documentElement.classList.add('embed');if(/[?&]jisho=1/.test(q)){window.JISHO=1;document.documentElement.classList.add('jisho')}
   try{if(!welcomed())localStorage.setItem('myaing.welcomed',String(Date.now()))}catch(e){}if(S.view==='welcome'||S.view==='tgate')S.view='main';
