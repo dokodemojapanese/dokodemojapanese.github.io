@@ -1,4 +1,4 @@
-/*dkv:538*/
+/*dkv:539*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -1702,7 +1702,7 @@ ${ADMUI()?`<button class="row" data-a="ntcadm">${MI('mega')}<span class="lb">${T
 <a class="row" href="https://dokodemonihongo.com/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="width:24px;height:24px;border-radius:7px;overflow:hidden;flex-shrink:0;display:flex">${DKLOGO.replace('width="18" height="18"','width="24" height="24"').replace('margin-right:5px;','')}</span><span class="lb">Website <small style="color:#8A93A5;font-size:11.5px">· dokodemonihongo.com</small></span>${CH}</a>
 <a class="row" href="https://www.facebook.com/${APP.facebook}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="width:24px;height:24px;border-radius:12px;background:#1877F2;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex-shrink:0"><b style="color:#fff;font:900 20px/1 Arial,Helvetica,sans-serif;margin:0 0 -2px 2px">f</b></span><span class="lb">Facebook</span>${CH}</a>
 <a class="row" href="https://www.youtube.com/@${APP.youtube}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="width:24px;height:24px;border-radius:12px;background:#F00;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="width:13px;height:9px;border-radius:3px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="5" height="5" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#F00"/></svg></span></span><span class="lb">YouTube</span>${CH}</a>
-${WEBSITE()&&!ISKG()?`<button class="row" onclick="S.drawer=false;landShow()"><span style="width:22px;text-align:center;font-size:18px">✨</span><span class="lb">${T('Dokodemo အကြောင်း','Dokodemoについて','About Dokodemo')}</span>${CH}</button>`:''}<a class="row" href="https://t.me/${APP.tgch}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${TGI(24,'#229ED9')}<span class="lb">Telegram</span>${CH}</a>
+<a class="row" href="https://t.me/${APP.tgch}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${TGI(24,'#229ED9')}<span class="lb">Telegram</span>${CH}</a>
 ${false?`<button class="row" data-a="share"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8463A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lb">${T('သူငယ်ချင်းကို မျှဝေမယ်','友だちにシェア','Share with friends')} <small style="color:#6B7486">${PLAY()?'dokodemojapanese.github.io':'bit.ly/dokodemoapk'}</small></span>${CH}</button>`:''}
 ${false?`<a class="row" href="https://t.me/DokodemoOfficial" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${MI('useradd')}<span class="lb">${T('Tester လိုနေပါတယ်','テスター募集中','Testers wanted')}<br><small style="color:#6B7486;font-weight:500">${T('🎁 Pro ၁ လ အခမဲ့ + ဒေတာဖိုး/ဖုန်းဘေလ် လက်ဆောင်','🎁 Pro 1か月無料＋データ通信料/スマホ料金プレゼント','🎁 1 month Pro free + mobile data/phone bill gift')}</small></span>${CH}</a>`:''}
 </div>
@@ -10916,7 +10916,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.538',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.539',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20490,4 +20490,4 @@ function landShow(){try{if(document.getElementById('land'))return;landCss();cons
 function landGo(w){try{localStorage.setItem('myaing.landed','1')}catch(e){}try{if(window.gtag)gtag('event','landing_start',{to:w||'home'})}catch(e){}
   S.drawer=false;if(w==='talk'){S.view='main';S.tab='talk'}else if(w==='jlpt'){S.view='jlpt';S.jl=5;S.jtab=''}else if(w==='dict'){S.view='xp';S.xp='dict';S.xsec=0}else if(w==='cal'){S.view='xp';S.xp='cal';S.xsec=0}else if(w==='kanji'){S.view='kall';S.kq='';S.kSay='';S.klv=0}else{S.view='main';S.tab='home'}
   try{render()}catch(e){}const d=document.getElementById('land');if(d){d.classList.add('Lout');setTimeout(()=>d.remove(),300)}try{window.scrollTo(0,0)}catch(e){}}
-setTimeout(()=>{if(landWant())landShow()},0);
+/* v539: landing removed (dokodemonihongo.com is the homepage) */
