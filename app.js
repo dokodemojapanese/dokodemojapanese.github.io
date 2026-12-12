@@ -1,4 +1,4 @@
-/*dkv:542*/
+/*dkv:543*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10918,7 +10918,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.542',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.543',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20563,7 +20563,7 @@ const L1U=['問題紹介','I','II','III','IV','V','VI','模擬試験'],L1C=['#7C
 function l1kD(){return KGD.n1l&&KGD.n1l.q?KGD.n1l:null}
 
 let L1K_L=false;
-function l1kLoad(){if(KGD.n1l||L1K_L)return;L1K_L=true;fetch('n1l.json?v=542').then(r=>r.ok?r.json():null).then(d=>{L1K_L=false;if(d)KGD.n1l=d;if(S.view==='jlpt')l1kRe()}).catch(()=>{L1K_L=false})}
+function l1kLoad(){if(KGD.n1l||L1K_L)return;L1K_L=true;fetch('n1l.json?v=543').then(r=>r.ok?r.json():null).then(d=>{L1K_L=false;if(d)KGD.n1l=d;if(S.view==='jlpt')l1kRe()}).catch(()=>{L1K_L=false})}
 function l1kRe(){const m=document.getElementById('jm'),y=m?m.scrollTop:0,wy=window.scrollY;render();const n=document.getElementById('jm');if(n)n.scrollTop=y;try{window.scrollTo(0,wy)}catch(e){}l1kUI()}
 function l1kImg(ck){const k='n1l'+ck;if(KGI[k]||KGI_L[k])return;KGI_L[k]=1;fetch('n1l'+ck+'.json').then(r=>r.ok?r.json():{}).then(d=>{KGI[k]=d||{};KGI_L[k]=0;if(S.view==='jlpt'&&S.jtab==='listening')l1kRe()}).catch(()=>{KGI_L[k]=0})}
 function l1kDone(){try{return JSON.parse(localStorage.getItem('myaing.n1ld')||'{}')}catch(e){return {}}}
@@ -20654,5 +20654,5 @@ function n1lInit(){try{if(typeof SBC==='undefined'||SBC.n1l)return;SBC.n1l={n:8,
  title:'新完全マスター聴解 N1',pub:['スリーエーネットワーク · မူရင်းစာအုပ်','スリーエーネットワーク','3A Network'],grad:'radial-gradient(120% 120% at 100% 0%,#C79BF2 0%,#7B3FB8 45%,#1E0B33 100%)',wm:'聴',badge:'JLPT N1 聴解',sub:'新完全マスター',big1:'N1<span style="color:#FFD166">聴解</span>',big2:'日本語能力試験',mml:['JLPT N1 နားထောင်ပိုင်း · CD ၂ ချပ်','N1聴解・CD 2枚','N1 listening · 2 CDs'],
  stats:()=>[[String((l1kD()&&l1kD().q||[]).length),T('အပိုင်း','項目','parts')],[String(Object.keys((l1kD()&&l1kD().af)||{}).length),'🎧']],
  ex:()=>[['a',9,0,'🔑',T('အဖြေ·Script','別冊 解答とスクリプト','Answers & scripts'),'#B7791F'],['x',0,0,'📖',T('နိဒါန်း','はじめに','Intro'),'#7C5CE0']],imf:()=>l1kImf(),pgx:f=>{l1kLoad();return l1kPgx(f)}};
-KGB.n1l={f:'n1l.json?v=542',img:'n1l',tag:'新完全マスター聴解 · スリーエーネットワーク',big:'聴',h:['新完全マスター聴解 N1','新完全マスター聴解 N1','Shin Kanzen Master N1 Listening'],t:['N1 နားထောင်','N1聴解','N1 Listening'],s:['','',''],note:['','','']};}catch(e){}}
+KGB.n1l={f:'n1l.json?v=543',img:'n1l',tag:'新完全マスター聴解 · スリーエーネットワーク',big:'聴',h:['新完全マスター聴解 N1','新完全マスター聴解 N1','Shin Kanzen Master N1 Listening'],t:['N1 နားထောင်','N1聴解','N1 Listening'],s:['','',''],note:['','','']};}catch(e){}}
 try{document.addEventListener('DOMContentLoaded',n1lInit);window.addEventListener('load',n1lInit)}catch(e){}
