@@ -1,4 +1,4 @@
-/*dkv:537*/
+/*dkv:538*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -1702,7 +1702,7 @@ ${ADMUI()?`<button class="row" data-a="ntcadm">${MI('mega')}<span class="lb">${T
 <a class="row" href="https://dokodemonihongo.com/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="width:24px;height:24px;border-radius:7px;overflow:hidden;flex-shrink:0;display:flex">${DKLOGO.replace('width="18" height="18"','width="24" height="24"').replace('margin-right:5px;','')}</span><span class="lb">Website <small style="color:#8A93A5;font-size:11.5px">· dokodemonihongo.com</small></span>${CH}</a>
 <a class="row" href="https://www.facebook.com/${APP.facebook}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="width:24px;height:24px;border-radius:12px;background:#1877F2;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex-shrink:0"><b style="color:#fff;font:900 20px/1 Arial,Helvetica,sans-serif;margin:0 0 -2px 2px">f</b></span><span class="lb">Facebook</span>${CH}</a>
 <a class="row" href="https://www.youtube.com/@${APP.youtube}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="width:24px;height:24px;border-radius:12px;background:#F00;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="width:13px;height:9px;border-radius:3px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="5" height="5" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#F00"/></svg></span></span><span class="lb">YouTube</span>${CH}</a>
-<a class="row" href="https://t.me/${APP.tgch}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${TGI(24,'#229ED9')}<span class="lb">Telegram</span>${CH}</a>
+${WEBSITE()&&!ISKG()?`<button class="row" onclick="S.drawer=false;landShow()"><span style="width:22px;text-align:center;font-size:18px">✨</span><span class="lb">${T('Dokodemo အကြောင်း','Dokodemoについて','About Dokodemo')}</span>${CH}</button>`:''}<a class="row" href="https://t.me/${APP.tgch}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${TGI(24,'#229ED9')}<span class="lb">Telegram</span>${CH}</a>
 ${false?`<button class="row" data-a="share"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8463A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lb">${T('သူငယ်ချင်းကို မျှဝေမယ်','友だちにシェア','Share with friends')} <small style="color:#6B7486">${PLAY()?'dokodemojapanese.github.io':'bit.ly/dokodemoapk'}</small></span>${CH}</button>`:''}
 ${false?`<a class="row" href="https://t.me/DokodemoOfficial" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${MI('useradd')}<span class="lb">${T('Tester လိုနေပါတယ်','テスター募集中','Testers wanted')}<br><small style="color:#6B7486;font-weight:500">${T('🎁 Pro ၁ လ အခမဲ့ + ဒေတာဖိုး/ဖုန်းဘေလ် လက်ဆောင်','🎁 Pro 1か月無料＋データ通信料/スマホ料金プレゼント','🎁 1 month Pro free + mobile data/phone bill gift')}</small></span>${CH}</a>`:''}
 </div>
@@ -10916,7 +10916,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.537',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.538',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20421,3 +20421,73 @@ let _ixT=0;function ixRe(){clearTimeout(_ixT);_ixT=setTimeout(()=>{try{const a=d
 {const a=fest12;fest12=function(){ixNeed('fest12img');if(ixEl('fest12img'))return '';return a.apply(this,arguments)}}
 {const a=TG;TG=function(L){ixNeed('tg'+L);return a.apply(this,arguments)}}
 setTimeout(()=>{const go=()=>{let L=['xfuriraw','jlx'];try{if(ISKG()||!WEBSITE())L=['tg5','tg4','tg1','tg2','tg3'].concat(L,['mfphoto','fest12img'])}catch(e){}L.reduce((p,id)=>p.then(()=>ixLoad(id)),Promise.resolve())};(window.requestIdleCallback||setTimeout)(go,{timeout:2500})},(()=>{try{return ISKG()?200:1200}catch(e){return 1200}})());
+
+/* v538: website landing page (Apple-style clean layout, own design) — first visit only; ✨ Menu row re-opens it */
+function landCss(){if(document.getElementById('landcss'))return;const st=document.createElement('style');st.id='landcss';st.textContent=`
+#land{position:fixed;text-align:left;font-size:16px;line-height:1.5;inset:0;z-index:9000;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;color:#1d1d1f;animation:lnIn .35s ease}
+@keyframes lnIn{from{opacity:0}to{opacity:1}}
+#land.Lout{opacity:0;transition:opacity .3s}
+#land a,#land button{font:inherit;cursor:pointer}
+#land .Llnav{position:sticky;top:0;z-index:2;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+#land .Lwm{font-weight:800;font-size:19px;letter-spacing:-.3px;color:#1d1d1f}
+#land .Llk{display:none;gap:26px;font-size:13px}#land .Llk button{border:0;background:none;color:#424245;padding:6px 0}
+#land .Lgo{border:0;font-size:13px;font-weight:700;color:#fff;background:#0071e3;border-radius:980px;padding:7px 15px}
+#land .Lhero{text-align:center;padding:54px 22px 0}
+#land .Leye{font-size:17px;font-weight:700;color:#E8463A;letter-spacing:.5px}
+#land h1{font-size:40px;line-height:1.35;font-weight:800;letter-spacing:-.5px;margin:10px 0 12px}
+#land .Lsub{font-size:18px;line-height:1.75;color:#6e6e73;max-width:560px;margin:0 auto}
+#land .Lctas{display:flex;gap:20px;justify-content:center;align-items:center;margin:26px 0 6px;flex-wrap:wrap}
+#land .Lbtn{border:0;background:#0071e3;color:#fff;font-size:17px;font-weight:600;border-radius:980px;padding:13px 26px;text-decoration:none}
+#land .Llnk{border:0;background:none;color:#0066cc;font-size:17px;text-decoration:none;padding:6px 0}#land .Llnk:after{content:" ›"}
+#land .Low{display:flex;justify-content:center;padding:24px 0 0}#land .Low svg{width:220px;height:auto;filter:drop-shadow(0 30px 40px rgba(31,58,104,.18))}
+#land .Lstg{height:110px;background:linear-gradient(#fff,#f5f5f7)}
+#land .Lsec{background:#f5f5f7;padding:50px 16px 60px}
+#land .Lsec h2{text-align:center;font-size:32px;line-height:1.4;font-weight:800;letter-spacing:-.4px;margin:0 0 6px}
+#land .Ls2{text-align:center;color:#6e6e73;font-size:16px;margin:0 0 28px}
+#land .Lgrid{display:grid;grid-template-columns:1fr;gap:14px;max-width:1000px;margin:0 auto}
+#land .Lt{border:0;text-align:left;background:#fff;color:#1d1d1f;border-radius:28px;padding:28px 26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .2s}
+#land .Lt:active{transform:scale(.98)}
+#land .Lt small{font-size:14px;font-weight:700;color:#6e6e73}
+#land .Lt b{display:block;font-size:50px;line-height:1.15;font-weight:800;letter-spacing:-1.2px;margin:6px 0}
+#land .Lt p{font-size:16.5px;line-height:1.75;margin:0}
+#land .Lt .Llnk{font-size:15px;margin-top:12px;align-self:flex-start}
+#land .Ldk{background:#000;color:#f5f5f7}#land .Ldk small{color:#a1a1a6}#land .Ldk .Llnk{color:#2997ff}
+#land .Lnv{background:linear-gradient(140deg,#1F3A68,#2C5596);color:#fff}#land .Lnv small{color:#c9d6f0}#land .Lnv .Llnk{color:#FFD98A}#land .Lnv b{font-size:40px;letter-spacing:0}
+#land .Lbig{font-size:62px!important}
+#land .Lmoon{position:absolute;right:22px;top:20px;font-size:52px}
+#land .Lgrd{background:linear-gradient(90deg,#E8463A,#7A3EB1 55%,#2C5596);-webkit-background-clip:text;background-clip:text;color:transparent}
+#land .Lapp{background:#000;color:#f5f5f7;text-align:center;padding:62px 22px}
+#land .Lapp h2{font-size:36px;line-height:1.4;font-weight:800;margin:0}
+#land .Lapp p{color:#a1a1a6;font-size:17px;line-height:1.7;margin:12px auto 24px;max-width:520px}
+#land .Lapp .Lbtn{background:#f5f5f7;color:#000}#land .Lapp .Llnk{color:#2997ff}
+#land .Lios{display:none;max-width:420px;margin:18px auto 0;background:#1c1c1e;border-radius:18px;padding:16px 18px;text-align:left;font-size:15px;line-height:1.9;color:#f5f5f7}
+#land .Lft{background:#f5f5f7;color:#86868b;font-size:12px;line-height:1.8;padding:22px;text-align:center}#land .Lft a{color:#515154}
+@media(min-width:734px){#land .Llk{display:flex}#land h1{font-size:64px}#land .Lsub{font-size:21px}#land .Lgrid{grid-template-columns:1fr 1fr}#land .Lw2{grid-column:span 2}#land .Lsec h2{font-size:46px}#land .Low svg{width:290px}#land .Lapp h2{font-size:54px}}
+`;document.head.appendChild(st)}
+function landWant(){try{if(!WEBSITE()||ISKG())return false;if(/[?&](p|ref|nt)=/.test(location.search))return false;return localStorage.getItem('myaing.landed')!=='1'}catch(e){return false}}
+function landShow(){try{if(document.getElementById('land'))return;landCss();const n=x=>Number(x).toLocaleString('en-US');
+  let ow='';try{owlInit();ow=owl('grad',220)}catch(e){}
+  const d=document.createElement('div');d.id='land';d.setAttribute('role','dialog');d.setAttribute('aria-label','Dokodemo');
+  d.innerHTML=`<div class="Llnav"><span class="Lwm">${DKW}</span><span class="Llk"><button onclick="landGo('talk')">Dialog</button><button onclick="landGo('jlpt')">JLPT</button><button onclick="landGo('dict')">${T('အဘိဓာန်','辞書','Dictionary')}</button><button onclick="landGo('cal')">${T('ပြက္ခဒိန်','ミャンマー暦','Calendar')}</button><button onclick="landGo('kanji')">Kanji</button></span><button class="Lgo" onclick="landGo()">${T('ဖွင့်မယ်','開く','Open')}</button></div>
+<section class="Lhero"><div class="Leye">どこでも日本語</div>
+<h1 class="mm">${T('ဂျပန်စာ၊<br>ဘယ်နေရာမှာမဆို။','日本語を、<br>どこでも。','Japanese,<br>anywhere.')}</h1>
+<p class="Lsub mm">${T('ဟီရာဂါနာ အခြေခံကနေ JLPT N1 အထိ။<br>မြန်မာ · 日本語 · English ၃ ဘာသာနဲ့ ဖုန်းတစ်လုံးထဲမှာ။','ひらがなからJLPT N1まで。<br>ミャンマー語・日本語・英語の3言語で、スマホ1台に。','From hiragana to JLPT N1.<br>Myanmar · Japanese · English, all on your phone.')}</p>
+<div class="Lctas"><button class="Lbtn mm" onclick="landGo()">${T('အခုပဲ စလေ့လာမယ်','今すぐ始める','Start learning now')}</button><a class="Llnk" href="${APP.site}download.html" target="_blank" rel="noopener">Android App</a></div>
+<div class="Low">${ow}</div></section><div class="Lstg"></div>
+<section class="Lsec"><h2 class="mm">${T('လေ့လာစရာ အကုန်ရှိတယ်။','学べること、ぜんぶ。','Everything to learn.')}</h2><p class="Ls2 mm">${T('အကောင့်မလိုဘဲ ချက်ချင်း စသုံးလို့ရပါတယ်။','アカウント不要。すぐに始められます。','No account needed. Start right away.')}</p>
+<div class="Lgrid">
+<button class="Lt Lw2 Ldk" onclick="landGo('talk')"><span><small>Dialog · 会話</small><b class="Lbig Lgrd">18,500</b><p class="mm">${T('စကားပြော စာကြောင်း။ ဆေးရုံ၊ ဘဏ်၊ အလုပ်ခွင် … အခန်း ၃၇ ခန်း။','会話フレーズ。病院・銀行・職場など37場面。','dialog lines. Hospital, bank, work … 37 scenes.')}</p></span><span class="Llnk mm">${T('စကားပြော ဖွင့်မယ်','会話を開く','Open Dialog')}</span></button>
+<button class="Lt" onclick="landGo('jlpt')"><span><small>JLPT</small><b>N5–N1</b><p class="mm">${T('ဝေါဟာရ၊ သဒ္ဒါ၊ Kanji၊ ဂိမ်းနဲ့ လေ့ကျင့်ခန်း။','語彙・文法・漢字・ゲーム・練習問題。','Vocabulary, grammar, kanji, games and practice.')}</p></span><span class="Llnk mm">${T('ပိုသိရန်','詳しく','Learn more')}</span></button>
+<button class="Lt" onclick="landGo('dict')"><span><small>どこでも辞書</small><b>${n(32940)}</b><p class="mm">${T('ဂျပန် ⇄ မြန်မာ ⇄ English အဘိဓာန် စကားလုံး။','日本語⇄ミャンマー語⇄英語の辞書。','words in the Japanese ⇄ Myanmar ⇄ English dictionary.')}</p></span><span class="Llnk mm">${T('ရှာကြည့်မယ်','調べる','Search')}</span></button>
+<button class="Lt Lnv" onclick="landGo('cal')"><span class="Lmoon">${(()=>{try{const x=new Date(),i=xpDayInfo(x.getFullYear(),x.getMonth()+1,x.getDate());return MPH[i.x.mp][3]}catch(e){return '🌙'}})()}</span><span><small>ミャンマー暦</small><b class="mm">${T('ပြက္ခဒိန်','ミャンマー暦','Calendar')}</b><p class="mm">${T('မြန်မာ လ၊ ဥပုသ်နေ့၊ ပွဲတော်နဲ့ ဂျပန် ရုံးပိတ်ရက်။','ミャンマーの月・布薩日・祭り、日本の祝日。','Myanmar months, sabbath days, festivals and Japanese holidays.')}</p></span><span class="Llnk mm">${T('ယနေ့ ကြည့်မယ်','今日を見る','See today')}</span></button>
+<button class="Lt" onclick="landGo('kanji')"><span><small>漢字</small><b>${n(13108)}</b><p class="mm">${T('Kanji တစ်လုံးချင်း အဓိပ္ပာယ်၊ အသံ၊ ရေးနည်း။','漢字の意味・読み・書き順。','kanji with meanings, readings and stroke order.')}</p></span><span class="Llnk mm">${T('Kanji ဖွင့်မယ်','漢字を開く','Open Kanji')}</span></button>
+</div></section>
+<section class="Lapp"><h2 class="mm">${T('ဖုန်းထဲမှာ<br>အမြဲ ပါနေမယ်။','いつも、<br>ポケットに。','Always<br>in your pocket.')}</h2><p class="mm">${T('App မှာ offline လေ့လာနိုင်တယ်၊ ဥပုသ်နေ့ သတိပေးချက်နဲ့ စာအုပ်တွေ ပါတယ်။','アプリならオフライン学習、布薩日の通知、テキストも。','The app adds offline study, sabbath reminders and textbooks.')}</p>
+<div class="Lctas"><a class="Lbtn" href="${APP.site}download.html" target="_blank" rel="noopener">🤖 Android</a><button class="Llnk mm" onclick="const e=document.querySelector('#land .Lios');e.style.display=e.style.display==='block'?'none':'block'">${T('iPhone · Home Screen ထည့်နည်း','iPhone・ホーム画面に追加','iPhone · Add to Home Screen')}</button></div>
+<div class="Lios mm">${T('① Safari နဲ့ ဒီ website ကို ဖွင့်ပါ<br>② အောက်က Share ခလုတ် (⬆️) ကို နှိပ်ပါ<br>③ “Add to Home Screen” ကို ရွေးပါ<br>④ Home Screen က Dokodemo icon ကနေ ဖွင့်ပါ','① Safariでこのサイトを開く<br>② 共有ボタン（⬆️）をタップ<br>③「ホーム画面に追加」を選ぶ<br>④ ホーム画面のDokodemoアイコンから開く','① Open this site in Safari<br>② Tap the Share button (⬆️)<br>③ Choose “Add to Home Screen”<br>④ Open Dokodemo from the Home Screen icon')}</div></section>
+<div class="Lft">${typeof DKCOPY==='function'?DKCOPY():'© 2026 Dokodemo Nihongo'}<br><a href="${APP.site}privacy.html" target="_blank" rel="noopener">Privacy Policy</a></div>`;
+  document.body.appendChild(d);try{if(window.gtag)gtag('event','landing_view')}catch(e){}}catch(e){console.warn('land',e)}}
+function landGo(w){try{localStorage.setItem('myaing.landed','1')}catch(e){}try{if(window.gtag)gtag('event','landing_start',{to:w||'home'})}catch(e){}
+  S.drawer=false;if(w==='talk'){S.view='main';S.tab='talk'}else if(w==='jlpt'){S.view='jlpt';S.jl=5;S.jtab=''}else if(w==='dict'){S.view='xp';S.xp='dict';S.xsec=0}else if(w==='cal'){S.view='xp';S.xp='cal';S.xsec=0}else if(w==='kanji'){S.view='kall';S.kq='';S.kSay='';S.klv=0}else{S.view='main';S.tab='home'}
+  try{render()}catch(e){}const d=document.getElementById('land');if(d){d.classList.add('Lout');setTimeout(()=>d.remove(),300)}try{window.scrollTo(0,0)}catch(e){}}
+setTimeout(()=>{if(landWant())landShow()},0);
