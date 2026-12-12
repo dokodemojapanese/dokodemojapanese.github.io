@@ -1,4 +1,4 @@
-/*dkv:526*/
+/*dkv:527*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -9495,7 +9495,7 @@ const KM_RAW={5:`@1|すうじ|ဂဏန်း|Numbers
 /* v1.0.352 Kanji → ALL related words (Dokodemo dictionary dict.json + the app's own words). Shown under each kanji (JLPT 漢字 lessons, 漢字マスター, 漢字字典). */
 let KWX=null,KWP=null,KWK='',KWN=40,KWLV='';
 function kwLoad(){if(KWX)return Promise.resolve(KWX);if(KWP)return KWP;
-  KWP=fetch('dict.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(o=>{const idx={},seen=new Set();
+  KWP=fetch('dict.json?v=527',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(o=>{const idx={},seen=new Set();
     const add=(k,r,mm,en,lv)=>{k=(k||'').trim();r=(r||'').trim();if(!k||!mm||k.length>10||/[\s。、？！!?「」]/.test(k)||!/[一-鿿々]/.test(k))return;const key=k+'|'+r;if(seen.has(key))return;seen.add(key);
       const w={k,r:r||k,mm,en:en||'',lv:+lv||0};new Set([...k].filter(c=>/[一-鿿]/.test(c))).forEach(c=>(idx[c]=idx[c]||[]).push(w))};
     ((o&&o.d)||[]).forEach(w=>add(w[0],w[1],w[2],w[3],w[4]));
@@ -10916,7 +10916,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.526',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.527',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -16835,7 +16835,7 @@ function fxCard(){fxLoad();const o=FXD&&FXD.r,m=fxMarket(),u=fxUSD();if(!o&&!m)r
    Loaded only when ど Dictionary opens; results marked 🤖 and ranked after Dokodemo's own words. */
 let DXX=null,DXXP=null,DXD=null;function dxxLoad(){if(DXXP)return DXXP;
   /* v1.0.394: the whole dict.json (Dokodemo's own ~32,000 words) is searchable too */
-  fetch('dict.json',{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(o=>{if(o&&o.d&&o.d.length){DXD=o.d;DICT=null;try{WPI=null}catch(e){}if(S.view==='dict')try{renderDict()}catch(e){}}}).catch(()=>{});
+  fetch('dict.json?v=527',{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(o=>{if(o&&o.d&&o.d.length){DXD=o.d;DICT=null;try{WPI=null}catch(e){}if(S.view==='dict')try{renderDict()}catch(e){}}}).catch(()=>{});
   DXXP=fetch('dictx/index.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).catch(()=>null).then(ix=>{if(!ix||!ix.n)return [];const ps=[];for(let i=0;i<ix.n;i++)ps.push(fetch('dictx/'+String(i).padStart(3,'0')+'.json?c='+(i<ix.n-1?'f':ix.count)).then(r=>r.ok?r.json():[]).catch(()=>[]));return Promise.all(ps).then(a=>[].concat(...a))}).then(a=>{if(a&&a.length){DXX=a;DICT=null;try{WPI=null}catch(e){}if(S.view==='dict')try{renderDict()}catch(e){}}return DXX||[]});return DXXP}
 let JLX=null;function jlx(){if(!JLX){try{JLX=JSON.parse(document.getElementById('jlx').textContent)}catch(e){JLX={w:[],s:[]}}}return JLX}
 const DKJ={};function dictKanji(c){if(DKJ[c]!==undefined)return DKJ[c];let r=null;try{KL5.forEach(l=>l.K.forEach(K=>{if(K.k===c)r={k:c,on:K.on.join('・'),kun:K.kun.join('・'),m:K.mm,lv:5}}));if(!r)[[KL4,4],[KL3,3],[KL2,2],[KL1,1]].forEach(([X,lv])=>X.forEach(l=>l.K.forEach(K=>{if(!r&&K.k===c)r={k:c,on:K.on.join('・'),kun:K.kun.join('・'),m:K.mm,lv}})));if(!r)Object.keys(JKD).forEach(L=>JKD[L].forEach(k=>{if(k.k===c)r={k:c,on:k.on,kun:k.kun,m:k.m,lv:+L}}))}catch(e){}return DKJ[c]=r}
@@ -19251,7 +19251,7 @@ document.addEventListener('click',ev=>{const o=tfxGet();const app=document.getEl
 let TFXG='';function tfxGlowRe(){if(!TFXG||!tfxGet().g)return;const app=document.getElementById('app');if(!app||app.querySelector('.tfx-gl'))return;const e=[...app.querySelectorAll('[data-sp]')].find(x=>x.dataset.sp===TFXG);if(e)e.classList.add('tfx-gl')}
 setTimeout(()=>{try{const app=document.getElementById('app');if(app)new MutationObserver(()=>{try{tfxGlowRe()}catch(e){}}).observe(app,{childList:true})}catch(e){}},1500);
 let WPI=null,WPL=null;function wpLoad(){try{pitchLoad();texLoad()}catch(e){}if(WPI)return;WPI=new Map();try{dictBuild().forEach(w=>{if(w.k&&!WPI.has(w.k))WPI.set(w.k,{k:w.k,r:w.r,mm:w.mm,en:w.en})})}catch(e){}
- if(!WPL)WPL=fetch('dict.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).then(o=>{(o.d||[]).forEach(a=>{if(a[0]&&!WPI.has(a[0]))WPI.set(a[0],{k:a[0],r:a[1]||a[0],mm:a[2],en:a[3]||''})})}).catch(()=>{})}
+ if(!WPL)WPL=fetch('dict.json?v=527',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).then(o=>{(o.d||[]).forEach(a=>{if(a[0]&&!WPI.has(a[0]))WPI.set(a[0],{k:a[0],r:a[1]||a[0],mm:a[2],en:a[3]||''})})}).catch(()=>{})}
 function wpFind(t,off){let best=null;const K=/[一-鿿々]/;for(let i=Math.max(0,off-8);i<=off;i++)for(let j=Math.min(t.length,i+10);j>off;j--){const w=t.slice(i,j);if(!K.test(w)&&w.length<3)continue;let e=WPI.get(w),hw=w;if(!e&&/[ぁ-ん]$/.test(w)&&K.test(w)){const st=w.replace(/[ぁ-ん]+$/,'');for(const k of [st+w.slice(st.length,st.length+1)+'る',st+'る',st+'う',st+'い',st+'く',st+'す',st+'つ',st+'む',st+'ぶ',st+'ぐ',st+'する']){if(WPI.get(k)){e=WPI.get(k);hw=w;break}}}if(e&&(!best||hw.length>best[1].length))best=[e,hw]}return best}
 function tfxWordPop(ev){try{const old=document.getElementById('tfxwp');if(old){old.remove();if(old.contains(ev.target))return}
  if(ev.target.closest('rt,input,textarea,nav,header'))return;wpLoad();
