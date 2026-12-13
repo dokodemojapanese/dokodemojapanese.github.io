@@ -1,4 +1,4 @@
-/*dkv:579*/
+/*dkv:580*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -26,7 +26,7 @@ try{['Wow','有名人','TextMe','投票'].forEach(j=>{const i=DATA.practice.find
 try{{const a=DATA.words,i=a.findIndex(x=>x[1]==='助詞');a.splice(i<0?a.length:i,0,['文','文法','ぶんぽう','သဒ္ဒါ N5–N1'])}}catch(e){} /* v1.0.342: all apps */
 /* v1.0.368: concise tile titles */
 try{(()=>{const M={"辞書": "ど အဘိဓာန်", "ミャンマー": "မြန်မာ", "日本": "ဂျပန်", "名前": "အမည်", "化粧品": "အလှကုန်", "感情": "ခံစားချက်", "PDF": "PDF", "助詞": "ဝိဘတ်", "文法": "သဒ္ဒါ", "ゲーム": "ဂိမ်း", "駅・交通": "သွားလာရေး", "ヘアカラー": "ဆံပင်ဆေး", "かぜ薬": "အအေးမိဆေး", "一般": "အထွေထွေ", "警察": "ရဲ", "道案内": "လမ်းမေး", "料理": "ဟင်းချက်", "交流": "ဆက်ဆံရေး", "仕事": "အလုပ်", "恋愛": "အချစ်", "けんか": "ရန်ဖြစ်", "挨拶": "နှုတ်ဆက်", "自己紹介": "မိတ်ဆက်", "入管": "လဝက", "駅・電車": "ရထား", "電話": "ဖုန်း", "美容院": "ဆံပင်ဆိုင်", "介護": "သက်ကြီးစောင့်ရှောက်", "歯医者": "သွားဆရာဝန်", "保育園": "မူကြို", "車の運転": "ကားမောင်း", "Apple Store": "Apple Store", "Star": "Star", "JLPT Game": "အဆင့်ဇယား", "JLPT": "အဆင့်လိုက်", "JLPT模試": "စမ်းသပ်စာမေးပွဲ", "Podcast": "Podcast", "Mirror": "ပြောင်းပြန်", "Readings Vocabulary": "ဖတ်နည်း", "若者言葉": "လူငယ်စကား", "Quiz JP": "ဂျပန် Quiz", "Quiz MM": "မြန်မာ Quiz", "有名人": "ထင်ရှားသူ", "Matching": "စကားလုံးတွဲ", "Scramble": "စာလုံးစီ", "TextMe": "စာပို့", "物語": "ပုံပြင်", "JLPT Tips": "အမှတ်ယူနည်း", "ことわざ": "စကားပုံ", "Dark Side": "ရိုင်းစကား", "注意": "သတိ", "オノマトペ": "အသံစွဲ"},E={"辞書": "ど Dictionary", "ミャンマー": "Myanmar", "日本": "Japan", "助詞": "Particles", "文法": "Grammar", "ゲーム": "Games", "過去問": "Past questions", "PDF": "PDF", "学校の物": "School items", "駅・交通": "Transport", "交流": "Socializing", "入管": "Immigration", "駅・電車": "Trains", "電話": "Phone", "不動産": "Renting", "コンビニ": "Konbini", "美容院": "Salon", "介護": "Care work", "保育園": "Daycare", "車の運転": "Driving", "Apple Store": "Apple Store", "Star": "Stars", "JLPT Game": "Ranking", "JLPT": "By level", "JLPT模試": "Mock exam", "Mirror": "Reverse", "総まとめN1": "N1 Vocabulary", "Readings Vocabulary": "Readings", "Quiz JP": "Japan quiz", "Quiz MM": "Myanmar quiz", "Matching": "Matching", "Scramble": "Scramble", "TextMe": "Chat", "JLPT Tips": "JLPT tips", "MYAING": "About", "Dark Side": "Rude words", "敬語": "Keigo", "Business Japanese": "Business", "Contract": "Contract"};['words','talk','practice'].forEach(t=>(DATA[t]||[]).forEach(x=>{if(M[x[1]]!==undefined)x[3]=M[x[1]]}));Object.assign(TILE_EN,E);TILE_JP['辞書']=['ど辞書','どじしょ'];TILE_JP['JLPT模試']=['JLPT模試','もぎしけん']})()}catch(e){}
-const HEADF=()=>({home:[DKW+' <span class="dknh">Nih<span class="dkh">o</span>ngo</span>','どこでも日本語'],words:['Discovery',T('単語 · ဝေါဟာရ','単語','Vocabulary')],talk:['Dialog',T('会話 · စကားပြော','会話','Conversation')],practice:['Pro',T('練習 · လေ့ကျင့်ခန်း','練習','Practice')]});
+const HEADF=()=>({home:[DKW,'どこでも日本語'],words:['Discovery',T('単語 · ဝေါဟာရ','単語','Vocabulary')],talk:['Dialog',T('会話 · စကားပြော','会話','Conversation')],practice:['Pro',T('練習 · လေ့ကျင့်ခန်း','練習','Practice')]});
 const PHF=()=>({home:(()=>{const g=greetMsg(),m=sbMsg();return m?g+'　　'+m:g})(),words:T('ဝေါဟာရ ရှာရန်…','単語を検索…','Search vocabulary…'),talk:T('စကားပြော ရှာရန်…','会話を検索…','Search conversations…'),practice:T('လေ့ကျင့်ခန်း ရှာရန်…','練習を検索…','Search practice…')});
 const TONES=[['#E7ECF5','#1F3A68'],['#FBE5E3','#B8302A'],['#E3F1EE','#0F6B5C'],['#FFF1DE','#9A5A00'],['#EEE8F8','#5B3FA6'],['#E2F0F8','#17699A']];
 const CH='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14223D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
@@ -10922,7 +10922,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.579',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.580',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20702,7 +20702,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=579').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=580').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -20766,7 +20766,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=579').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=580').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
@@ -20857,5 +20857,3 @@ renderDialog=(f=>function(){const r=f.apply(this,arguments);dlgPairBar();return 
  ['words','practice'].forEach(t=>(DATA[t]||[]).forEach(x=>{if(x[1]==='活用')x[3]='ကြိယာ ပုံစံပြောင်းနည်း (活用)';if(x[1]==='Verbs')x[3]='ကြိယာ စကားလုံးများ';if(x[1]==='字典')x[3]='ခန်းဂျိ အဘိဓာန် (字典) · 2500';if(x[1]==='辞書')x[3]='ど အဘိဓာန် (စကားလုံး)'}));
 }catch(e){}})();
 
-/* v578: app header reads "Dokodemo Nihongo" like the website (red sun + Japan-flag o) */
-(function(){try{const st=document.createElement('style');st.textContent='.dkh{display:inline-block!important;width:.58em;height:.58em;border-radius:50%;background:radial-gradient(circle,#BC002D 0 36%,#fff 39%);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18);margin:0 .02em;vertical-align:-.01em;color:transparent!important;font-size:0!important;line-height:0;overflow:hidden;flex-shrink:0}.dknh{white-space:nowrap}header .htitle b{white-space:nowrap}header .htitle b .dknh{font:inherit!important;color:inherit!important;display:inline!important;opacity:1!important;margin:0!important;letter-spacing:inherit!important;text-transform:none!important}header .htitle b .dkh{font-size:inherit!important;line-height:.58em!important;color:transparent!important;display:inline-block!important;width:.58em!important;height:.58em!important;padding:0!important;background:radial-gradient(circle,#BC002D 0 36%,#fff 39%)!important;border-radius:50%!important}';document.head.appendChild(st)}catch(e){}})();
