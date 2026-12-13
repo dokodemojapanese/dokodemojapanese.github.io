@@ -1,4 +1,4 @@
-/*dkv:562*/
+/*dkv:563*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10922,7 +10922,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.562',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.563',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20694,7 +20694,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=562').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=563').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -20795,6 +20795,7 @@ function t25Sec(i){const D=T25.d,TD=TG(2);let qs,col,title,sub,dn=false,pv=null,
  const hd=!!S.t25h,nm=j=>{const s=D.S[j];return TD.ch[s.c][3][s.s][0]};
  let h=`<div style="display:flex;align-items:center;gap:8px"><button onclick="S.t25=null;t25Re()" style="min-height:40px;border:none;border-radius:20px;background:#E9EDF4;color:#14223D;font-weight:800;padding:0 14px">‹ <span class="mm">${T('စာရင်း','一覧','List')}</span></button><span style="flex:1"></span><button onclick="t25Hide()" class="mm" style="min-height:40px;border:none;border-radius:20px;background:${hd?'#14223D':'#E9EDF4'};color:${hd?'#fff':'#14223D'};font-weight:800;padding:0 14px;font-size:13px">${hd?'🙈':'👁'} ${T('မြန်မာ ဖုံးမယ်','訳を隠す','Hide Myanmar')}</button></div>
 <section style="border-radius:22px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,${col},#14223D)"><div style="font-size:12px;font-weight:800;opacity:.85">${esc(sub)}</div><div style="font-size:24px;font-weight:900">${esc(title)}</div><div class="mm" style="font-size:12px;opacity:.85">${T('စာမျက်နှာကို နှိပ်ရင် ချဲ့ကြည့်လို့ရ · 🔊 အသံ','タップで拡大・🔊発音','Tap page to zoom · 🔊 audio')}</div></section>`;
+ if(typeof i==='number'){const src=(typeof AUDB==='string'?AUDB:'https://dokodemojapanese.github.io/audio/')+'n2t'+String(i+1).padStart(2,'0')+'.mp3';h+=`<div style="background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 3px 12px rgba(20,34,61,.07);display:flex;flex-direction:column;gap:6px"><b class="mm" style="font-size:13px;color:#14223D">🎧 CD Track ${i+1}</b><audio id="t25a" controls preload="none" src="${src}" style="width:100%"></audio><div style="display:flex;gap:6px">${[0.75,1,1.25].map(r=>`<button onclick="const a=document.getElementById('t25a');if(a)a.playbackRate=${r}" style="flex:1;min-height:34px;border:1px solid #E1E6EF;border-radius:17px;background:#F7F9FC;font-weight:800;color:#14223D">${r}×</button>`).join('')}</div></div>`}
  h+=qs.map(q=>t25Page(q,col)).join('');
  if(typeof i==='number')h+=`<button onclick="t25Tog(${i})" style="min-height:50px;border:none;border-radius:25px;font-weight:900;font-size:15px;background:${dn?'#E7F6EE':'#0F9D58'};color:${dn?'#0F9D58':'#fff'}">${dn?'✓ '+T('ပြီးပြီ','完了','Done'):'✔ '+T('ဒီ Section ပြီးပြီ','このセクション完了','Mark as done')}</button>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${pv!=null?`<button onclick="t25Go(${pv})" style="min-height:46px;border-radius:14px;border:1px solid #E1E6EF;background:#fff;font-weight:800;color:#14223D">‹ ${esc(nm(pv))}</button>`:'<span></span>'}${nx!=null?`<button onclick="t25Go(${nx})" style="min-height:46px;border-radius:14px;border:1px solid #E1E6EF;background:#fff;font-weight:800;color:#14223D">${esc(nm(nx))} ›</button>`:'<span></span>'}</div>`;
