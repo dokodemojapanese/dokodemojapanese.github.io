@@ -1,4 +1,4 @@
-/*dkv:574*/
+/*dkv:575*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -1231,6 +1231,7 @@ Object.assign(S,{bk:null,bkL:0,v5l:0,bkmL:5});
 function BKS(){const r=[];const add=(L,id,k,n,t,sub,cd,c1,c2,jl,jt,ok)=>{if(ok)r.push({L,id,k,n,t,sub,cd,c1,c2,jl,jt})};
  const tg5=typeof TG==='function'&&TG(5);
  add(5,'tg5','単語',tg5?tg5.w.length:'','Tango',T('Chapter ၁၀ ခု','10チャプター','10 chapters'),0,'#D9473A','#8E2219',5,'kotoba',!!tg5);
+ add(5,'kw5','会話','25','N5 会話 Kaiwa',T('စကားပြော · သင်ခန်းစာ ၁–၂၅','会話 · 第1〜25課','Conversation · L1–25'),0,'#E0663A','#8A2E14',5,'kaiwa',typeof kaiwaBody==='function');
  add(5,'pdf5','会話','PDF','N5 Conversation',T('စကားပြော · PDF','会話 · PDF','Conversation · PDF'),0,'#3F6FB5','#1F3A68',5,'kotoba',typeof PDFS!=='undefined'&&PDFS.length>0&&typeof pdfN5==='function');
  {const t4=typeof TG==='function'&&TG(4);add(4,'tg4','単語',t4?t4.w.length:'','Tango N4',T('Chapter အလိုက်','チャプター別','By chapter'),0,'#D9473A','#8E2219',4,'kotoba',!!t4)}
  {const t1=typeof TG==='function'&&TG(1);add(1,'tg1','単語',t1?t1.w.length:'','Tango N1',T(`Chapter ${t1?MMD(t1.ch.length):''} ခု`,`${t1?t1.ch.length:''}チャプター`,`${t1?t1.ch.length:''} chapters`),0,'#D9473A','#8E2219',1,'kotoba',!!t1)}
@@ -1254,7 +1255,7 @@ function renderBooks(){const f=+S.bkL||0,B=BKS();
 <div class="bkchips">${[0,5,4,3,2,1].map(l=>`<button data-bkl="${l}" class="${l===f?'on':''}">${l?'N'+l:T('အားလုံး','すべて','All')}</button>`).join('')}</div>
 <main id="bkm" style="display:flex;flex-direction:column;gap:12px">${grp}</main>`}
 function bkOpen(id){const b=BKS().find(x=>x.id===id);if(!b)return;if(S.bk!==id){S.v5l=0;try{v5Stop()}catch(e){}}S.bk=id;S.view='jlpt';S.jl=b.jl;S.jtab=b.jt;render();const m=document.getElementById('jm');if(m)m.scrollTop=0}
-function bkBody(L,c,lockCard){const b=BKS().find(x=>x.id===S.bk);if(!b){S.bk=null;return null}const id=b.id;let h='';if(id==='n2w'){S.jl=2;S.jtab='kotoba';return false}
+function bkBody(L,c,lockCard){const b=BKS().find(x=>x.id===S.bk);if(!b){S.bk=null;return null}const id=b.id;let h='';if(id==='n2w'){S.jl=2;S.jtab='kotoba';return false}if(id==='kw5'){S.jl=5;S.jtab='kaiwa';return false}
  if(id==='tg5')h=tgBody(5,c,lockCard);else if(id==='tg4')h=tgBody(4,c,lockCard);else if(id==='tg1')h=tgBody(1,c,lockCard);else if(id==='tg2')h=tgBody(2,c,lockCard);else if(id==='pdf5')h=pdfN5();else if(id==='mn4')h=mnBody(c);else if(id==='n1w')h=v5Body(c,lockCard);else if(id==='spm')h=spmBody(c);else if(id==='akm')h=akmBody(c);else if(id==='kd')h=zdBody(c);else if(id==='n1rd')h=sr5Body(c,0,lockCard);else if(id==='n2gb')h=n2gBody(c);else if(id==='km2')h=k2Body(c);else if(id==='km2o')h=kanjiLessons(c);else if(id==='n1ld'){const lm=a=>(typeof PRO_OK!=='undefined'&&PRO_OK)?a:a.slice(0,1);h=sl4Body(c,lockCard)+(S.slv!=='u'&&JL[1]&&JL[1].length?`<div style="display:flex;align-items:baseline;gap:8px;margin:14px 2px 0"><b style="font-size:14px">📻 ${FJ('その他の聴解')}</b><span class="mm" style="font-size:12px;color:#6B7486">${T('စကားဝိုင်း နားထောင်','会話を聞く','Conversations')}</span></div>`+lm(JL[1]).map((r,i)=>jQuiz(`l1-${i}`,r,true)).join('')+lockCard(JL[1].length-1,'ပုဒ်'):'')}else if(id==='my'){const m=S.bkmL||5;h=`<div class="bkchips" style="border:none;background:transparent;padding:0">${[5,4,3,2,1].map(l=>`<button data-bkml="${l}" class="${l===m?'on':''}">N${l}</button>`).join('')}</div>`+myWordsPanel(m)}
  document.getElementById('app').innerHTML=`<header style="background:${b.c2}"><button class="hbtn" data-a="kback" aria-label="Back">${BACK}</button><div class="htitle"><b>📚 ${esc(b.t)}</b><span class="mm" style="color:rgba(255,255,255,.8)">${b.L?'N'+b.L+' · ':''}Books</span></div><span style="width:44px"></span></header><main id="jm">${h}</main>`;return true}
 
@@ -3735,7 +3736,7 @@ const [p,jm,m,en,cn,pt,ex]=l.split('|');const exs=ex.split(';').map(x=>{const a=
 o.push({ls,p,jm,m,en,n:cn+(pt?'။'+pt:''),exs,ex:exs[0][0],exm:exs[0][1],nx:false})});return o};
 JGD[5]=[];JGD[4]=gParse(G4_RAW);JGD[3]=gParse(G3_RAW);JGD[2]=g2Parse(G2_RAW);
 const JHIDE={5:['grammar'],4:['kaiwa'],3:['kaiwa'],2:['kaiwa'],1:['kaiwa']}; // sections removed: N5 grammar · 会話 (Kaiwa) is N5 only
-const jHid=(L,k)=>k==='kdic'?!(typeof ISKG==='function'&&ISKG()&&S.bk==='kd'):k==='mnna'?!(L===4&&typeof ISKG==='function'&&ISKG()&&S.bk==='mn4'):(JHIDE[L]||[]).includes(k)&&!(L===5&&k==='grammar'&&typeof ISKG==='function'&&ISKG());
+const jHid=(L,k)=>(k==='kaiwa'&&L===5)?S.bk!=='kw5':k==='kdic'?!(typeof ISKG==='function'&&ISKG()&&S.bk==='kd'):k==='mnna'?!(L===4&&typeof ISKG==='function'&&ISKG()&&S.bk==='mn4'):(JHIDE[L]||[]).includes(k)&&!(L===5&&k==='grammar'&&typeof ISKG==='function'&&ISKG());
 const JTABS=[['kotoba','語彙','Kotoba'],['kanji','漢字','Kanji'],['kdic','字典','Dictionary'],['kaiwa','会話','Kaiwa'],['grammar','文法','Grammar'],['mnna','みんな','Textbook'],['reading','読解','Reading'],['listening','聴解','Listening']];
 /* v1.0.178 N5 会話 Kaiwa, lessons 1–25: Dokodemo's own videos/audio on the Telegram channel (posts in lesson order).
    KAIWA_TG[n-1] = Telegram post number of lesson n. To fix one lesson, change its number here. */
@@ -10922,7 +10923,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.574',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.575',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20696,7 +20697,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=574').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=575').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -20760,7 +20761,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=574').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=575').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
