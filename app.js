@@ -1,4 +1,4 @@
-/*dkv:584*/
+/*dkv:585*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10924,7 +10924,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.584',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.585',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20701,14 +20701,24 @@ function n1sgInit(){try{if(typeof SBC==='undefined'||SBC.n1sg)return;const C=['#
  pgx:f=>n1sgNote(f)+`<div style="display:flex;gap:6px;padding:2px 0 4px">${sbDkB()}</div>`,ex:()=>[['a',5,1,'🔑',T('အဖြေ (別冊)','別冊 解答','Answers'),'#B7791F'],['i',1,1,'📝',T('ပထမ သင်ခန်း','1課','First lesson'),'#2F6FED'],['x',0,0,'📖',T('နိဒါန်း·မာတိကာ','はじめに・目次','Intro'),'#7C5CE0']]};
  KGB.n1sg={f:'n1sg.json?v=584',img:'n1sg',tag:'新完全マスター文法 · スリーエーネットワーク',big:'文',h:['新完全マスター文法 N1','新完全マスター文法 N1','Shin Kanzen Master N1 Grammar'],t:['N1 သဒ္ဒါ','N1文法','N1 Grammar'],s:['','',''],note:['','','']};}catch(e){}}
 try{n1sgInit();document.addEventListener('DOMContentLoaded',n1sgInit)}catch(e){}
-function n1sgBody(c){n1sgInit();return `<div style="margin:6px 0 12px;border-radius:24px;padding:18px 16px 16px;color:#fff;background:${SBC.n1sg.grad};box-shadow:0 14px 30px -14px rgba(28,15,61,.6)">
- <div style="display:inline-block;font-size:11px;font-weight:900;background:#FFD166;color:#3A2A00;border-radius:8px;padding:2px 8px">JLPT N1 文法</div>
- <div style="font-size:22px;font-weight:900;margin-top:8px">新完全マスター文法</div>
- <div class="mm" style="font-size:13px;opacity:.9;margin-top:4px;line-height:1.8">${T('မူရင်းစာအုပ် စာမျက်နှာ + အောက်မှာ မြန်မာ ရှင်းလင်းချက် · ပုံစံ ၁၅၇ ခု','本のページ＋ミャンマー語解説・157項目','Book pages + Myanmar notes · 157 items')}</div>
- <button onclick="sbOpen('n1sg',null)" style="margin-top:14px;width:100%;border:0;border-radius:16px;padding:13px;font-size:16px;font-weight:900;background:#FFD166;color:#3A2A00">📖 ${T('စာအုပ်ဖွင့်မယ်','本を開く','Open the book')}</button></div>`+
- (()=>{const D=KGD.n1sg;if(!D){try{kgLoadBk&&0}catch(e){}fetch(KGB.n1sg.f).then(r=>r.json()).then(d=>{KGD.n1sg=d;render()}).catch(()=>{});return `<div class="mm" style="text-align:center;color:#8A93A5;padding:18px">${T('ဖွင့်နေသည်…','読み込み中…','Loading…')}</div>`}
- return D.g.slice(1,5).map((g,k)=>`<div style="margin:14px 2px 6px;font-weight:900;font-size:14px;color:${SBC.n1sg.col[k]}">${esc(g.t[1])}</div><div style="display:flex;flex-direction:column;gap:6px">`+g.c.map((x,ci)=>{const has=x.pg.some(p=>p.m&&p.m.length);return `<button onclick="sbOpen('n1sg',${k+1},${ci})" style="text-align:left;border:1px solid #E6EAF2;background:#fff;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;color:#1F2430;display:flex;align-items:center;gap:8px"><span style="flex:1">${esc(x.t[1])}</span>${has?'<span style="font-size:11px;font-weight:900;color:#5B3FB0;background:#EFEAFB;border-radius:8px;padding:2px 7px">🇲🇲</span>':''}<small style="color:#8A93A5">p.${esc(String(x.pg[0].n))}</small></button>`}).join('')+'</div>').join('')})()+
- `<div class="mm" style="font-size:11px;color:#8A93A5;margin:14px 4px 0;line-height:1.7">${esc(KGD.n1sg?KGD.n1sg.cr:'')}</div>`}
+function n1sgCont(){try{let l=0;try{l=+localStorage.getItem('myaing.n1sgp')||0}catch(e){}sbOpen('n1sg',null);if(KGD.n1sg)n3Open(l,{m:'home'})}catch(e){}}
+function n1sgPart(k){S.n1sgP=k;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
+function n1sgBody(c){n1sgInit();const D=KGD.n1sg;
+ if(!D){fetch(KGB.n1sg.f).then(r=>r.json()).then(d=>{KGD.n1sg=d;render()}).catch(()=>{});return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${typeof owlLoad==='function'?owlLoad():T('ဖွင့်နေသည်…','読み込み中…','Loading…')}</div>`}
+ const C=SBC.n1sg,TH=D.th||{},tot=D.g.reduce((a,g)=>a+g.c.reduce((b,x)=>b+x.pg.length,0),0);
+ let seen=0,last=0;try{seen=JSON.parse(localStorage.getItem('myaing.n1sgr')||'[]').length;last=+localStorage.getItem('myaing.n1sgp')||0}catch(e){}
+ const pct=Math.round(seen*100/tot),P=S.n1sgP||1,col=C.col[P-1]||'#5B3FB0',F=[];D.g.forEach((g,pi)=>g.c.forEach((x,ci)=>x.pg.forEach(pg=>F.push(pg.n))));
+ let h=`<section style="position:relative;overflow:hidden;border-radius:24px;padding:16px;color:#fff;background:${C.grad};box-shadow:0 16px 30px -18px #1C0F3D">
+<span style="position:absolute;right:-6px;bottom:-50px;font-size:150px;font-weight:900;opacity:.08;line-height:1">文</span>
+<div style="display:flex;gap:12px;align-items:center;position:relative">${TH.cover?`<img src="${TH.cover}" alt="" onclick="sbOpen('n1sg',null)" style="flex:none;width:64px;border-radius:3px 8px 8px 3px;box-shadow:-5px 8px 16px rgba(0,0,0,.45);transform:rotate(-3deg)">`:''}
+<div style="flex:1;min-width:0"><div style="display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:1px;background:#FFD166;color:#14223D;border-radius:9px;padding:2px 8px">JLPT N1 文法</div><div style="font-size:20px;font-weight:900;line-height:1.25;margin-top:4px">新完全マスター文法</div><div class="mm" style="font-size:12.5px;opacity:.85;line-height:1.6">${T('မူရင်းစာအုပ် + မြန်မာ ရှင်းလင်းချက် · ပုံစံ ၁၅၇ ခု','本のページ＋ミャンマー語解説・157項目','Book pages + Myanmar notes · 157 items')}</div></div></div>
+<div style="margin-top:12px;position:relative"><div style="display:flex;justify-content:space-between;font-size:12px;opacity:.9;margin-bottom:5px"><span class="mm">${T('ဖတ်ပြီး','読んだページ','Read')} ${seen}/${tot}</span><b>${pct}%</b></div><div style="height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:#FFD166;border-radius:3px"></i></div></div>
+<div style="display:flex;gap:8px;margin-top:12px;position:relative"><button onclick="${last?'n1sgCont()':`sbOpen('n1sg',null)`}" style="flex:1.4;min-height:46px;border:none;border-radius:23px;background:#FFD166;color:#14223D;font-weight:900;font-size:14px">📖 <span class="mm">${last?T('ဆက်ဖတ်မယ်','続きから','Continue')+' · p.'+esc(String(F[last]||'')):T('စာအုပ် ဖတ်မယ်','本を読む','Read book')}</span></button><button onclick="sbOpen('n1sg',5,1)" style="flex:1;min-height:46px;border:1.5px solid rgba(255,255,255,.4);border-radius:23px;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:14px">🔑 別冊</button></div></section>`;
+ h+=`<div style="display:flex;gap:6px">${['第1部','第2部','第3部','模擬'].map((u,k)=>{const on=P===k+1;return `<button onclick="n1sgPart(${k+1})" style="flex:1;min-height:42px;border-radius:14px;border:1.5px solid ${on?C.col[k]:'#D5DCE8'};background:${on?C.col[k]:'#fff'};color:${on?'#fff':C.col[k]};font-weight:900;font-size:13px;padding:0 4px">${u}</button>`}).join('')}</div>`;
+ const g=D.g[P];
+ h+=`<div style="font-weight:900;font-size:14px;color:${col};margin:2px 2px 0">${esc(g.t[1])}</div><div style="display:flex;flex-direction:column;gap:6px">`+g.c.map((x,ci)=>{const has=x.pg.some(q=>q.m&&q.m.length),cn=C.cn(ci,P-1);return `<button onclick="sbOpen('n1sg',${P},${ci})" style="text-align:left;border:none;background:#fff;border-radius:16px;padding:10px 12px;font-size:14px;font-weight:700;color:#1F2430;display:flex;align-items:center;gap:10px;box-shadow:0 3px 10px rgba(20,34,61,.06)"><span style="flex:none;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:color-mix(in srgb,${col} 14%,#fff);color:${col};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">${esc(String(cn))}</span><span style="flex:1">${esc(x.t[1])}</span>${has?'<span style="font-size:11px;font-weight:900;color:#5B3FB0;background:#EFEAFB;border-radius:8px;padding:2px 7px">🇲🇲</span>':''}<small style="color:#8A93A5">p.${esc(String(x.pg[0].n))}</small></button>`}).join('')+'</div>'+
+ `<div class="mm" style="font-size:11px;color:#8A93A5;margin:6px 4px 0;line-height:1.7">${esc(D.cr||'')}</div>`;
+ return h}
 function n1sgNote(f){try{const D=KGD.n1sg,c=D&&D.g[f.p]&&D.g[f.p].c[f.c],pg=c&&c.pg.find(x=>String(x.n)===String(f.n));const tn='';if(!pg||!pg.m||!pg.m.length)return tn;
  return `<div style="padding:12px 14px;border-radius:16px;background:#F5F1FD;border:1px solid #DCD2F5;border-left:4px solid #5B3FB0;display:flex;flex-direction:column;gap:6px"><b class="mm" style="font-size:12px;color:#5B3FB0">🇲🇲 ${T('မြန်မာ ရှင်းလင်းချက်','ミャンマー語解説','Myanmar notes')}</b>`+pg.m.map(t=>/^\d+\)\s/.test(t)?`<b style="display:block;margin-top:6px;font-size:16px;color:#3A2380;line-height:1.7">${esc(t)}</b>`:/課 —/.test(t)?`<b class="mm" style="display:block;font-size:14px;color:#14223D;line-height:1.8">${esc(t)}</b>`:`<div class="mm" style="font-size:14.5px;line-height:1.95;color:#2A3346">${esc(t)}</div>`).join('')+`</div>`+tn}catch(e){return ''}}
 
@@ -20724,7 +20734,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=584').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=585').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -20788,7 +20798,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=584').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=585').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
