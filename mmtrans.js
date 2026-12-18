@@ -36,20 +36,22 @@ Rules: Myanmar Unicode only (never Zawgyi). Short dictionary style, 1–4 meanin
 Natural everyday Myanmar words. Do not add explanations, romanization or English.
 Call the language မြန်မာ (never ဗမာ). Return ONLY a JSON array of strings, same order and same length as the input.`;
 
-let quotaHits = 0, bad = 0, busy = 0; const tried = new Set();
+let quotaHits = 0, bad = 0, busy = 0; const tried = new Set(), spent = new Set();
 async function ask(items) {            // items: [{w, r, en}]  -> array of Myanmar strings (or null)
   const prompt = 'Translate each entry. Input JSON:\n' + JSON.stringify(items.map(x => [x.w, x.r || '', x.en])) + '\nOutput: a JSON array of ' + items.length + ' Myanmar strings only, e.g. ["နေ၊ နေ့","တစ်"]';
-  for (let t = 0; t < 8; t++) {
+  for (let t = 0; t < 20; t++) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } })
     }).catch(e => ({ ok: false, status: 0, text: async () => String(e) }));
-    if (res.status === 429) { quotaHits++; if (quotaHits >= 6) return 'QUOTA'; await sleep(65e3); continue; }
+    if (res.status === 429) {                        // each Flash model has its own free daily quota → move on to the next one
+      if (++quotaHits >= 3) { spent.add(MODEL); const nx = MODELS.find(m => !spent.has(m)); if (!nx) return 'QUOTA'; console.log('➡️ quota used up, switching model to', nx); MODEL = nx; quotaHits = 0; continue; }
+      await sleep(65e3); continue; }
     if (!res.ok) {
       const t = await res.text(); console.log('HTTP', res.status, MODEL, (t.match(/"message": *"([^"]{0,120})/) || [, t.slice(0, 120)])[1]);
       if (res.status === 503 || res.status === 500) {               // model busy → try the next Flash model
-        if (++busy >= 2) { busy = 0; const i = MODELS.indexOf(MODEL), nx = MODELS[(i + 1) % MODELS.length];
+        if (++busy >= 2) { busy = 0; const i = MODELS.indexOf(MODEL), nx = MODELS.slice(i + 1).concat(MODELS.slice(0, i)).find(m => !spent.has(m));
           if (nx && nx !== MODEL) { console.log('➡️ busy, switching model to', nx); MODEL = nx; continue; } }
       }
       if (res.status === 404 || res.status === 400) {               // model retired → switch to the model Google suggests
