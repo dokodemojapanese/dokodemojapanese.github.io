@@ -12,7 +12,7 @@ on:
       task:
         description: 'kanji = new kanji meanings · dict = big dictionary · all = both'
         type: choice
-        options: [all, kanji, dict]
+        options: [all, kanji, kd2500, dict]
         default: all
       model:
         description: 'Gemini model (empty = newest Flash automatically)'

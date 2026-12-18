@@ -1,4 +1,4 @@
-/*dkv:590*/
+/*dkv:591*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -970,8 +970,21 @@ function zdMark(){const p=ZDV.p,c=ZDV.c;if(c<0)return '';const nc=zdPart(p)===3?
  return `<div style="position:absolute;left:${(X0+col*cw)*100}%;top:${(Y0+row*rh)*100}%;width:${cw*100}%;height:${rh*100}%;border:3px solid #FFB020;border-radius:6px;box-shadow:0 0 0 9999px rgba(11,18,38,.28);pointer-events:none;animation:zdPulse 1.4s ease-in-out 2"></div>`}
 function zdVPaint(){const o=document.getElementById('zdvov');if(!o||!ZD.d)return;const p=ZDV.p,src=zdImg(p),bp=zdBp(p),pt=zdPart(p),B='min-width:44px;height:44px;border-radius:22px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:18px;font-weight:900';
  o.innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px"><button onclick="zdClose()" style="${B}">✕</button><b style="flex:1;text-align:center;color:#fff;font-size:15px">${bp&&bp<=zdMaxP()?'p.'+bp:''}${pt?` <span style="font-size:12px;opacity:.7">· 第${pt}部</span>`:''}</b><button onclick="zdZoom(-.5)" style="${B}">−</button><button onclick="zdZoom(.5)" style="${B}">＋</button></div>
-<div id="zdsc" style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom"><div style="position:relative;width:${ZDV.z*100}%;margin:0 auto">${src?`<img src="${src}" alt="" style="display:block;width:100%;background:#fff">${zdMark()}`:`<div style="padding:80px 0;text-align:center;color:#fff">${owlLoad()}</div>`}</div></div>
-<div style="display:flex;gap:10px;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 10px)"><button onclick="zdStep(-1)" style="${B};flex:1">‹</button><button onclick="zdStep(1)" style="${B};flex:1">›</button></div>`}
+<div id="zdsc" style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom"><div style="position:relative;width:${ZDV.z*100}%;margin:0 auto">${src?`<img src="${src}" alt="" style="display:block;width:100%;background:#fff">${zdMark()}`:`<div style="padding:80px 0;text-align:center;color:#fff">${owlLoad()}</div>`}</div><div id="zdmm"></div></div>
+<div style="display:flex;gap:10px;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 10px)"><button onclick="zdStep(-1)" style="${B};flex:1">‹</button>${pt?`<button onclick="zdMmGo()" class="mm" style="${B};flex:1.4;font-size:14px;background:#E25587">မြန်မာ ↓</button>`:''}<button onclick="zdStep(1)" style="${B};flex:1">›</button></div>`;zdMmFill()}
+/* v591 字典2500: Myanmar under every book page — kdw.json {page:[[cell,漢,[[word,reading,mm,en,check]],[sentence,en]]]} + kdmm.json (Gemini, GitHub Actions) */
+const ZDM={w:null,m:null,l:0,e:0};
+function zdMmLoad(){if(ZDM.w||ZDM.l)return;ZDM.l=1;ZDM.e=0;const g=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+ Promise.all([g('kdw.json?v=591'),g('kdmm.json?v='+Math.floor(Date.now()/36e5))]).then(([w,m])=>{ZDM.l=0;ZDM.w=w;ZDM.m=m||{};ZDM.e=w?0:1;zdMmFill()})}
+function zdMmGo(){const m=document.getElementById('zdmm');if(m)m.scrollIntoView({behavior:'smooth',block:'start'})}
+function zdMmFill(){const m=document.getElementById('zdmm');if(!m)return;const p=ZDV.p;if(!zdPart(p)){m.innerHTML='';return}
+ if(!ZDM.w){m.innerHTML=`<div class="mm" style="text-align:center;padding:24px;color:#8A93A6">${ZDM.e?`<button onclick="zdMmLoad()" style="min-height:44px;border:none;border-radius:22px;background:#1F3A68;color:#fff;padding:0 18px;font-weight:800">${T('ပြန်ဖွင့်မယ်','再読み込み','Retry')}</button>`:T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')}</div>`;if(!ZDM.e)zdMmLoad();return}
+ const A=typeof kdData==='function'?kdData():[],R=(ZDM.w[p]||[]).slice();if(!R.length){m.innerHTML='';return}
+ if(ZDV.c>=0)R.sort((x,y)=>(y[0]===ZDV.c)-(x[0]===ZDV.c)||x[0]-y[0]);
+ const say=t=>`onclick="try{speakJa(this.dataset.j,.85)}catch(e){}" data-j="${esc(t)}"`;
+ m.innerHTML=`<b class="mm" style="display:block;font-size:15px;color:#1F3A68;padding:2px 2px 8px">${T('မြန်မာ ဘာသာပြန်','ミャンマー語訳','Myanmar translation')}</b>`+R.map(([c,k,ws,s])=>{const a=A.find(x=>x.k===k),sm=ZDM.m['s|'+p+'|'+c]||'';
+  return `<section class="zdms"><div class="zdmk"><b lang="ja">${esc(k)}</b><span class="mm">${a?esc(a.mm||''):''}</span></div>${ws.map(w=>{const mm=ZDM.m['w|'+w[0]+'|'+w[1]]||w[2]||'';return `<button class="zdmw" ${say(w[0])}><span lang="ja"><b>${esc(w[0])}</b><small>${esc(w[1])}</small></span><span class="mm">${mm?esc(mm):`<i>${esc(w[3])}</i>`}</span></button>`}).join('')}${s&&s[0]?`<button class="zdmx" ${say(s[0])}><b lang="ja">${esc(s[0])}</b><span class="mm">${sm?esc(sm):`<i>${esc(s[1])}</i>`}</span></button>`:''}</section>`}).join('')+`<div style="text-align:center;font-size:11px;color:#8A93A5;padding:4px 0 12px">提供：${esc(ZD.d.cr)}</div>`}
+(function(){const st=document.createElement('style');st.textContent='#zdmm{position:sticky;left:0;width:100%;box-sizing:border-box;background:#F3F5F9;color:#14223D;padding:14px 12px 10px}#zdmm:empty{display:none}.zdms{background:#fff;border-radius:18px;padding:10px 12px;margin-bottom:10px}.zdmk{display:flex;align-items:center;gap:12px;padding-bottom:6px}.zdmk b{font-size:34px;line-height:1.1;font-family:"Noto Serif JP","Hiragino Mincho ProN",serif}.zdmk span{font-weight:800;color:#1F3A68;font-size:15px;line-height:1.7}.zdmw,.zdmx{display:flex;width:100%;text-align:left;border:none;background:none;color:inherit;padding:8px 0;border-top:1px solid #EEF1F6;gap:10px;align-items:baseline;min-height:44px}.zdmw>span{flex:1;min-width:0}.zdmw b{font-size:16px;display:block}.zdmw small{font-size:12px;color:#6B7486}.zdmw .mm{flex:1.2;font-size:14px;line-height:1.75}.zdmx{flex-direction:column;gap:3px}.zdmx b{font-size:15px;line-height:1.7}.zdmx .mm{font-size:14px;line-height:1.8;color:#0F6B5C}#zdmm i{font-style:normal;color:#8A93A6}';document.head.appendChild(st)})();
 function zdMaxP(){return ZD.d?ZD.d.n-ZD.d.bp-4:999}
 (function(){const st=document.createElement('style');st.textContent='@keyframes zdPulse{0%,100%{border-color:#FFB020}50%{border-color:#fff}}';document.head.appendChild(st)})();
 /* v1.0.499 reverse links (Dev only): ど辞書 results + 漢字 detail → 📕 字典 2500 page */
@@ -10925,7 +10938,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.590',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.591',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20773,7 +20786,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=590').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=591').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -20837,7 +20850,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=590').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=591').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}

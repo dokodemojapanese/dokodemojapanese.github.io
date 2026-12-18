@@ -2,6 +2,7 @@
    TASK=kanji : kanji.json entries without a Myanmar meaning  -> kmm.json   {"篆":"..."}
    TASK=dict  : ALL JMdict words (~210,000) that are not in dict.json -> dictx/NNN.json + dictx/index.json
                 [word, reading, Myanmar, English, 0, 0, other spellings '取扱い・取り扱い']
+   TASK=kd2500: 漢字字典2500 (Dev app): words without a (matching) Myanmar meaning + example sentences in kdw.json -> kdmm.json
    The app reads kmm.json / dictx/* by itself — no index.html upload needed when new data arrives.
    Needs the GitHub Secret GEMINI_API_KEY. Data: JMdict / KANJIDIC2 (EDRDG, CC BY-SA 4.0). */
 const fs = require('fs'), { execSync } = require('child_process');
@@ -30,7 +31,7 @@ async function pickModel() {
   return MODEL;
 }
 
-const SYS = `You translate Japanese dictionary entries into Myanmar (Burmese) for Myanmar learners of Japanese.
+let SYS = `You translate Japanese dictionary entries into Myanmar (Burmese) for Myanmar learners of Japanese.
 Rules: Myanmar Unicode only (never Zawgyi). Short dictionary style, 1–4 meanings separated by "၊ ".
 Natural everyday Myanmar words. Do not add explanations, romanization or English.
 Call the language မြန်မာ (never ဗမာ). Return ONLY a JSON array of strings, same order and same length as the input.`;
@@ -80,7 +81,7 @@ async function ask(items) {            // items: [{w, r, en}]  -> array of Myanm
 
 function commit(msg) {
   try {
-    execSync('git add -A kmm.json dictx 2>/dev/null || true', { stdio: 'inherit', shell: '/bin/bash' });
+    execSync('git add -A kmm.json dictx 2>/dev/null; git add -A kdmm.json 2>/dev/null || true', { stdio: 'inherit', shell: '/bin/bash' });
     execSync(`git diff --cached --quiet || (git commit -m "${msg}" && (git push || (git pull --rebase -X ours && git push)))`, { stdio: 'inherit', shell: '/bin/bash' });
   } catch (e) { console.log('commit failed', e.message); }
 }
@@ -101,6 +102,33 @@ async function runKanji() {
   }
   console.log('translated this run:', n, 'total:', Object.keys(out).length);
   commit(`kmm.json: ${Object.keys(out).length} kanji (Myanmar meanings)`);
+}
+
+/* kdw.json {page:[[cell,kanji,[[word,reading,mm,en,check?]],[sentence,English]]]} → kdmm.json {"w|word|reading":mm, "s|page|cell":mm} */
+async function runKd2500() {
+  if (!fs.existsSync('kdw.json')) return;
+  const kd = JSON.parse(fs.readFileSync('kdw.json', 'utf8')), F = 'kdmm.json';
+  const out = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F, 'utf8')) : {}, W = [], S = [], seen = new Set(), SYS0 = SYS;
+  for (const p of Object.keys(kd)) for (const [c, k, ws, s] of kd[p]) {
+    for (const w of ws) { const id = 'w|' + w[0] + '|' + w[1]; if ((!w[2] || w[4]) && !out[id] && !seen.has(id)) { seen.add(id); W.push({ id, w: w[0], r: w[1], en: w[3] }) } }
+    const id = 's|' + p + '|' + c; if (s && s[0] && !out[id]) S.push({ id, w: s[0], r: '', en: s[1] });
+  }
+  console.log('kd2500 words:', W.length, 'sentences:', S.length);
+  const run = async (L, n, sys) => {
+    SYS = sys;
+    for (let i = 0; i < L.length && left() > 60e3; i += n) {
+      const part = L.slice(i, i + n), a = await ask(part); if (a === 'QUOTA') { console.log('daily quota reached'); return false; }
+      if (a) part.forEach((x, j) => { if (a[j]) out[x.id] = a[j] });
+      fs.writeFileSync(F, JSON.stringify(out)); await sleep(GAP);
+    }
+    return true;
+  };
+  const ok = await run(S, 40, `You translate example sentences from a Japanese kanji dictionary into Myanmar (Burmese) for Myanmar learners of Japanese.
+Rules: Myanmar Unicode only (never Zawgyi). Translate the whole Japanese sentence faithfully into natural everyday spoken-style Myanmar; match its politeness.
+The text was read by OCR: use the English only to resolve small reading errors. No explanations, romanization or English.
+Call the language မြန်မာ (never ဗမာ). Return ONLY a JSON array of strings, same order and same length as the input.`);
+  if (ok) await run(W, 120, SYS0 + `\nThe third field is the English meaning printed in the textbook (read by OCR): give the Myanmar meaning for that sense.`);
+  SYS = SYS0; commit(`kdmm.json: ${Object.keys(out).length} (kanji dictionary 2500, Myanmar)`);
 }
 
 function jmdictFile() {
@@ -159,5 +187,6 @@ async function runDict() {
   if (!/^gemini/.test(MODEL)) { console.log('❌ no Gemini model found — check the GEMINI_API_KEY'); process.exit(1); }
   execSync('git config user.name "Dokodemo Bot" && git config user.email "actions@users.noreply.github.com"', { shell: '/bin/bash' });
   if (TASK === 'kanji' || TASK === 'all') await runKanji();
+  if (TASK === 'kd2500' || TASK === 'all') await runKd2500();
   if ((TASK === 'dict' || TASK === 'all') && left() > 5 * 60e3) await runDict();
 })().catch(e => { console.log('❌', e); process.exit(1); });
