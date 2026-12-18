@@ -5,7 +5,8 @@
  "tester": true,
  "tpop": true,
  "testers": 12,
- "tstart": "2026-11-19",
+ "tstart": "2026-12-14",
+ "yn": false,
  "marq": [],
  "devapk": {
   "ver": "",
