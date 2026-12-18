@@ -1,4 +1,4 @@
-/*dkv:587*/
+/*dkv:588*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10925,7 +10925,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.587',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.588',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -17551,7 +17551,7 @@ function tpShare(){const t=tpMsg();try{if(navigator.share){navigator.share({titl
 function tpCopy(){const t=tpMsg();try{navigator.clipboard.writeText(t).then(()=>toast(T('📋 ကူးပြီးပါပြီ · Telegram/Messenger မှာ Paste လုပ်ပါ','📋 コピーしました','📋 Copied')))}catch(e){toast(t)}}
 function tpOpen(u){try{window.open(u,'_blank','noopener')}catch(e){location.href=u}}
 function tpClose(never){const ov=document.getElementById('tpov');if(never){try{localStorage.setItem('myaing.tpx','1')}catch(e){}}if(!ov)return;const c=ov.firstElementChild;ov.style.opacity='0';if(c)c.style.transform='scale(.92) translateY(20px)';setTimeout(()=>{ov.remove();try{dlrAuto()}catch(e){}},260)}
-function tpShow(force){if(window.JISHO)return;if(typeof NAT==='function'&&NAT())return;if(document.getElementById('tpov'))return;const m=tpMode(),cfg=CFG(),n=Math.max(0,Math.min(99,+cfg.testers||0));
+function tpShow(force){if(window.JISHO)return;if(typeof NAT==='function'&&NAT())return;if(document.getElementById('tpov'))return;const m=tpMode(),cfg=CFG(),wb=m==='rec'&&WEBSITE(),n=wb?0:Math.max(0,Math.min(99,+cfg.testers||0));
   const ov=document.createElement('div');ov.id='tpov';ov.style.cssText='position:fixed;inset:0;z-index:1003;background:rgba(5,10,20,.62);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .25s';
   ov.addEventListener('click',e=>{if(e.target===ov)tpClose()});
   const step=(no,ic,title,sub,btn,act,col)=>`<div style="display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px rgba(20,34,61,.08);animation:tpIn .45s ${.15+no*.1}s both"><span style="flex:none;width:44px;height:44px;border-radius:14px;background:${col}1A;color:${col};display:flex;align-items:center;justify-content:center;font-size:22px;position:relative">${ic}<b style="position:absolute;top:-6px;left:-6px;width:20px;height:20px;border-radius:10px;background:${col};color:#fff;font-size:11.5px;display:flex;align-items:center;justify-content:center">${no}</b></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b class="mm" style="font-size:14px;color:#14223D;line-height:1.5">${title}</b><span class="mm" style="font-size:11.5px;color:#6B7486;line-height:1.6">${sub}</span></span>${btn?`<button onclick="${act}" style="flex:none;min-height:38px;padding:0 12px;border-radius:19px;border:none;background:${col};color:#fff;font-size:12.5px;font-weight:800">${btn}</button>`:''}</div>`;
@@ -17581,6 +17581,8 @@ function tpShow(force){if(window.JISHO)return;if(typeof NAT==='function'&&NAT())
   }else{
     title=n>=TP_NEED?T(`Tester ${MMD(n)} ယောက် ပြည့်ပါပြီ 🎉`,`テスター${n}人達成 🎉`,`${n} testers reached 🎉`):T('Dokodemo Tester ဖြစ်ပေးပါ 🙏','テスター募集中 🙏','Become a Dokodemo tester 🙏');
     lead=n>=TP_NEED?T('ကူညီပေးကြတဲ့အတွက် ကျေးဇူးအများကြီး တင်ပါတယ် 🙏 Google Play မှာ မကြာခင် တင်နိုင်ပါတော့မယ်။ အရန် Tester အဖြစ် ထပ်ဝင်ချင်ရင်လည်း ဝင်လို့ရပါသေးတယ်။','ご協力ありがとうございます！まもなくGoogle Playで公開予定です。予備テスターも歓迎です。','Thank you! We will launch on Google Play soon. Backup testers are still welcome.'):T(`Google Play Store မှာ တရားဝင် တင်ဖို့ Android Tester ${MMD(TP_NEED)} ယောက် လိုနေပါတယ်။ ၅ မိနစ်ပဲ ကြာပါတယ်။`,`Google Play公開のため、Androidテスター${TP_NEED}人を募集中！5分で完了。`,`We need ${TP_NEED} Android testers to launch on Google Play. Takes 5 minutes.`);
+    if(wb){title=T('Play Store App ကို စမ်းသုံးပေးပါ 🙏','Playストア版を試してください 🙏','Please try our Play Store app 🙏');
+      lead=T('Google Play မှာ တရားဝင် တင်နိုင်ဖို့ <b>၁၄ ရက် နေ့တိုင်း</b> တကယ်သုံးပေးမယ့် Android Tester တွေ လိုနေပါတယ်။ Website အစား App ကနေ လေ့လာပေးရုံပါပဲ။','Google Playで公開するため、<b>14日間毎日</b>使ってくださるAndroidテスターを募集しています。サイトの代わりにアプリで学習するだけです。','To launch on Google Play we need Android testers who really use the app <b>every day for 14 days</b>. Just study in the app instead of the website.')}
     body=step(1,'👥',T('Google Group ဝင်ပါ','Googleグループに参加','Join the Google Group'),T('"Join group" ကို နှိပ်ပါ','「Join group」をタップ','Tap "Join group"'),T('ဝင်မယ်','参加','Join'),`tpOpen(TP_GROUP)`,'#1F3A68')+
       step(2,'✅',T('Tester အဖြစ် စာရင်းသွင်းပါ','テスターに登録','Opt in as a tester'),T('"Become a tester" ကို နှိပ်ပါ','「Become a tester」をタップ','Tap "Become a tester"'),T('နှိပ်မယ်','登録','Opt in'),`tpOpen(TP_OPT)`,'#1F9D55')+
       step(3,'⬇️',T('Play Store ကနေ Install လုပ်ပါ','Play Storeでインストール','Install from Play Store'),T('① ② ပြီးမှ ပွင့်ပါတယ်','①②の後に開けます','Works after ① and ②'),T('Install','入手','Install'),`tpOpen(TP_STORE)`,'#E8463A');
@@ -17606,6 +17608,27 @@ ${warn('💡',T('Rating / Review ပေးဖို့ မလိုပါ · စ
   document.body.appendChild(ov);requestAnimationFrame(()=>{ov.style.opacity='1';const c=ov.firstElementChild;if(c)c.style.transform='none'});
   try{localStorage.setItem('myaing.tpd',todayS())}catch(e){}}
 function tpOK(){try{if(WEBSITE())return false;if(CFG().tpop===false)return false;if(localStorage.getItem('myaing.tpx')==='1')return false;if(localStorage.getItem('myaing.tpd')===todayS())return false}catch(e){return false}return true}
+/* v588 Website only (Android browser): invitation to the Play test, once a day, after the first lesson. "Don't show again" = myaing.tpx. Off: config.json "webtp":false or "tpop":false */
+function webTpOK(){try{const c=CFG();return WEBSITE()&&!ISKG()&&/Android/i.test(navigator.userAgent||'')&&c.tpop!==false&&c.webtp!==false&&localStorage.getItem('myaing.tpx')!=='1'&&localStorage.getItem('myaing.tpd')!==todayS()}catch(e){return false}}
+function webTpAuto(){if(!webTpOK())return;
+  const busy=['dlrov','ksov','kwov','wnov','owstkov','psheet','land','splash'].some(i=>document.getElementById(i))||/\b(embed|wgon)\b/.test(document.documentElement.className);
+  if(!dkGateOK()||busy||S.tab!=='home'||(S.view&&S.view!=='main')||S.drawer||document.hidden){setTimeout(webTpAuto,3000);return}window.DKM1=1;tpShow()}
+setTimeout(webTpAuto,2600);
+/* v588 Play app only: "do you want to keep using Dokodemo?" — asked once, on opening, to people who have already used the app on an earlier day.
+   Yes = myaing.stay, never asked again. No = myaing.left: reminders off + goodbye screen with how to uninstall (an app cannot uninstall itself) + "use it again".
+   Never in the Dev app or on the website. Off: config.json "yn":false */
+function ynOn(){try{return PLAY()&&!NAT()&&!ISKG()&&!window.JISHO&&CFG().yn!==false}catch(e){return false}}
+function ynBox(h){const o=document.createElement('div');o.id='ynov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.style.cssText='position:fixed;inset:0;z-index:100000;background:linear-gradient(160deg,#1F3A68,#14223D);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto';
+  o.innerHTML=`<div class="mm" style="background:#fff;color:#14223D;border-radius:26px;padding:24px 18px 18px;width:100%;max-width:360px;margin:auto;text-align:center;display:flex;flex-direction:column;gap:12px;line-height:1.75">${h}</div>`;const p=document.getElementById('ynov');if(p)p.remove();document.body.appendChild(o)}
+const YNB='width:100%;min-height:52px;border-radius:26px;font-size:15.5px;font-weight:800;';
+function ynAsk(){window.DKM1=1;ynBox(`<div style="display:flex;justify-content:center">${owl('wave',96)}</div><b style="font-size:18px">${T('Dokodemo ကို ဆက်သုံးချင်ပါသေးသလား','Dokodemoを続けて使いますか？','Do you want to keep using Dokodemo?')}</b><button type="button" onclick="ynYes()" style="${YNB}border:none;background:#1F9D55;color:#fff">${T('Yes · ဆက်သုံးမယ်','はい・続ける','Yes, keep using it')}</button><button type="button" onclick="ynNo()" style="${YNB}border:1.5px solid #D5DCE8;background:#fff;color:#5B6578">${T('No · မသုံးတော့ဘူး','いいえ・やめる','No, stop using it')}</button>`)}
+function ynYes(){try{localStorage.setItem('myaing.stay','1');localStorage.removeItem('myaing.left')}catch(e){}const o=document.getElementById('ynov');if(o)o.remove()}
+function ynNo(){try{localStorage.setItem('myaing.left','1')}catch(e){}ynBye();ynMute()}
+async function ynMute(){try{const t=localStorage.getItem('myaing.push');pushSetFlag('sb',false);pushSetFlag('st',false);if(!t)return;localStorage.removeItem('myaing.push');try{await fetch(fsURL(t),{method:'DELETE'})}catch(e){}try{await (await fbMsg()).deleteToken()}catch(e){}}catch(e){}}
+function ynBye(){window.DKM1=1;try{stopPlay()}catch(e){}ynBox(`<div style="display:flex;justify-content:center">${owl('wave',96)}</div><b style="font-size:18px">${T('သုံးပေးခဲ့လို့ ကျေးဇူးတင်ပါတယ် 🙏','ご利用ありがとうございました 🙏','Thank you for using Dokodemo 🙏')}</b><span style="font-size:13.5px;color:#5B6578">${T('App ကို ဖုန်းထဲက ဖျက်ချင်ရင် အောက်က ခလုတ်ကို နှိပ်ပြီး Play Store မှာ <b>Uninstall</b> ကို နှိပ်ပါ။','アプリを削除するには、下のボタンからPlayストアを開き「アンインストール」を押してください。','To remove the app, tap the button below and press <b>Uninstall</b> in the Play Store.')}</span><button type="button" onclick="tpOpen(TP_STORE)" style="${YNB}border:none;background:#E8463A;color:#fff">${T('Play Store မှာ ဖျက်မယ်','Playストアで削除','Uninstall in Play Store')}</button><span style="font-size:12.5px;color:#6B7486">${T('မပွင့်ရင် — Home screen က Dokodemo icon ကို ဖိထားပြီး Uninstall ကို ရွေးပါ။','開かない場合は、ホーム画面のアイコンを長押しして「アンインストール」を選んでください。','If it does not open: press and hold the Dokodemo icon and choose Uninstall.')}</span><button type="button" onclick="ynYes()" style="${YNB}border:1.5px solid #D5DCE8;background:#fff;color:#1F3A68">${T('ပြန်သုံးမယ်','もう一度使う','Use it again')}</button>`)}
+setTimeout(function ynInit(){if(!ynOn())return;let l=null,s=null;try{l=localStorage.getItem('myaing.left');s=localStorage.getItem('myaing.stay')}catch(e){return}
+  if(l==='1'){ynBye();return}if(s==='1')return;
+  const go=k=>{if(document.getElementById('splash')&&k<20){setTimeout(()=>go(k+1),500);return}if(ynOn()&&tpDays().some(d=>d!==todayS()))ynAsk()};setTimeout(()=>go(0),1200)},0); /* after PLAY / CFG exist */
 /* Batch1-P0: no announcement/feature popups on entry — only after the first lesson has been opened, at most one per session; dismissed = never again */
 function dkFL(){try{return !!localStorage.getItem('myaing.fl1')}catch(e){return true}}
 function dkGateOK(){return dkFL()&&!window.DKM1}
@@ -20747,7 +20770,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=587').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=588').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -20811,7 +20834,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=587').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=588').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
