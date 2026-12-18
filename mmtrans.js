@@ -56,8 +56,10 @@ async function ask(items) {            // items: [{w, r, en}]  -> array of Myanm
       }
       if (res.status === 404 || res.status === 400) {               // model retired → switch to the model Google suggests
         const m = /models\/(gemini-[\w.\-]+)/g; let x, nm = null; while ((x = m.exec(t))) if (x[1] !== MODEL) nm = x[1];
-        if (nm && !tried.has(nm)) { tried.add(nm); console.log('➡️ switching model to', nm); MODEL = nm; continue; }
-        if (++bad >= 3) { console.log('❌ model not usable — stopping'); process.exit(1); }
+        if (nm && !tried.has(nm) && !spent.has(nm)) { tried.add(nm); console.log('➡️ switching model to', nm); MODEL = nm; continue; }
+        if (++bad >= 2) {                                           // this model is gone → use another one; never lose finished work
+          spent.add(MODEL); const nx = MODELS.find(m => !spent.has(m)); if (!nx) { console.log('no usable model left'); return 'QUOTA'; }
+          console.log('➡️ not usable, switching model to', nx); MODEL = nx; bad = 0; quotaHits = 0; continue; }
       }
       await sleep(15e3); continue; }
     quotaHits = 0; bad = 0; busy = 0;
@@ -116,12 +118,15 @@ async function runKd2500() {
     const id = 's|' + p + '|' + c; if (s && s[0] && !out[id]) S.push({ id, w: s[0], r: '', en: s[1] });
   }
   console.log('kd2500 words:', W.length, 'sentences:', S.length);
+  let last = Date.now();
   const run = async (L, n, sys) => {
     SYS = sys;
     for (let i = 0; i < L.length && left() > 60e3; i += n) {
       const part = L.slice(i, i + n), a = await ask(part); if (a === 'QUOTA') { console.log('daily quota reached'); return false; }
       if (a) part.forEach((x, j) => { if (a[j]) out[x.id] = a[j] });
-      fs.writeFileSync(F, JSON.stringify(out)); await sleep(GAP);
+      fs.writeFileSync(F, JSON.stringify(out));
+      if (Date.now() - last > 3 * 60e3) { commit(`kdmm.json: ${Object.keys(out).length}`); last = Date.now(); }
+      await sleep(GAP);
     }
     return true;
   };
@@ -188,7 +193,7 @@ async function runDict() {
   console.log('model:', await pickModel(), '· task:', TASK);
   if (!/^gemini/.test(MODEL)) { console.log('❌ no Gemini model found — check the GEMINI_API_KEY'); process.exit(1); }
   execSync('git config user.name "Dokodemo Bot" && git config user.email "actions@users.noreply.github.com"', { shell: '/bin/bash' });
-  if (TASK === 'kanji' || TASK === 'all') await runKanji();
   if (TASK === 'kd2500' || TASK === 'all') await runKd2500();
+  if (TASK === 'kanji' || TASK === 'all') await runKanji();
   if ((TASK === 'dict' || TASK === 'all') && left() > 5 * 60e3) await runDict();
 })().catch(e => { console.log('❌', e); process.exit(1); });
