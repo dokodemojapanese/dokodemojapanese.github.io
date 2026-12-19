@@ -1,4 +1,4 @@
-/*dkv:596*/
+/*dkv:597*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10940,7 +10940,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.596',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.597',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -12444,9 +12444,9 @@ let N3F={};
 function n3Flat(){const bk=kgBk();if(N3F[bk])return N3F[bk];const F=[];KGD[bk].g.forEach((p,pi)=>p.c.forEach((c,ci)=>c.pg.forEach((g,gi)=>F.push({p:pi,c:ci,g:gi,n:g.n}))));return N3F[bk]=F}
 function n3Seen(){try{return new Set(JSON.parse(localStorage.getItem(SBC[kgBk()].lp+'r')||'[]'))}catch(e){return new Set()}}
 function sbCk(f){const D=KGD[kgBk()];return D&&D.ck&&D.ck[String(f.n)]?D.ck[String(f.n)]:f.p+1}
-/* v596: big page-image files live in the separate repo dokodemojapanese/books (KGB[bk].dir=BOOKB); falls back to the app folder */
+/* v596: big page-image files live in the separate repo dokodemojapanese/books (KGB[bk].dir=BOOKB). v597: no copy in the app repo any more; a failed load is retried on the next open */
 const BOOKB='https://dokodemojapanese.github.io/books/';
-function n3Img(pn){const bk=kgBk(),k=bk+pn;if(KGI[k]||KGI_L[k])return;KGI_L[k]=1;const loc=()=>fetch(bk+pn+'.json'),dir=KGB[bk]&&KGB[bk].dir;(dir?fetch(dir+bk+pn+'.json').then(r=>r.ok?r:loc(),loc):loc()).then(r=>r.ok?r.json():{}).then(d=>{KGI[k]=d||{};KGI_L[k]=0;if(S.view==='kaigo'&&kgBk()===bk&&S.kgo&&S.kgo.m==='pg'){const F=n3Flat(),f=F[S.kgo.i];if(f&&sbCk(f)===pn)render()}}).catch(()=>{KGI_L[k]=0})}
+function n3Img(pn){const bk=kgBk(),k=bk+pn;if(KGI[k]||KGI_L[k])return;KGI_L[k]=1;const dir=KGB[bk]&&KGB[bk].dir||'';fetch(dir+bk+pn+'.json').then(r=>{if(r.ok)return r.json();if(dir)throw 0;return {}}).then(d=>{KGI[k]=d||{};KGI_L[k]=0;if(S.view==='kaigo'&&kgBk()===bk&&S.kgo&&S.kgo.m==='pg'){const F=n3Flat(),f=F[S.kgo.i];if(f&&sbCk(f)===pn)render()}}).catch(()=>{KGI_L[k]=0})}
 function n3Go(i,dir){const F=n3Flat();if(i<0||i>=F.length)return;S.n3dir=dir||0;const o=S.kgo||{};S.kgo={m:'pg',i,back:o.back};render();try{const m=document.getElementById('pm');if(m)m.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
 function n3Open(i,back){S.n3dir=0;S.kgo={m:'pg',i,back:back||null};render();try{const m=document.getElementById('pm');if(m)m.scrollTop=0}catch(e){}}
 function n3Idx(p,c){const F=n3Flat();const k=F.findIndex(f=>f.p===p&&f.c===c);return k<0?0:k}
@@ -20793,7 +20793,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=596').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=597').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -20857,7 +20857,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=596').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=597').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
@@ -20973,7 +20973,7 @@ function aclKeep(f){const m=document.querySelector('#app main'),y=m?m.scrollTop:
  const r0=render;render=function(){const m=mn(),y=m&&ACL.inC?m.scrollTop:0,g=sig();const r=r0.apply(this,arguments);aclRun();if(y>5&&sig()===g){const fix=()=>{const n=mn();if(n&&n.scrollTop<5&&sig()===g)n.scrollTop=y};fix();setTimeout(fix,0)}return r};
  let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;aclRun()})};const start=()=>{const a=document.getElementById('app');if(!a)return setTimeout(start,300);new MutationObserver(run).observe(a,{childList:true,subtree:true});run()};start()})();
 
-/* v593–595 いろどり 生活の日本語 (国際交流基金) — Dev app only (ISKG) → Books + Dev shelf. Three books, same code: 'iro' = 入門 A1 (N5), 'irb' = 初級1 A2 (N4), 'irc' = 初級2 A2 (N4). iro.json / irb.json / irc.json={cr,g,th}: g[0]=front, g[1..18]=第1〜18課 (chapters = activities / script / kanji / grammar / TIPS), g[19]=Can-do・奥付; iro1..20.json / irb1..20.json / irc1..20.json = page images (file = g index + 1). pg.m = own Myanmar notes under the 文法ノート pages. */
+/* v593–595 いろどり 生活の日本語 (国際交流基金) — Dev app only (ISKG) → Books + Dev shelf. Three books, same code: 'iro' = 入門 A1 (N5), 'irb' = 初級1 A2 (N4), 'irc' = 初級2 A2 (N4). iro.json / irb.json / irc.json={cr,g,th}: g[0]=front, g[1..18]=第1〜18課 (chapters = activities / script / kanji / grammar / TIPS), g[19]=Can-do・奥付; iro1..20.json / irb1..20.json / irc1..20.json (in the books repo) = page images (file = g index + 1). pg.m = own Myanmar notes under the 文法ノート pages. */
 const IROC=['#B5121B','#B5121B','#14508F','#14508F','#3A8A2A','#3A8A2A','#E8640C','#E8640C','#C42C7C','#C42C7C','#5E3385','#5E3385','#0B7F7F','#0B7F7F','#6B2F1A','#6B2F1A','#7F0F3F','#7F0F3F'];
 const IROB={
  iro:{t:'いろどり 入門 A1',en:'Irodori Starter A1',lv:'入門（A1）',bd:'入門 A1',jl:5,pn:515,dk:'#4A0F2C',col:IROC,grad:'radial-gradient(120% 120% at 100% 0%,#FF9CC7 0%,#D6387F 45%,#4A0F2C 100%)',ex:()=>['i',0,4,'🏫',T('စာသင်ခန်းသုံး ဂျပန်စာ','教室の日本語','Classroom Japanese'),'#2F6FED'],um:['မင်္ဂလာနံနက်ခင်းပါ','ကောင်းကောင်း နားမလည်လို့ပါ','တွေ့ရတာ ဝမ်းသာပါတယ်','တိုကျိုမှာ နေပါတယ်','ဥဒုံ ကြိုက်ပါတယ်','ချိစ်ဘာဂါ ပေးပါ','အခန်း ၄ ခန်း ရှိပါတယ်','ယာမဒစံ ဘယ်မှာ ရှိပါသလဲ','၁၂ နာရီကနေ ၁ နာရီအထိ နေ့လယ် နားချိန်ပါ','စတက်ပလာ ခဏ ငှားပါ','ဘယ်လို မန်ဂါမျိုး ကြိုက်ပါသလဲ','အတူတူ သွားသောက်ကြမလား','ဒီဘတ်စ်ကား လေဆိပ် သွားပါသလား','အဆောက်အအုံ အကြီးကြီးပဲနော်','ဓာတ်ခဲ လိုချင်လို့ပါ…','ဒါ ဘယ်လောက်ပါလဲ','ရုပ်ရှင် သွားကြည့်ခဲ့ပါတယ်','ရေပူစမ်း စိမ်ချင်ပါတယ်']},
@@ -20986,7 +20986,7 @@ function iroMk(id){try{const X=IROB[id],ch=(k,ci)=>{const D=KGD[id];return D&&D.
  title:X.t,pub:['国際交流基金 · မူရင်းစာအုပ်','国際交流基金','The Japan Foundation'],grad:X.grad,wm:'彩',badge:X.bd,sub:'生活の日本語',big1:'いろ<span style="color:#FFD166">どり</span>',big2:X.lv,mml:['ဂျပန်မှာ နေထိုင်ဖို့ အခြေခံ ဂျပန်စာ','日本で生活するための日本語','Japanese for life in Japan'],
  stats:()=>[['18',T('သင်ခန်းစာ','課','lessons')]],
  pgx:f=>iroNote(id,f)+`<div style="display:flex;gap:6px;padding:2px 0 4px">${sbDkB()}</div>`,ex:()=>[['a',19,0,'✅',T('Can-do စစ်ဆေးခြင်း','Can-do チェック','Can-do check'),'#B7791F'],X.ex(),['x',0,3,'📖',T('မာတိကာ','内容一覧','Contents'),'#7C5CE0']]};
- KGB[id]={f:id+'.json?v=596',img:id,dir:BOOKB,tag:'いろどり · 国際交流基金',big:'彩',h:[X.t,X.t,X.en],t:[X.t,X.t,X.en],s:['','',''],note:['','','']};}catch(e){}}
+ KGB[id]={f:id+'.json?v=597',img:id,dir:BOOKB,tag:'いろどり · 国際交流基金',big:'彩',h:[X.t,X.t,X.en],t:[X.t,X.t,X.en],s:['','',''],note:['','','']};}catch(e){}}
 try{iroInit();document.addEventListener('DOMContentLoaded',iroInit)}catch(e){}
 function iroNote(id,f){try{const c=KGD[id].g[f.p].c[f.c],pg=c.pg.find(x=>x.n===f.n);if(!pg||!pg.m.length)return '';
  return `<div class="ironote" style="padding:12px 14px;border-radius:16px;background:#F4F3FB;border:1px solid #DAD7EE;border-left:4px solid #2B3A7A;display:flex;flex-direction:column;gap:6px"><b class="mm" style="font-size:12px;color:#2B3A7A">🇲🇲 ${T('မြန်မာ ရှင်းလင်းချက်','ミャンマー語解説','Myanmar notes')}</b>`+pg.m.map(t=>/^(\d+\)|◆) ?/.test(t)&&!/^◆.*[:：]/.test(t)?`<b class="mm" style="display:block;margin-top:6px;font-size:16px;color:#1F2C66;line-height:1.75">${esc(t)}</b>`:/^例:/.test(t)?`<div class="mm" style="font-size:15px;line-height:1.95;color:#14223D;background:#fff;border-radius:10px;padding:6px 10px">${esc(t)}</div>`:`<div class="mm" style="font-size:14.5px;line-height:1.95;color:#2A3346">${esc(t)}</div>`).join('')+'</div>'}catch(e){return ''}}
