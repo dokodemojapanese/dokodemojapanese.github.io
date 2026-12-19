@@ -1,4 +1,4 @@
-/*dkv:602*/
+/*dkv:603*/
 const DKW='Dok<span class="dko">o</span>demo';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10940,7 +10940,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.602',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.603',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M20.6 4.3 3.1 11.2c-.9.4-.9 1 .1 1.3l4.4 1.4 1.7 5.3c.2.6.6.7 1 .4l2.6-2.2 4.7 3.5c.7.4 1.3.2 1.5-.7l3-14.6c.2-1.1-.5-1.6-1.5-1.3z" fill="${fg}"/><path d="M9.4 19.3l.5-4.6 8-7.4-9.6 6.1z" fill="${bg||'#229ED9'}" opacity=".35"/>`;
   return bg?`<span style="display:inline-flex;align-items:center;justify-content:center;width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};flex-shrink:0;vertical-align:middle"><svg width="${Math.round(sz*.62)}" height="${Math.round(sz*.62)}" viewBox="0 0 24 24" style="margin-left:-${Math.round(sz*.06)}px">${pl}</svg></span>`:`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="vertical-align:middle">${pl}</svg>`}
 function renderAbout(){
@@ -20793,7 +20793,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=602').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=603').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -20857,7 +20857,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=602').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=603').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
@@ -20978,7 +20978,7 @@ const IROC=['#B5121B','#B5121B','#14508F','#14508F','#3A8A2A','#3A8A2A','#E8640C
 const IROB={
  iro:{mm:'irm',au:'ir1-',t:'いろどり 入門 A1',en:'Irodori Starter A1',lv:'入門（A1）',bd:'入門 A1',jl:5,pn:516,dk:'#4A0F2C',col:IROC,grad:'radial-gradient(120% 120% at 100% 0%,#FF9CC7 0%,#D6387F 45%,#4A0F2C 100%)',ex:()=>['i',0,4,'🏫',T('စာသင်ခန်းသုံး ဂျပန်စာ','教室の日本語','Classroom Japanese'),'#2F6FED'],um:['မင်္ဂလာနံနက်ခင်းပါ','ကောင်းကောင်း နားမလည်လို့ပါ','တွေ့ရတာ ဝမ်းသာပါတယ်','တိုကျိုမှာ နေပါတယ်','ဥဒုံ ကြိုက်ပါတယ်','ချိစ်ဘာဂါ ပေးပါ','အခန်း ၄ ခန်း ရှိပါတယ်','ယာမဒစံ ဘယ်မှာ ရှိပါသလဲ','၁၂ နာရီကနေ ၁ နာရီအထိ နေ့လယ် နားချိန်ပါ','စတက်ပလာ ခဏ ငှားပါ','ဘယ်လို မန်ဂါမျိုး ကြိုက်ပါသလဲ','အတူတူ သွားသောက်ကြမလား','ဒီဘတ်စ်ကား လေဆိပ် သွားပါသလား','အဆောက်အအုံ အကြီးကြီးပဲနော်','ဓာတ်ခဲ လိုချင်လို့ပါ…','ဒါ ဘယ်လောက်ပါလဲ','ရုပ်ရှင် သွားကြည့်ခဲ့ပါတယ်','ရေပူစမ်း စိမ်ချင်ပါတယ်']},
  irb:{mm:'irbm',au:'ir2-',t:'いろどり 初級1 A2',en:'Irodori Elementary 1 A2',lv:'初級1（A2）',bd:'初級1 A2',jl:4,pn:412,dk:'#5A3300',col:['#0D518A','#0D518A','#E0401A','#E0401A','#007C82','#007C82','#582F78','#582F78','#B3121D','#B3121D','#3A8928','#3A8928','#943F40','#943F40','#393380','#393380','#AC1246','#AC1246'],grad:'radial-gradient(120% 120% at 100% 0%,#FFC862 0%,#D97800 45%,#5A3300 100%)',ex:()=>['i',0,2,'🧭',T('ဒီစာအုပ် သုံးနည်း','この教材の使い方','How to use'),'#2F6FED'],um:['စားသောက်ဆိုင်မှာ အလုပ်လုပ်နေပါတယ်','ဂိမ်းကစားတာ ကြိုက်ပါတယ်','ဆောင်းရာသီမှာ အရမ်းအေးလာပါတယ်','မနေ့က မိုးအရမ်းသည်းခဲ့တယ်နော်','အရမ်းစည်ကားပြီး အဆင်ပြေပါတယ်','စာတိုက်ကို ဘယ်လိုသွားရမလဲ','လမ်းပျောက်လို့ နောက်ကျပါမယ်','ဘေ့စ်ဘော ကစားဖူးလား','ဖတ်ပုံ သင်ပေးနိုင်မလား','ဂျပန်စာသင်တန်း တက်ချင်လို့ပါ…','အသားနဲ့ ဟင်းသီးဟင်းရွက် ဝယ်သွားမယ်','ထမင်းဘူး စားကောင်းမယ့်ပုံပဲနော်','၁၀ မိနစ်လောက်ဆို ပြီးလောက်ပါမယ်','ခွင့်ယူလို့ ရနိုင်မလား','ဖျားပြီး လည်ချောင်းနာလို့ပါ','အစားမများအောင် ဂရုစိုက်နေပါတယ်','အစ်ကိုပေးတဲ့ အဆောင်ပါ','လက်ဆောင်တစ်ခုခု ပေးကြမလား']},
- irc:{mm:'ircm',t:'いろどり 初級2 A2',en:'Irodori Elementary 2 A2',lv:'初級2（A2）',bd:'初級2 A2',jl:4,pn:506,dk:'#0B3A1E',col:['#0F508E','#0F508E','#388A28','#388A28','#007C82','#007C82','#943F42','#943F42','#B2131D','#B2131D','#612416','#612416','#582F78','#582F78','#B23216','#B23216','#C92B77','#C92B77'],grad:'radial-gradient(120% 120% at 100% 0%,#A6E08A 0%,#3E9A3A 45%,#0B3A1E 100%)',ex:()=>['i',0,2,'🧭',T('ဒီစာအုပ် သုံးနည်း','この教材の使い方','How to use'),'#2F6FED'],um:['ပြီးခဲ့တဲ့အပတ်ကမှ ဂျပန်ကို ရောက်ခါစပါ','အေးဆေးတည်ကြည်တဲ့ပုံပဲနော်','ဓာတ်မတည့်လို့ မစားနိုင်ပါဘူး','ဆော့စ်မတို့ဘဲ စားပါ','စောစော ကြိုတင်မှာထားတာ ပိုကောင်းတယ်','နေရာအမျိုးမျိုး ရောက်ခဲ့လို့ ဝမ်းသာပါတယ်','မိုးရွာရင် ခန်းမထဲမှာ လုပ်ပါမယ်','စားသောက်ဆိုင်တန်း ဘယ်မှာလဲ သိလား','အရွယ်ရောက်သူနေ့မှာ ဘာလုပ်ကြတာလဲ','ဘယ်လိုအဝတ်အစား ဝတ်သွားရမလဲ','ပွိုင့်ကတ် မေ့ကျန်ခဲ့မိတယ်','ဒီဖုန်စုပ်စက်က ပေါ့ပြီး ရွှေ့ရလွယ်တယ်','စာရွက်စာတမ်း အမျိုးမျိုး ပြသထားပါတယ်','ရှေ့ဆံပင်ကို နည်းနည်း ပိုတိုတို ညှပ်ပေးနိုင်မလား','အစည်းအဝေးခန်းမီး ဖွင့်လျက်သား ဖြစ်နေတယ်','ငလျင်လှုပ်ရင်တောင် အလန့်တကြား မပြေးပါနဲ့','ဂျပန်စကား အရင်ထက် ပိုပြောတတ်လာပြီ','အနာဂတ်မှာ ကိုယ်ပိုင်ကုမ္ပဏီ ထောင်မယ်လို့ စိတ်ကူးတယ်']}};
+ irc:{mm:'ircm',au:'ir3-',t:'いろどり 初級2 A2',en:'Irodori Elementary 2 A2',lv:'初級2（A2）',bd:'初級2 A2',jl:4,pn:506,dk:'#0B3A1E',col:['#0F508E','#0F508E','#388A28','#388A28','#007C82','#007C82','#943F42','#943F42','#B2131D','#B2131D','#612416','#612416','#582F78','#582F78','#B23216','#B23216','#C92B77','#C92B77'],grad:'radial-gradient(120% 120% at 100% 0%,#A6E08A 0%,#3E9A3A 45%,#0B3A1E 100%)',ex:()=>['i',0,2,'🧭',T('ဒီစာအုပ် သုံးနည်း','この教材の使い方','How to use'),'#2F6FED'],um:['ပြီးခဲ့တဲ့အပတ်ကမှ ဂျပန်ကို ရောက်ခါစပါ','အေးဆေးတည်ကြည်တဲ့ပုံပဲနော်','ဓာတ်မတည့်လို့ မစားနိုင်ပါဘူး','ဆော့စ်မတို့ဘဲ စားပါ','စောစော ကြိုတင်မှာထားတာ ပိုကောင်းတယ်','နေရာအမျိုးမျိုး ရောက်ခဲ့လို့ ဝမ်းသာပါတယ်','မိုးရွာရင် ခန်းမထဲမှာ လုပ်ပါမယ်','စားသောက်ဆိုင်တန်း ဘယ်မှာလဲ သိလား','အရွယ်ရောက်သူနေ့မှာ ဘာလုပ်ကြတာလဲ','ဘယ်လိုအဝတ်အစား ဝတ်သွားရမလဲ','ပွိုင့်ကတ် မေ့ကျန်ခဲ့မိတယ်','ဒီဖုန်စုပ်စက်က ပေါ့ပြီး ရွှေ့ရလွယ်တယ်','စာရွက်စာတမ်း အမျိုးမျိုး ပြသထားပါတယ်','ရှေ့ဆံပင်ကို နည်းနည်း ပိုတိုတို ညှပ်ပေးနိုင်မလား','အစည်းအဝေးခန်းမီး ဖွင့်လျက်သား ဖြစ်နေတယ်','ငလျင်လှုပ်ရင်တောင် အလန့်တကြား မပြေးပါနဲ့','ဂျပန်စကား အရင်ထက် ပိုပြောတတ်လာပြီ','အနာဂတ်မှာ ကိုယ်ပိုင်ကုမ္ပဏီ ထောင်မယ်လို့ စိတ်ကူးတယ်']}};
 /* v598/v600: books with IROB.mm have the official Burmese edition too (iro → irm1..20.json, irb → irbm1..20.json, irc → ircm1..20.json; same page labels as the English edition). Default = Burmese; the choice is kept in myaing.irolg */
 function iroLgv(){try{return localStorage.getItem('myaing.irolg')==='en'?'en':'mm'}catch(e){return 'mm'}}
 function iroPf(bk){const X=IROB[bk];return X&&X.mm&&iroLgv()==='mm'?X.mm:bk}
@@ -20991,7 +20991,7 @@ function iroMk(id){try{const X=IROB[id],ch=(k,ci)=>{const D=KGD[id];return D&&D.
  title:X.t,pub:['国際交流基金 · မူရင်းစာအုပ်','国際交流基金','The Japan Foundation'],grad:X.grad,wm:'彩',badge:X.bd,sub:'生活の日本語',big1:'いろ<span style="color:#FFD166">どり</span>',big2:X.lv,mml:['ဂျပန်မှာ နေထိုင်ဖို့ အခြေခံ ဂျပန်စာ','日本で生活するための日本語','Japanese for life in Japan'],
  stats:()=>[['18',T('သင်ခန်းစာ','課','lessons')]],
  pgx:f=>iraBox(id,f)+`<div style="display:flex;gap:8px;padding:2px 0 4px;flex-wrap:wrap;align-items:center">${iroLgB(id)}${sbDkB()}</div>`+iroNote(id,f),ex:()=>[['a',19,0,'✅',T('Can-do စစ်ဆေးခြင်း','Can-do チェック','Can-do check'),'#B7791F'],X.ex(),['x',0,3,'📖',T('မာတိကာ','内容一覧','Contents'),'#7C5CE0']]};
- KGB[id]={f:id+'.json?v=601',img:id,dir:BOOKB,tag:'いろどり · 国際交流基金',big:'彩',h:[X.t,X.t,X.en],t:[X.t,X.t,X.en],s:['','',''],note:['','','']};}catch(e){}}
+ KGB[id]={f:id+'.json?v=603',img:id,dir:BOOKB,tag:'いろどり · 国際交流基金',big:'彩',h:[X.t,X.t,X.en],t:[X.t,X.t,X.en],s:['','',''],note:['','','']};}catch(e){}}
 try{iroInit();document.addEventListener('DOMContentLoaded',iroInit)}catch(e){}
 /* v599: CD audio. pg.a = track numbers printed on that page ('01-02'); files = books repo au/<X.au>01-02.mp3. One player at a time; it stops when the page changes. */
 const IRA={a:null,k:null,id:null,n:null,q:[],r:1};
