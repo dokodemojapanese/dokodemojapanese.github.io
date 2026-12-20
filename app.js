@@ -1,4 +1,4 @@
-/*dkv:619*/
+/*dkv:620*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -297,8 +297,8 @@ function nyCard(){const id=window.XMD,d=new Date(),y=window.XMY||d.getFullYear()
  if(id==='ind'){const n=y-1948;return `<button type="button" class="xmc" ${on}><span><b class="mm">${T('('+MMD(n)+') နှစ်မြောက် လွတ်လပ်ရေးနေ့','ミャンマー独立記念日','Myanmar Independence Day')}</b><small class="mm">${T('၁၉၄၈ ခုနှစ် ဇန်နဝါရီ ၄ ရက်<br>独立（どくりつ） = လွတ်လပ်ရေး','1948年1月4日に独立<br>今年で'+n+'年','4 January 1948<br>独立 (dokuritsu) = independence')}</small></span></button>`}
  return `<button type="button" class="xmc" ${on}><span><b lang="ja">あけまして<br>おめでとう！</b><small class="mm">${y} · ${T('မင်္ဂလာရှိသော နှစ်သစ် ဖြစ်ပါစေ'+(y===2027?' · သိုးနှစ်':''),'今年もよろしくね'+(y===2027?' · 未年':''),'Happy New Year'+(y===2027?' · Year of the Sheep':''))}</small></span></button>`}
 function xmTick(){try{const H=document.documentElement;if(!XM())return;const v=S.view||'main',m=v==='main'&&!S.drawer;H.classList.toggle('xm-main',m);H.classList.toggle('xm-home',m&&S.tab==='home');
- let f=document.querySelector('.xmf');if(!f){f=document.createElement('div');f.className='xmf';f.setAttribute('aria-hidden','true');for(var i=0,h='',n=innerWidth<700?12:22;i<n;i++)h+='<i style="left:'+(i*100/n+Math.random()*5).toFixed(1)+'%;--s:'+(10+Math.random()*13|0)+'px;--d:'+(9+Math.random()*9).toFixed(1)+'s;--w:-'+(Math.random()*18).toFixed(1)+'s"></i>';f.innerHTML=h;document.body.appendChild(f);const g=document.createElement('div');g.className='xml';g.setAttribute('aria-hidden','true');document.body.appendChild(g)}
- f.classList.toggle('q',!(m&&S.tab==='home'));const hd=document.querySelector('#app>header'),gl=document.querySelector('.xml');const pr=document.querySelector('#app .pray');f.style.top=pr&&m?Math.round(pr.getBoundingClientRect().bottom)+'px':'0';if(hd&&gl&&m)gl.style.top=Math.round(hd.getBoundingClientRect().bottom-1)+'px'}catch(e){}}
+ let f=document.querySelector('.xmf');if(!f){f=document.createElement('div');f.className='xmf';f.setAttribute('aria-hidden','true');for(var i=0,h='',n=innerWidth<700?12:22;i<n;i++)h+='<i style="left:'+(i*100/n+Math.random()*5).toFixed(1)+'%;--s:'+(10+Math.random()*13|0)+'px;--d:'+(9+Math.random()*9).toFixed(1)+'s;--w:-'+(Math.random()*18).toFixed(1)+'s"></i>';f.innerHTML=h;document.body.appendChild(f);const g=document.createElement('div');g.className='xml';g.setAttribute('aria-hidden','true');document.body.appendChild(g);document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.id==='main')g.classList.toggle('q',t.scrollTop>24)},{passive:true,capture:true})}
+ f.classList.toggle('q',!(m&&S.tab==='home'));const hd=document.querySelector('#app>header'),gl=document.querySelector('.xml');const pr=document.querySelector('#app .pray');f.style.top=pr&&m?Math.round(pr.getBoundingClientRect().bottom)+'px':'0';if(gl){const mn=document.getElementById('main');gl.classList.toggle('q',!!mn&&mn.scrollTop>24)}if(hd&&gl&&m)gl.style.top=Math.round(hd.getBoundingClientRect().bottom-1)+'px'}catch(e){}}
 function xmToggle(){try{const k=window.XMD==='xm'?'dk.xm':'dk.ny';if(XM())localStorage.setItem(k,'0');else localStorage.removeItem(k)}catch(e){}location.reload()}
 function dkImg(k,sz,st){if(k!=='bow'&&XM()&&XMH()&&typeof DKI!=='undefined'&&DKI&&DKI[k])return `<img class="dk3" src="${XMH()}${k}.webp" onerror="this.onerror=null;this.src=DKI['${k}']" width="${sz}" height="${sz}" alt="ドコ先生" draggable="false" style="display:block;width:${sz}px;height:${sz}px;object-fit:contain;object-position:50% 100%;${st||''}">`;return (typeof DKI!=='undefined'&&DKI&&DKI[k])?`<img class="dk3" src="${DKI[k]}" width="${sz}" height="${sz}" alt="ドコ先生" draggable="false" style="display:block;width:${sz}px;height:${sz}px;object-fit:contain;${st||''}">`:owl(k,sz)}
 (function(){try{const st=document.createElement('style');st.textContent='@keyframes dkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.dk3{animation:dkbob 3.2s ease-in-out infinite;-webkit-user-select:none;user-select:none}@media (prefers-reduced-motion:reduce){.dk3{animation:none}}';document.head.appendChild(st)}catch(e){}})();
@@ -10994,7 +10994,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.619',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.620',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -20985,7 +20985,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=619').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=620').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -21049,7 +21049,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=619').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=620').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
