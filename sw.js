@@ -1,5 +1,5 @@
 /* Dokodemo offline cache. Bump VERSION each time you upload a new index.html */
-const VERSION='myaing-v616';
+const VERSION='myaing-v617';
 const CORE=['./','./index.html','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png']; /* v512: app.js = main app code */
 const SWV=+VERSION.split('v').pop();
 /* v1.0.346: GitHub's CDN can hand out the OLD index.html for a few minutes after an upload. Always fetch with ?v= (bypasses the CDN copy)
@@ -18,6 +18,7 @@ self.addEventListener('fetch',e=>{
   if(/\.mp3(\?|#|$)/.test(r.url))return; /* v447 BJT audio: network only (range requests) */
   if(r.url.indexOf('config.json')>-1)return; /* on/off switches: always fresh from network */
   if(r.url.indexOf('er-api.com')>-1)return; /* v398 exchange rates: always live (the page keeps its own 6 h copy) */
+  if(/^https:\/\/dokodemo-pay\.|^http:\/\/127\.0\.0\.1:8790\//.test(r.url))return; /* v617 Pro server: always live, never saved */
   if(r.url.indexOf('/popup')>-1)return; /* v318 daily popup (popup.json + image): always from network */
   if(r.url.indexOf('topics2.json')>-1||r.url.indexOf('dlg2.txt')>-1||r.url.indexOf('xp2.txt')>-1){e.respondWith(fetch(r).then(res=>{if(res&&res.ok){const c=res.clone();caches.open(VERSION).then(x=>x.put(r,c))}return res}).catch(()=>caches.match(r)));return} /* v357 new topics: network first, offline copy */
   if(/\/sw\.js\?/.test(r.url)){e.respondWith(fetch(r));return} /* update check: network only, never saved */

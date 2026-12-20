@@ -1,4 +1,4 @@
-/*dkv:616*/
+/*dkv:617*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10993,7 +10993,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.616',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.617',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -14731,7 +14731,7 @@ function renderPaywall(){
   document.getElementById('app').innerHTML=`${pageHead('👑 Pro',DKW+' Pro')}<main id="pw">${PW_CSS}
 <div class="pwh">${PRO_OK?`<span style="background:#fff;border-radius:50%;padding:6px;line-height:0">${owl('happy',84)}</span>`:dkImg('master',96)}<b style="font-size:22px">${DKW} Pro</b><span class="mm" style="font-size:14px;opacity:.85">${PRO_OK?T('Pro သုံးနေပါပြီ — ကျေးဇူးတင်ပါတယ်! 🙏','Pro会員です。ありがとうございます！','You are Pro — thank you! 🙏')+((PRO_EXP?`<br>${T('သက်တမ်း','有効期限','Valid until')}: ${PRO_EXP}`:`<br>♾ ${T('တစ်သက်တာ (Lifetime)','永久ライセンス','Lifetime')}`)):T('Pro အပိုင်း အကုန်ကို ကန့်သတ်ချက်မရှိ သုံးလိုက်ပါ','Proの全機能が使い放題','Unlock everything in Pro')}</span></div>
 <div style="background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 3px 10px rgba(20,34,61,.05)">${ben.map(b=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #EEF1F6"><span style="font-size:22px">${b[0]}</span><span class="mm" style="flex:1;font-size:14px">${b[1]}</span><span style="color:#0F6B5C;font-weight:900">✓</span></div>`).join('')}</div>
-${PRO_OK?`<button data-a="prooff" style="min-height:46px;border-radius:14px;border:1.5px solid #D5DCE8;background:#fff;font-weight:800">${T('Pro ကို ဒီဖုန်းမှာ ပိတ်မယ် (စမ်းသပ်ရန်)','この端末でProを解除（テスト用）','Turn off Pro on this phone (testing)')}</button>`:PLAY()?playCodeBlock():`
+${svOn()?svPayBlock():PRO_OK?`<button data-a="prooff" style="min-height:46px;border-radius:14px;border:1.5px solid #D5DCE8;background:#fff;font-weight:800">${T('Pro ကို ဒီဖုန်းမှာ ပိတ်မယ် (စမ်းသပ်ရန်)','この端末でProを解除（テスト用）','Turn off Pro on this phone (testing)')}</button>`:PLAY()?playCodeBlock():`
 <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">${PAY.methods.map(x=>`<span style="font-size:11px;font-weight:800;color:${x.fg||'#fff'};background:${x.color};border-radius:8px;padding:3px 8px">${x.name}</span>`).join('')}</div><div class="pwp">${PAY.plans.map(p=>plan(p[0],planLabel(p[0]),p[2]?(p[0]==='m12'?T('အကျိုးအရှိဆုံး','おすすめ','Best value')+' · ':'')+'-'+p[2]:'')).join('')}</div>
 <a class="pwask mm" href="https://t.me/${APP.telegram}?text=${encodeURIComponent('Dokodemo Pro\nUser ID: '+proUID())}" target="_blank" rel="noopener">💬 ${priceAsk()} ›</a>
 <button data-a="probuy" style="min-height:56px;border-radius:18px;border:none;background:linear-gradient(90deg,#E0A030,#E8463A);color:#fff;font-size:17px;font-weight:900;box-shadow:0 8px 20px rgba(232,70,58,.3)">👑 ${T('Pro ဝယ်မယ်','Proに登録','Upgrade to Pro')}</button>
@@ -14769,6 +14769,7 @@ if(PRO_OK&&!proStillValid()){PRO_OK=false;try{localStorage.removeItem('myaing.pr
    myaing.trial (= start date) is in SYNC_KEYS, so the trial is not given again on a new phone with the same account. */
 const TRIAL_DAYS=3;
 function maybeTrial(cd){try{
+  if(svOn()){if(cd&&cd['myaing.trial']&&!localStorage.getItem('myaing.trial'))localStorage.setItem('myaing.trial',cd['myaing.trial']);svSync(1).catch(()=>{});return false}
   if(PRO_OK||localStorage.getItem('myaing.trial'))return false;
   if(cd&&cd['myaing.trial']){localStorage.setItem('myaing.trial',cd['myaing.trial']);return false}
   const n=new Date(),e=new Date(n.getFullYear(),n.getMonth(),n.getDate()+TRIAL_DAYS-1),p=x=>String(x).padStart(2,'0');
@@ -17606,7 +17607,7 @@ ${APP.email?`<a href="mailto:${APP.email}" style="flex:1;display:flex;align-item
 <div style="display:flex;gap:10px">${btnNo('pmno',T('မဟုတ်ဘူး','いいえ','No'))}${btnOk('pmyes','👑 '+T('ဟုတ်ကဲ့','はい','Yes'))}</div></div>`;
   return `<button class="shade" data-a="pmclose" aria-label="Close" style="z-index:40"></button><div role="dialog" aria-modal="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,calc(100% - 40px));z-index:41;background:#fff;border-radius:22px;overflow:hidden;padding-bottom:12px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:90%;overflow-y:auto"><button data-a="pmclose" aria-label="Close" style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:15px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:15px">✕</button>${body}</div>`;
 }
-function proUnlock(code){const v=(code||'').trim().toUpperCase();let ok=false,exp='';if(proFixed(v))ok=true;else{const r=checkProCode(v,proUID());if(r==='expired'){toast(T('ဒီ Code သက်တမ်း ကုန်သွားပါပြီ','このコードは期限切れです','This code has expired'));return false}if(r){ok=true;exp=r.exp}}if(!ok){toast(T('Code မှားနေပါတယ် — User ID နဲ့ ကိုက်ရဲ့လား စစ်ပါ','コードが違います','Invalid code — check it matches your User ID'));return false}PRO_OK=true;PRO_EXP=exp;try{localStorage.setItem('myaing.pro','1');if(exp)localStorage.setItem('myaing.proexp',exp);else localStorage.removeItem('myaing.proexp')}catch(x){}toast(T('🎉 Pro ဖွင့်ပြီးပါပြီ!','🎉 Proが有効になりました！','🎉 Pro unlocked!'));return true}
+function proUnlock(code){const v=(code||'').trim().toUpperCase();if(svOn()){svClaim(v);return false}let ok=false,exp='';if(proFixed(v))ok=true;else{const r=checkProCode(v,proUID());if(r==='expired'){toast(T('ဒီ Code သက်တမ်း ကုန်သွားပါပြီ','このコードは期限切れです','This code has expired'));return false}if(r){ok=true;exp=r.exp}}if(!ok){toast(T('Code မှားနေပါတယ် — User ID နဲ့ ကိုက်ရဲ့လား စစ်ပါ','コードが違います','Invalid code — check it matches your User ID'));return false}PRO_OK=true;PRO_EXP=exp;try{localStorage.setItem('myaing.pro','1');if(exp)localStorage.setItem('myaing.proexp',exp);else localStorage.removeItem('myaing.proexp')}catch(x){}toast(T('🎉 Pro ဖွင့်ပြီးပါပြီ!','🎉 Proが有効になりました！','🎉 Pro unlocked!'));return true}
 /* ===== v1.0.193 ⭐ Star system (login only) =====
    Earn: daily login Day1–7 (5,10,15,20,25,30,50; miss a day → Day 1), study (homework 5/5 +10, quiz +5 ×3/day, full mock +20).
    Spend: exchange for Pro days (1d=100, 7d=600, 30d=2000) or 🎡 spin (50⭐, 1 free spin a week). Odds are shown in the app.
@@ -17931,6 +17932,7 @@ function proAddDays(n){if(PRO_OK&&!PRO_EXP)return false;const base=new Date();ba
   base.setDate(base.getDate()+n);const exp=ymd(base);lsS('myaing.pro','1');lsS('myaing.proexp',exp);PRO_OK=true;PRO_EXP=exp;lsS('myaing.spro',String((+(lsJ('myaing.spro',0))||0)+n));return true}
 function starExchange(days){const o=STAR_EX.find(x=>x[0]===days);if(!o||!starOK())return;if(PRO_OK&&!PRO_EXP){toast(T('👑 Pro အမြဲတမ်း ရှိပြီးသားပါ','👑 すでに無期限Proです','👑 You already have permanent Pro'));return}
   if(starBal()<o[1]){toast(T(`⭐ ${o[1]-starBal()} ထပ်လိုပါသေးတယ်`,`⭐ あと${o[1]-starBal()}必要です`,`⭐ You need ${o[1]-starBal()} more`));return}
+  if(svOn()){if(S.stB)return;S.stB=1;svStar(days).then(()=>{starAdd(-o[1],T(`Pro ${days} ရက် လဲ`,`Pro ${days}日と交換`,`Exchanged for Pro ${days} day(s)`),true);toast(T(`👑 Pro ${days} ရက် ရပါပြီ!`,`👑 Pro ${days}日ゲット！`,`👑 Pro +${days} day(s)!`))},e=>toast(svStarMsg(e))).then(()=>{S.stB=0;render()});return}
   starAdd(-o[1],T(`Pro ${days} ရက် လဲ`,`Pro ${days}日と交換`,`Exchanged for Pro ${days} day(s)`),true);proAddDays(days);toast(T(`👑 Pro ${days} ရက် ရပါပြီ! (${PRO_EXP} အထိ)`,`👑 Pro ${days}日ゲット！（${PRO_EXP}まで）`,`👑 Pro +${days} day(s)! (until ${PRO_EXP})`))}
 function spinFree(){return lsJ('myaing.spinfree','')!==weekId()}
 function spinPick(){let r=0;try{const a=new Uint32Array(1);crypto.getRandomValues(a);r=a[0]/4294967296}catch(e){r=Math.random()}r*=100;for(const s of SPIN){if(r<s[2])return s;r-=s[2]}return SPIN[0]}
@@ -17949,6 +17951,7 @@ function spinGo(){if(!starOK()||S.spinning)return;const free=spinFree();if(!free
   if(g){g.style.transition='transform 4.2s cubic-bezier(.15,.85,.2,1)';requestAnimationFrame(()=>{g.style.transform=`rotate(${S.spinRot}deg)`})}
   setTimeout(()=>{S.spinning=false;let msg='';
     if(s[3]==='star'){starAdd(s[4],'🎡 Spin',true);msg=T(`🎉 ${s[4]} ⭐ ရပါပြီ!`,`🎉 ${s[4]}⭐ ゲット！`,`🎉 You won ${s[4]} ⭐!`)}
+    else if(s[3]==='pro'&&svOn()){const back=()=>{starAdd(s[4]*100,'🎡 Spin (Pro→⭐)',true);S.spinRes=T(`🎉 ⭐ ${s[4]*100} ရပါပြီ! (Pro က တစ်လ ၇ ရက်အထိမို့ ⭐ နဲ့ ပေးပါတယ်)`,`🎉 ⭐${s[4]*100}ゲット！（Proは月7日までのため⭐でお渡しします）`,`🎉 You got ${s[4]*100} ⭐ (Pro days are limited to 7 a month)`);render()};msg='👑 …';if(s[4]>7)setTimeout(back,0);else svStar(s[4]).then(()=>{S.spinRes=T(`🎉👑 Pro ${s[4]} ရက် ရပါပြီ!`,`🎉👑 Pro ${s[4]}日ゲット！`,`🎉👑 You won Pro ${s[4]} day(s)!`);render()},back)}
     else if(s[3]==='pro'){if(proAddDays(s[4])){msg=T(`🎉👑 Pro ${s[4]} ရက် ရပါပြီ!`,`🎉👑 Pro ${s[4]}日ゲット！`,`🎉👑 You won Pro ${s[4]} day(s)!`)}else{starAdd(s[4]*100,'🎡 Spin (Pro→⭐)',true);msg=T(`🎉 Pro အမြဲတမ်း ရှိပြီးလို့ ⭐ ${s[4]*100} ပေးလိုက်ပါတယ်`,`🎉 無期限Proのため⭐${s[4]*100}に交換しました`,`🎉 You have permanent Pro, so you got ${s[4]*100} ⭐`)}}
     else msg=s[0]==='ty'?T('🙏 Thank You — နောက်တစ်ခါ ကံကောင်းပါစေ','🙏 ありがとう — 次は当たるかも！','🙏 Thank you — better luck next time!'):T('💪 Fighting! がんばって — ဆက်ကြိုးစားနော်','💪 がんばって！','💪 Fighting! Keep going!');
     const L=lsJ('myaing.spinlog',[]);L.unshift({d:Date.now(),r:s[0]});lsS('myaing.spinlog',L.slice(0,30));
@@ -17957,7 +17960,7 @@ function renderStar(){
   const ok=starOK(),st=dlrState(),bal=starBal();
   const c=(h)=>`<div style="background:#fff;border-radius:20px;padding:16px;box-shadow:0 3px 12px rgba(20,34,61,.06)">${h}</div>`;
   if(!ok){proPage('⭐ Star',T('Star စုပြီး Pro လဲ','スターを集めてProと交換','Collect stars, get Pro'),`<div style="display:flex;flex-direction:column;gap:12px">${c(`<div style="display:flex;justify-content:center">${dkImg('gift',112)}</div><p class="mm" style="text-align:center;font-size:15px;line-height:1.9;margin:6px 0 14px">${T('Star စနစ်ကို Login ဝင်ထားသူတွေပဲ သုံးလို့ရပါတယ်။ နေ့တိုင်းဝင်ပြီး ⭐ စုပါ၊ Pro နဲ့ လဲပါ၊ 🎡 Spin လှည့်ပါ!','スターはログインした方が使えます。毎日ログインして⭐を集め、Proと交換したりスピンを回したりしましょう！','Stars are for logged-in users. Log in daily to collect ⭐, exchange them for Pro, or spin the wheel!')}</p><button data-a="login" style="width:100%;min-height:52px;border:none;border-radius:26px;background:var(--navy);color:#fff;font-size:16px;font-weight:800">${T('Login ဝင်မယ်','ログイン','Log in')}</button>`)}</div>`);return}
-  const ex=STAR_EX.map(([d,n])=>`<button data-a="stx${d}" style="flex:1;min-width:0;border:none;border-radius:18px;padding:14px 6px;background:${bal>=n?'linear-gradient(160deg,#1F3A68,#14223D)':'#EEF1F7'};color:${bal>=n?'#fff':'#8A93A5'};display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:22px">👑</span><b style="font-size:15px">Pro ${d}${T(' ရက်','日',d>1?' days':' day')}</b><span style="font-size:13px;font-weight:800;color:${bal>=n?'#FFD36B':'#8A93A5'}">⭐ ${n}</span></button>`).join('');
+  const ex=STAR_EX.filter(x=>!svOn()||x[0]<=7).map(([d,n])=>`<button data-a="stx${d}" style="flex:1;min-width:0;border:none;border-radius:18px;padding:14px 6px;background:${bal>=n?'linear-gradient(160deg,#1F3A68,#14223D)':'#EEF1F7'};color:${bal>=n?'#fff':'#8A93A5'};display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:22px">👑</span><b style="font-size:15px">Pro ${d}${T(' ရက်','日',d>1?' days':' day')}</b><span style="font-size:13px;font-weight:800;color:${bal>=n?'#FFD36B':'#8A93A5'}">⭐ ${n}</span></button>`).join('');
   const earn=[['📅',T('နေ့စဉ် Login (Day 1–7)','毎日ログイン（Day1〜7）','Daily login (Day 1–7)'),'5 → 50'],['📒',T('ဒီနေ့ အိမ်စာ ၅ လုံး ပြီး','今日の宿題5語','Today’s 5 homework words'),'+10'],['❓',T('Quiz တစ်ခု ပြီး (တစ်နေ့ ၃ ကြိမ်)','クイズ完了（1日3回）','Finish a quiz (3×/day)'),'+5'],['📝',T('JLPT 模試 အပြည့် ပြီး','JLPT模試を完了','Finish a full mock exam'),'+20'],['📖',T('もんだい ၁၀ ခု ပြီး (တစ်နေ့ ၃ ကြိမ်) · အမှတ်ပြည့် +5 ထပ်','もんだい10問（1日3回）・満点+5','もんだい round (3×/day) · +5 for 10/10'),'+5'],['👥',T('သူငယ်ချင်း ဖိတ်ခေါ် (နှစ်ယောက်လုံး)','友だち招待（2人とも）','Invite a friend (both of you)'),'+100']].map(r=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)"><span style="font-size:20px">${r[0]}</span><span class="mm" style="flex:1;font-size:14px">${r[1]}</span><b style="color:#B8860B">${r[2]}</b></div>`).join('');
   const log=lsJ('myaing.starlog',[]).slice(0,15).map(x=>`<div style="display:flex;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)"><span style="color:#8A93A5;width:74px;flex-shrink:0">${new Date(x.d).toLocaleDateString([], {month:'numeric',day:'numeric'})} ${new Date(x.d).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span><span class="mm" style="flex:1">${esc(x.t)}</span><b style="color:${x.n>=0?'#0F6B5C':'#C62828'}">${x.n>=0?'+':''}${x.n}</b></div>`).join('')||`<div class="mm" style="color:#8A93A5;font-size:13px">${T('မှတ်တမ်း မရှိသေးပါ','まだ履歴がありません','No history yet')}</div>`;
   const pro=PRO_OK?(PRO_EXP?T(`👑 Pro — ${PRO_EXP} အထိ`,`👑 Pro — ${PRO_EXP}まで`,`👑 Pro — until ${PRO_EXP}`):T('👑 Pro (အမြဲတမ်း)','👑 Pro（無期限）','👑 Pro (permanent)')):T('Pro မဟုတ်သေးပါ','Proではありません','Not Pro yet');
@@ -18846,7 +18849,7 @@ const SYNC_KEYS=['myaing.set','myaing.fav','myaing.words','myaing.jprog','myaing
 /* Live-site check: true on github.io OR any real custom domain (https); false on the artifact preview / localhost / file. Lets a custom domain work without code edits. */
 function isLive(){try{const h=location.hostname||'';if(location.protocol!=='https:')return false;if(/(^|\.)github\.io$/.test(h))return true;if(/(^|\.)claude\.(ai|site|com)$/.test(h)||/claudeusercontent|anthropic/.test(h))return false;if(/^(localhost$|127\.|0\.0\.0\.0|192\.168\.|10\.)/.test(h))return false;return h.indexOf('.')>-1}catch(e){return false}}
 function ACCT(){try{return JSON.parse(localStorage.getItem('myaing.acct')||'null')}catch(e){return null}}
-function snapLocal(){const o={};for(const k of SYNC_KEYS){try{const v=localStorage.getItem(k);if(v!==null)o[k]=v}catch(e){}}return o}
+function snapLocal(){const o={},sv=svOn()&&svMine();for(const k of SYNC_KEYS){if(sv&&(k==='myaing.pro'||k==='myaing.proexp'))continue;try{const v=localStorage.getItem(k);if(v!==null)o[k]=v}catch(e){}}return o}
 let FBA=null;
 async function fbAuth(){if(FBA)return FBA;const b='https://www.gstatic.com/firebasejs/10.12.2/';await loadJS(b+'firebase-app-compat.js');await loadJS(b+'firebase-auth-compat.js');if(!firebase.apps.length)firebase.initializeApp(FB_CFG);FBA=firebase.auth();return FBA}
 /* v1.0.174: load Firebase Auth early on the welcome / login screens, so tapping Google can open the popup immediately */
@@ -18976,6 +18979,7 @@ async function adAgain(u){if(!adOld(u))return;
 async function adGo(){if(AD_BUSY||!FBA||!FBA.currentUser)return;AD_BUSY=true;const u=FBA.currentUser,g=document.getElementById('adgo');g.disabled=true;g.style.opacity=.5;adMsg(adOld(u)&&adGoogle(u)?T('အတည်ပြုဖို့ Google အကောင့်ကို တစ်ခါ ရွေးပါ။','確認のため、Googleアカウントをもう一度選んでください。','Choose your Google account once more to confirm.'):T('ဖျက်နေပါတယ်…','削除しています…','Deleting…'));
   let acct=null,st=0;try{acct=localStorage.getItem('myaing.acct')}catch(e){}
   try{await adAgain(u);adMsg(T('ဖျက်နေပါတယ်…','削除しています…','Deleting…'));const t=await u.getIdToken(true);
+    if(svOn()){const r=await fetch(svURL()+'/v1/me',{method:'DELETE',headers:{Authorization:'Bearer '+t}});if(!r.ok)throw {code:'pay'+r.status}} /* Pro purchases: email, Telegram and screenshots go, the sales record stays without the person */
     try{localStorage.removeItem('myaing.acct')}catch(e){} /* stops the automatic backup from writing again */
     const b='https://firestore.googleapis.com/v1/projects/'+FB_CFG.projectId+'/databases/(default)/documents/';
     for(const p of ['users/'+u.uid+'/web/main','board/'+u.uid,'oc_note/'+u.uid,'members/'+u.uid,'users/'+u.uid]){const r=await fetch(b+p,{method:'DELETE',headers:{Authorization:'Bearer '+t}});if(!r.ok&&r.status!==404)throw {code:'http'+r.status}}
@@ -19259,6 +19263,52 @@ function gaView(){if(!gaOn())return;gaInit();const p=gaPath();if(p===_gaLast)ret
 /* ---------- v1.0.242 Tester gate: during the Play closed test, NEW Android visitors in the browser (no User ID yet, not the Play app)
    see only the tester invitation. Off when config.json tpop:false (or tgate:false). iPhone/PC and existing users are never gated. */
 function WEBSITE(){try{return !(typeof NAT==='function'&&NAT())&&!PLAY()}catch(e){return false}} /* v1.0.347 browser: no app gate / tester popups */
+/* ---------- v617 Dokodemo Pro server (repo dokodemo-pay) ----------
+   Off until config.json has "pay": true, and always off in the Google Play app. With it off, everything works as before.
+   On: the server decides who is Pro. The app keeps a signed pass, so Pro also works offline for up to 3 days.
+   myaing.prosv=1 marks Pro that came from the server. Pro from an old activation code keeps working until config "pay_old" (YYYY-MM-DD). */
+const SV_WEB='https://dokodemonihongo.com';let SV_T=0,SV_B=null,SV_KEY=null;
+function svOn(){try{return !PLAY()&&(CFG().pay===true||localStorage.getItem('dk.paytest')==='1')}catch(e){return false}}
+try{const m=location.search.match(/[?&]paytest=([01])/);if(m)localStorage.setItem('dk.paytest',m[1])}catch(e){}
+function svURL(){return /^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://127.0.0.1:8790':'https://dokodemo-pay.dokodemonihongo.workers.dev'}
+async function svApi(m,u,b){const {t}=await idTok();let r;try{r=await fetch(svURL()+u,{method:m,headers:Object.assign({Authorization:'Bearer '+t},b?{'Content-Type':'application/json'}:{}),body:b?JSON.stringify(b):undefined,cache:'no-store'})}catch(e){throw {code:'net'}}const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:j.error||'net'};return j}
+const svLS=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+function svMine(){return svLS('myaing.prosv')==='1'}
+function svOff(){PRO_OK=false;PRO_EXP='';try{['myaing.pro','myaing.proexp','myaing.prosv','myaing.pass'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
+function svOldOK(){const c=String(CFG().pay_old||'');return !c||todayS()<=c}
+/* reads the pass and checks its signature; null = none, changed or too old */
+async function svPass(){try{const t=svLS('myaing.pass').split('.');if(t.length!==3)return null;const b=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  if(!SV_KEY){let k=svLS('myaing.passkey');if(!k){k=JSON.stringify(await (await fetch(svURL()+'/v1/pass-key')).json());localStorage.setItem('myaing.passkey',k)}SV_KEY=await crypto.subtle.importKey('jwk',JSON.parse(k),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])}
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},SV_KEY,b(t[2]),new TextEncoder().encode(t[0]+'.'+t[1])))return null;const c=JSON.parse(new TextDecoder().decode(b(t[1])));return c.pro===true&&c.exp*1000>Date.now()?c:null}catch(e){return null}}
+function svSet(e){const was=PRO_OK+PRO_EXP;
+  if(e.pro){const x=e.lifetime?'':ymd(new Date(e.expiresAt*1000));
+    /* an old code that lasts longer stays until it is moved to the account */
+    if(PRO_OK&&!svMine()&&svOldOK()&&x&&(!PRO_EXP||PRO_EXP.slice(0,7)>x.slice(0,7)))return;
+    PRO_OK=true;PRO_EXP=x;try{localStorage.setItem('myaing.pro','1');localStorage.setItem('myaing.prosv','1');localStorage.setItem('myaing.pass',e.pass||'');if(x)localStorage.setItem('myaing.proexp',x);else localStorage.removeItem('myaing.proexp')}catch(z){}}
+  else if(PRO_OK&&(svMine()||!svOldOK()))svOff();
+  if(was!==PRO_OK+PRO_EXP)try{render()}catch(z){}}
+function svSync(force){if(!svOn()||!ACCT())return Promise.resolve();if(SV_B)return SV_B;if(!force&&Date.now()-SV_T<600000)return Promise.resolve();
+  SV_B=(async()=>{try{let e=await svApi('GET','/v1/me');SV_T=Date.now();
+    if(e.status==='none'&&!PRO_OK&&!svLS('myaing.trial')){try{await svApi('POST','/v1/me/trial');try{localStorage.setItem('myaing.trial',todayS())}catch(z){}e=await svApi('GET','/v1/me');toast(trialMsg())}catch(z){}}
+    svSet(e);if(e.pro)await svPass(); /* also saves the key now, so the pass can be checked offline later */
+    return e}finally{SV_B=null}})();return SV_B}
+/* every minute and when the app comes back: signed out, pass over, or old codes ended = Pro off */
+async function svTick(){if(!svOn())return;
+  if(PRO_OK&&!svMine()&&!svOldOK()){svOff();try{render()}catch(e){}}
+  if(svMine()){if(!ACCT()){svOff();try{render()}catch(e){}return}if(!await svPass()){try{await svSync(1)}catch(e){}if(svMine()&&!await svPass()){svOff();try{render()}catch(e){}toast(T('👑 Pro ကို စစ်ဖို့ Internet ဖွင့်ပေးပါ','👑 Proの確認のためインターネットに接続してください','👑 Connect to the internet to check your Pro'))}return}}
+  svSync().catch(()=>{})}
+setInterval(svTick,60000);setTimeout(svTick,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){SV_T=Math.min(SV_T,Date.now()-540000);svTick()}});
+function svGo(p){const u=SV_WEB+p;try{if(NAT()||!/(^|\.)dokodemonihongo\.com$/.test(location.hostname)){if(window.open(u,'_blank','noopener')!==undefined)return}}catch(e){}location.href=u}
+function svNeedLogin(){if(ACCT())return false;toast(T('Login အရင်ဝင်ပါ','先にログインしてください','Please log in first'));S.view='auth';render();return true}
+/* an old activation code goes to the admin, who moves it to the account */
+function svClaim(v){if(svNeedLogin())return;svApi('POST','/v1/me/legacy',{appId:proUID(),code:v}).then(()=>toast(T('✅ ပို့ပြီးပါပြီ — Admin စစ်ပြီးရင် Pro ပွင့်ပါမယ်','✅ 送信しました — 確認後にProが有効になります','✅ Sent — Pro opens after the admin has checked it')),e=>toast({duplicate:T('ဒီ Code ကို ပို့ပြီးသားပါ','このコードは送信済みです','This code was already sent'),code_expired:T('ဒီ Code သက်တမ်း ကုန်သွားပါပြီ','このコードは期限切れです','This code has expired'),bad_input:T('Code မှားနေပါတယ်','コードが違います','Invalid code')}[e&&e.code]||T('📶 Internet စစ်ပြီး ပြန်စမ်းပါ','📶 通信を確認してください','📶 Check your connection and try again')))}
+async function svStar(d){const id=crypto.randomUUID();const e=await svApi('POST','/v1/me/star',{days:d,requestId:id});SV_T=0;await svSync(1);lsS('myaing.spro',String((+(lsJ('myaing.spro',0))||0)+d));return e}
+const svStarMsg=e=>e&&e.code==='star_limit'?T('⭐ နဲ့ရတဲ့ Pro က တစ်လ ၇ ရက်အထိပါ','⭐でもらえるProは月7日までです','Pro days from ⭐ are limited to 7 a month'):T('📶 Internet စစ်ပြီး ပြန်စမ်းပါ','📶 通信を確認してください','📶 Check your connection and try again');
+function svPayBlock(){const b=(a,t,m)=>`<button data-a="${a}" class="mm" style="min-height:${m?56:50}px;border-radius:18px;font-size:${m?17:15}px;font-weight:900;${m?'border:none;background:linear-gradient(90deg,#E0A030,#E8463A);color:#fff;box-shadow:0 8px 20px rgba(232,70,58,.3)':'border:1.5px solid #D5DCE8;background:#fff;color:#1F3A68'}">${t}</button>`;
+  return `${PRO_OK&&!PRO_EXP&&svMine()?'':b('svbuy',PRO_OK?T('👑 သက်တမ်းတိုးမယ်','👑 延長する','👑 Extend Pro'):T('👑 Pro ဝယ်မယ်','👑 Proを購入','👑 Buy Pro'),1)}
+<div class="mm" style="font-size:13px;color:#5B6578;text-align:center;line-height:1.8">${T('Website မှာ ဝယ်ရပါတယ်။ ဒီ app နဲ့ အကောင့်တူတူ Login ဝင်ပါ။','サイトで購入します。このアプリと同じアカウントでログインしてください。','You buy on the website. Sign in there with the same account as in this app.')}</div>
+${b('svmine',T('🧾 ကိုယ့် Pro နဲ့ ဝယ်ယူမှုမှတ်တမ်း','🧾 マイPro・購入履歴','🧾 My Pro and purchases'))}${b('svref',T('🔄 ဝယ်ပြီးပြီ၊ Pro ပြန်စစ်မယ်','🔄 購入済み：Proを確認','🔄 I have paid, check my Pro'))}
+<div style="background:#fff;border-radius:18px;padding:14px;box-shadow:0 3px 10px rgba(20,34,61,.05)"><div class="mm" style="font-size:13px;line-height:1.8;color:#2B3446;margin-bottom:8px">${T('အရင်က ဝယ်ထားတဲ့ Activation code ကို အကောင့်ဆီ ပြောင်းဖို့ ဒီမှာ ထည့်ပါ။','以前のアクティベーションコードは、ここでアカウントに移せます。','Enter an old activation code here to move it to your account.')}</div><div style="display:flex;gap:8px"><input id="procode" aria-label="Activation code" placeholder="Y2710-XXXXXX" style="flex:1;min-width:0;height:48px;border-radius:14px;border:1.5px solid #8B96AA;padding:0 14px;font-size:16px;font-family:inherit;text-transform:uppercase"><button data-a="procode" style="min-width:84px;border-radius:14px;border:none;background:var(--navy);color:#fff;font-weight:800">${T('ပို့မယ်','送信','Send')}</button></div></div>`}
 function tgateOn(){try{if(WEBSITE())return false;if(typeof NAT==='function'&&NAT())return false;const c=CFG();if(c.tpop===false||c.tgate===false)return false;if(!isLive()||PLAY())return false;
   if(!/Android/i.test(navigator.userAgent||''))return false;const ls=localStorage;
   if(ls.getItem('myaing.uid')||ls.getItem('myaing.welcomed')||ls.getItem('myaing.acct'))return false;return true}catch(e){return false}}
@@ -19539,7 +19589,7 @@ function _render(){
   if(S.view==='dlg'){renderDialog();return}
   if(S.view==='adult'){renderAdult();return}
   if(S.view==='paywall'){renderPaywall();return}
-  if(S.view==='pay'){if(PLAY()){S.view='paywall';renderPaywall();return}renderPay();return}
+  if(S.view==='pay'){if(PLAY()||svOn()){S.view='paywall';renderPaywall();return}renderPay();return}
   if(S.view==='pro'){renderPro();return}
   if(S.view==='jexam'){renderJExam();return}
 if(S.view==='quiz'){renderQuiz();return}
@@ -19724,15 +19774,15 @@ if(b.dataset.jch!==undefined){S.jch=b.dataset.jch;const m0=document.querySelecto
     pro:()=>{S.view='paywall';S.drawer=false},
     guest:()=>{try{localStorage.setItem('myaing.welcomed',String(Date.now()))}catch(e){}S.view='main';S.tab='home';try{if(window.gtag)gtag('event','welcome_guest')}catch(e){}},
     share:()=>{const u=PLAY()?APP.site:APP.site+'download.html',t=T('📚 Dokodemo — どこでも日本語\nဂျပန်စာကို မြန်မာလို အခမဲ့ လေ့လာမယ် (N5–N1)','📚 Dokodemo — どこでも日本語\nミャンマー語で日本語を学ぼう（N5–N1・無料）','📚 Dokodemo — どこでも日本語\nLearn Japanese in Myanmar for free (N5–N1)')+(PLAY()?'\n📱 Web:':'\n🤖 Android: https://bit.ly/dokodemoapk\n📱 iPhone / Web:');const cp=()=>{try{navigator.clipboard.writeText(t+'\n'+u).then(()=>toast(T('Link ကူးပြီးပါပြီ — Viber/Facebook မှာ paste လုပ်ပါ','リンクをコピーしました','Link copied')),()=>toast(u))}catch(e){toast(u)}};if(navigator.share){navigator.share({title:'Dokodemo',text:t,url:u}).catch(e=>{if(e&&e.name!=='AbortError')cp()})}else cp();return 'skip'},
-    pmclose:()=>{S.proModal='';S.payFrom=''}, pmno:()=>{S.proModal='';S.view='paywall'}, pmyes:()=>{S.proModalCode=true}, pmback:()=>{S.proModalCode=false},
+    pmclose:()=>{S.proModal='';S.payFrom=''}, pmno:()=>{S.proModal='';S.view='paywall'}, pmyes:()=>{if(svOn()){if(svNeedLogin()){S.proModal='';return 'skip'}svSync(1).then(()=>{if(PRO_OK){const n=S.proModal;S.proModal='';openPro(n);render()}else{S.proModal='';S.view='paywall';render()}},()=>toast(svStarMsg()));return 'skip'}S.proModalCode=true}, pmback:()=>{S.proModalCode=false},
     pmapply:()=>{const e=document.getElementById('pmcode');if(proUnlock(e&&e.value)){const n=S.proModal;S.proModal='';S.payFrom='';openPro(n)}},
     betax:()=>{try{localStorage.setItem('myaing.betax',String(Date.now()))}catch(e){}},
     gmsave:()=>{const ni=document.getElementById('gmNick'),on=document.getElementById('gmOn');const nk=ni?ni.value.trim():'';try{localStorage.setItem('myaing.nick',nk)}catch(e){}const want=!!(on&&on.checked);try{localStorage.setItem('myaing.board',want?'1':'0')}catch(e){}
       if(want){if(!ACCT()){toast(T('Login အရင်ဝင်ပါ','先にログイン','Please log in first'));return 'skip'}if(!nk){toast(T('Nickname ထည့်ပါ','ニックネームを入力','Enter a nickname'));return 'skip'}const Ls=[...new Set(jxfHist().map(h=>h.L))];if(!Ls.length){toast(T('模試 အရင်ဖြေပါ','先に模試を受けてください','Take a mock exam first'));render();return 'skip'}toast(T('🏆 Leaderboard သို့ တင်နေပါတယ်…','反映中…','Updating…'));Promise.all(Ls.map(L=>boardSync(L))).then(()=>{toast(T('✅ အဆင့် update ပြီးပါပြီ','✅ 反映しました','✅ Rank updated'));render()})}
       else{boardRemove();toast(T('Leaderboard မှ ဖယ်ပြီးပါပြီ','ランキングから削除しました','Removed from leaderboard'));render()}
-      return 'skip'},probuy:()=>{S.view=PLAY()?'paywall':'pay';S.payM=''},
+      return 'skip'},svbuy:()=>{svGo('/pro');return 'skip'},svmine:()=>{svGo('/my-account/pro');return 'skip'},svref:()=>{if(svNeedLogin())return 'skip';svSync(1).then(()=>toast(PRO_OK?T('👑 Pro သုံးလို့ရပါပြီ','👑 Proが有効です','👑 Pro is on'):T('Pro မပွင့်သေးပါ — Admin စစ်နေဆဲ ဖြစ်နိုင်ပါတယ်','まだ有効ではありません — 確認中かもしれません','Not on yet — your payment may still be being checked')),()=>toast(svStarMsg()));return 'skip'},probuy:()=>{if(svOn()){svGo('/pro');return 'skip'}S.view=PLAY()?'paywall':'pay';S.payM=''},
     prorestore:()=>{toast(T('Google Play အကောင့်နဲ့ ဝယ်ထားတာကို APK ဗားရှင်းမှာ ပြန်ယူလို့ ရပါမယ်။','購入の復元はアプリ版で対応予定です。','Restore will work in the app version.'))},
-    procode:()=>{const e=document.getElementById('procode');const v=(e&&e.value||'').trim().toUpperCase();let ok=false,exp='';if(proFixed(v))ok=true;else{const r=checkProCode(v,proUID());if(r==='expired'){toast(T('ဒီ Code သက်တမ်း ကုန်သွားပါပြီ','このコードは期限切れです','This code has expired'));return}if(r){ok=true;exp=r.exp}}if(ok){PRO_OK=true;PRO_EXP=exp;try{localStorage.setItem('myaing.pro','1');if(exp)localStorage.setItem('myaing.proexp',exp);else localStorage.removeItem('myaing.proexp')}catch(x){}toast(T('🎉 Pro ဖွင့်ပြီးပါပြီ!','🎉 Proが有効になりました！','🎉 Pro unlocked!'));if(S.payFrom){const n=S.payFrom;S.payFrom='';openPro(n)}}else toast(T('Code မှားနေပါတယ် — User ID နဲ့ ကိုက်ရဲ့လား စစ်ပါ','コードが違います','Invalid code — check it matches your User ID'))},
+    procode:()=>{const e=document.getElementById('procode');const v=(e&&e.value||'').trim().toUpperCase();if(svOn()){svClaim(v);return}let ok=false,exp='';if(proFixed(v))ok=true;else{const r=checkProCode(v,proUID());if(r==='expired'){toast(T('ဒီ Code သက်တမ်း ကုန်သွားပါပြီ','このコードは期限切れです','This code has expired'));return}if(r){ok=true;exp=r.exp}}if(ok){PRO_OK=true;PRO_EXP=exp;try{localStorage.setItem('myaing.pro','1');if(exp)localStorage.setItem('myaing.proexp',exp);else localStorage.removeItem('myaing.proexp')}catch(x){}toast(T('🎉 Pro ဖွင့်ပြီးပါပြီ!','🎉 Proが有効になりました！','🎉 Pro unlocked!'));if(S.payFrom){const n=S.payFrom;S.payFrom='';openPro(n)}}else toast(T('Code မှားနေပါတယ် — User ID နဲ့ ကိုက်ရဲ့လား စစ်ပါ','コードが違います','Invalid code — check it matches your User ID'))},
     paycode:()=>{S.view='paywall'},
     prooff:()=>{PRO_OK=false;PRO_EXP='';try{localStorage.removeItem('myaing.pro');localStorage.removeItem('myaing.proexp')}catch(x){}}, adultyes:()=>{ADULT_OK=true;try{localStorage.setItem('myaing.adult','1')}catch(e){}}, adultlock:()=>{ADULT_OK=false;try{localStorage.removeItem('myaing.adult')}catch(e){}S.view='pro';S.pro='Dark Side'},
     dplayall:()=>{if(S.dplay>=0){stopLines()}else{const L=DLG[S.dlg];S.dplay=0;playLines(L.map(x=>x.j),i=>{S.dplay=i;if(S.view==='dlg'){const m=document.getElementById('dm'),y=m?m.scrollTop:0;render();const n=document.getElementById('dm');if(n)n.scrollTop=y}})}},
@@ -20934,7 +20984,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=616').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=617').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -20998,7 +21048,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=616').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=617').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
