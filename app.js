@@ -1,4 +1,4 @@
-/*dkv:625*/
+/*dkv:626*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -10998,7 +10998,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.625',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.626',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -20994,7 +20994,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=625').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=626').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -21058,7 +21058,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=625').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=626').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
@@ -21195,16 +21195,35 @@ function iroLk(bk){const X=IROB[bk];return X&&X.o?'myaing.'+bk+'lg':'myaing.irol
 function iroLgv(bk){try{const o=iroOl(bk)[0];return localStorage.getItem(iroLk(bk))===o?o:'mm'}catch(e){return 'mm'}}
 function iroPf(bk){const X=IROB[bk];return X&&X.mm&&iroLgv(bk)==='mm'?X.mm:bk}
 function iroLg(v,id){if(v===iroLgv(id))return;try{localStorage.setItem(iroLk(id),v)}catch(e){}[KGI,KGI_L].forEach(o=>Object.keys(o).forEach(k=>{const m=/^(ir[a-z]|ag[a-z])\d+$/.exec(k);if(m&&IROB[m[1]]&&IROB[m[1]].mm&&iroLk(m[1])===iroLk(id))delete o[k]}));const m=document.getElementById('pm'),y=m?m.scrollTop:0;render();const m2=document.getElementById('pm');if(m2)m2.scrollTop=y}
-function iroLgB(id){if(!IROB[id].mm)return '';const v=iroLgv(id),o=iroOl(id),b=(k,t)=>`<button data-irlg="${k}" onclick="iroLg('${k}','${id}')" aria-pressed="${v===k}" style="border:none;min-height:44px;padding:0 16px;border-radius:22px;font-weight:900;font-size:14px;background:${v===k?IROB[id].ac||(IROB[id].o?IROB[id].col[1]:'#D6387F'):'transparent'};color:${v===k?'#fff':'#4A5468'}">${t}</button>`;return `<div style="display:inline-flex;background:#fff;border:1px solid #E3E7EF;border-radius:24px;padding:2px">${b('mm','<span class="mm">🇲🇲 မြန်မာ</span>')}${b(o[0],o[1])}</div>`}
+function iroLgB(id){if(!IROB[id].mm)return '';const v=iroLgv(id),o=iroOl(id),b=(k,t)=>`<button data-irlg="${k}" onclick="iroLg('${k}','${id}')" aria-pressed="${v===k}" style="border:none;min-height:44px;padding:0 16px;border-radius:22px;font-weight:900;font-size:14px;background:${v===k?IROB[id].ac||(IROB[id].o?IROB[id].col[1]:'#D6387F'):'transparent'};color:${v===k?'#fff':'#4A5468'}">${t}</button>`;return `<div style="display:inline-flex;background:#fff;border:1px solid #E3E7EF;border-radius:24px;padding:2px">${b('mm','<span class="mm">မြန်မာ</span>')}${b(o[0],o[1])}</div>`}
 function iroInit(){if(typeof SBC==='undefined'||SBC.iro)return;Object.keys(IROB).forEach(iroMk)}
 function iroMk(id){try{const X=IROB[id],ch=(k,ci)=>{const D=KGD[id];return D&&D.g[k+1]&&D.g[k+1].c[ci]};
  SBC[id]={n:X.n||18,col:X.col,cn:(ci,k)=>{const c=ch(k,ci);return c?c.i:ci+1},um:X.um,lp:'myaing.'+id,ar:'1100/1556',mk:X.ch||'課',lf:'',ulab:X.ulab||'LESSONS',ulabT:X.ulabT||['သင်ခန်းစာ ၁၈ ခု','第1〜18課','18 lessons'],moreT:X.moreT||['နိဒါန်း · Can-do','はじめに・Can-do チェック','Intro · Can-do check'],readU:X.readU||['ဒီသင်ခန်းစာကို ဖတ်မယ်','この課を読む','Read this lesson'],
  sc:(k,ci)=>{const c=ch(k,ci);return c?c.t[1]:''},isM:()=>false,hasD:()=>false,ul:k=>X.labs?X.labs[k]:'第'+(k+1)+(X.ch||'課'),strip:/^$/,big:X.labs?k=>X.labs[k]:null,p0:k=>X.labs?((ch(k,0)||{pg:[{n:''}]}).pg[0].n):(X.n?'':'L')+(k+1)+'-1',
  title:X.t,pub:X.pub||['国際交流基金 · မူရင်းစာအုပ်','国際交流基金','The Japan Foundation'],grad:X.grad,wm:X.wm||'彩',badge:X.bd,sub:X.bigs||'生活の日本語',big1:X.big||'いろ<span style="color:#FFD166">どり</span>',big2:X.lv,mml:X.mml||['ဂျပန်မှာ နေထိုင်ဖို့ အခြေခံ ဂျပန်စာ','日本で生活するための日本語','Japanese for life in Japan'],
  stats:()=>[[String(X.n||18),T(...(X.st||['သင်ခန်းစာ','課','lessons']))]],
- pgx:f=>iraBox(id,f)+`<div style="display:flex;gap:8px;padding:2px 0 4px;flex-wrap:wrap;align-items:center">${iroLgB(id)}${sbDkB()}</div>`+iroNote(id,f),ex:()=>X.exs?X.exs():[['a',19,0,'✅',T('Can-do စစ်ဆေးခြင်း','Can-do チェック','Can-do check'),'#B7791F'],X.ex(),['x',0,3,'📖',T('မာတိကာ','内容一覧','Contents'),'#7C5CE0']]};
+ pgx:f=>iqBox(id,f)+iraBox(id,f)+`<div style="display:flex;gap:8px;padding:2px 0 4px;flex-wrap:wrap;align-items:center">${iroLgB(id)}${sbDkB()}</div>`+iroNote(id,f),ex:()=>X.exs?X.exs():[['a',19,0,'✅',T('Can-do စစ်ဆေးခြင်း','Can-do チェック','Can-do check'),'#B7791F'],X.ex(),['x',0,3,'📖',T('မာတိကာ','内容一覧','Contents'),'#7C5CE0']]};
  KGB[id]={f:id+'.json?v='+(X.v||603),img:id,dir:X.dir||BOOKB,tag:X.tag||'いろどり · 国際交流基金',big:X.wm||'彩',h:[X.t,X.t,X.en],t:[X.t,X.t,X.en],s:['','',''],note:['','','']};}catch(e){}}
 try{iroInit();document.addEventListener('DOMContentLoaded',iroInit)}catch(e){}
+/* v626: いろどり tap-to-answer. iroq.json = {'iro|L1-2':[{t:title,h:1 = locked until the question above is done,o:[[letter,text]],r:[[no,CD track,[[label,[option index…]]]]]}]}; several indexes in one label = any order. Answers read from the 聴解スクリプト of each book. Premium only, like the books. */
+let IQ=null,IQL=0;const IQS={};
+function iqLoad(){if(IQ||IQL)return;IQL=1;fetch('iroq.json?v=626').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{IQ=d;const e=document.getElementById('iqall');if(e){e.innerHTML=iqAll(e.dataset.k);iraUI()}}).catch(()=>{}).then(()=>{IQL=0})}
+function iqBox(id,f){if(!ISKG()||!/^ir[obc]$/.test(id))return '';iqLoad();const k=id+'|'+f.n;return `<div id="iqall" data-k="${k}" style="display:contents">${IQ?iqAll(k):''}</div>`}
+function iqAll(k){return (IQ[k]||[]).map((q,n)=>iqHtml(k,n)).join('')}
+function iqSl(k,n){const L=[];IQ[k][n].r.forEach((r,ri)=>r[2].forEach((x,xi)=>x[1].forEach((v,vi)=>L.push({ri,xi,vi,g:x[1]}))));return L}
+function iqSt(k,n){const z=k+'|'+n;return IQS[z]||(IQS[z]={a:{},w:null,cur:0})}
+function iqDone(k,n){return Object.keys(iqSt(k,n).a).length===iqSl(k,n).length}
+function iqDraw(k,n){const e=document.getElementById('iq'+n);if(!e)return;const nx=document.getElementById('iq'+(n+1));e.outerHTML=iqHtml(k,n);if(nx&&IQ[k][n+1].h)nx.outerHTML=iqHtml(k,n+1);iraUI()}
+function iqLeft(k,n,j){const s=iqSt(k,n),L=iqSl(k,n),c=L[j];const u=L.map((x,i)=>[x,i]).filter(([x,i])=>x.ri===c.ri&&x.xi===c.xi&&s.a[i]!=null).map(([x,i])=>s.a[i]);return c.g.filter(v=>!u.includes(v))}
+function iqPick(k,n,v){const s=iqSt(k,n),L=iqSl(k,n),j=s.cur;if(s.a[j]!=null)return;if(iqLeft(k,n,j).includes(v)){s.a[j]=v;s.w=null;let i=L.findIndex((x,i)=>i>j&&s.a[i]==null);if(i<0)i=L.findIndex((x,i)=>s.a[i]==null);if(i>=0)s.cur=i}else s.w=v;iqDraw(k,n)}
+function iqCur(k,n,j){const s=iqSt(k,n);if(s.a[j]==null){s.cur=j;s.w=null;iqDraw(k,n)}}
+function iqRe(k,n){delete IQS[k+'|'+n];iqDraw(k,n)}
+function iqHtml(k,n){const q=IQ[k][n],s=iqSt(k,n),[id,pn]=k.split('|'),L=iqSl(k,n),dn=Object.keys(s.a).length,all=dn===L.length,card=h=>`<div id="iq${n}" class="iqbox" style="background:#fff;border-radius:18px;padding:14px 12px;box-shadow:0 3px 12px rgba(20,34,61,.07);display:flex;flex-direction:column;gap:10px;border-top:4px solid #D6387F">${h}</div>`,hd=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b class="mm" style="font-size:15px;color:#14223D;line-height:1.7">✏️ ${T('အဖြေတွဲမယ်','こたえを選ぼう','Match the answers')} ${q.t}</b><b style="flex:none;font-size:13px;color:#B02566">${dn} / ${L.length}</b></div>`;
+ if(q.h&&n&&!iqDone(k,n-1))return card(hd+`<div class="mm" style="font-size:13px;color:#4A5468;line-height:1.7">🔒 ${T('အပေါ်က မေးခွန်းကို အရင်ဖြေပါ','まず上の問題に答えてください','Finish the question above first')}</div>`);
+ const lab=v=>q.o[v][0]||q.o[v][1];let i=-1;
+ const rows=q.r.map(r=>`<div style="background:#F7F8FC;border-radius:14px;padding:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">${r[0]?`<b style="font-size:17px;color:#14223D">${r[0]}</b>`:''}<button data-ira="${r[1]}" onclick="iraPlay('${id}','${pn}','${r[1]}')" aria-label="CD ${r[1]}" style="min-height:44px;min-width:48px;border:1.5px solid #D5DCE8;border-radius:22px;background:#fff;color:#14223D;font-weight:900;font-size:15px"><span>▶</span></button>${r[2].map(x=>x[1].map((_,vi)=>{i++;const j=i,v=s.a[j],ok=v!=null,c=!ok&&s.cur===j,bad=c&&s.w!=null;return `<button onclick="iqCur('${k}',${n},${j})" style="min-height:44px;min-width:56px;padding:2px 10px;border-radius:12px;font-weight:800;font-size:15px;border:2px ${ok||c?'solid':'dashed'} ${ok?'#2E9E5B':bad?'#D93025':c?'#D6387F':'#C3CBDA'};background:${ok?'#E5F6EC':bad?'#FDEAE8':'#fff'};color:${ok?'#1B7A41':bad?'#D93025':'#14223D'}">${x[0]&&!vi?`<span style="color:#4A5468;font-size:13.5px">${x[0]}</span> `:''}${ok?lab(v)+' ✓':bad?lab(s.w)+' ✗':c?'?':'　'}</button>`}).join('')).join('')}</div>`).join('');
+ const opt=q.o.map((o,v)=>{const b=s.w===v;return `<button onclick="iqPick('${k}',${n},${v})" style="flex:1 1 auto;min-height:48px;min-width:52px;padding:4px 14px;border-radius:14px;border:1.5px solid ${b?'#D93025':'#F0B9D2'};background:${b?'#FDEAE8':'#FFF3F8'};color:#14223D;font-weight:800;font-size:16px;line-height:1.7">${o[0]?`<span style="color:#B02566;font-weight:900">${o[0]}${o[1]?'.':''}</span> `:''}${o[1]}</button>`}).join('');
+ return card(hd+`<div class="mm" style="font-size:13px;color:#4A5468;line-height:1.7">${T('▶ နှိပ်ပြီး နားထောင်ပါ။ အောက်က အဖြေကို နှိပ်ပါ။','▶ を聞いて、下からこたえを選んでください。','Tap ▶ to listen, then tap an answer below.')}</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,${L.length>q.r.length?270:150}px),1fr));gap:8px">${rows}</div>`+(all?`<div class="mm" role="status" style="text-align:center;background:#E5F6EC;color:#1B7A41;border-radius:14px;padding:12px;font-weight:900;font-size:15px;line-height:1.8">🎉 ${T('အားလုံး မှန်ပါတယ်','ぜんぶできました！','All correct!')}<br><button onclick="iqRe('${k}',${n})" class="mm" style="margin-top:6px;min-height:44px;padding:0 18px;border:none;border-radius:22px;background:#fff;color:#1B7A41;font-weight:900">↻ ${T('ပြန်ဖြေမယ်','もういちど','Again')}</button></div>`:`<div style="display:flex;flex-wrap:wrap;gap:8px">${opt}</div>${s.w!=null?`<div class="mm" role="status" style="color:#C5221F;font-weight:800;font-size:13.5px;line-height:1.7">✗ ${T('မမှန်သေးပါ။ နောက်တစ်ခါ နားထောင်ပြီး ထပ်ရွေးပါ။','もういちど聞いてみましょう。','Not yet. Listen again and try once more.')}</div>`:''}`))}
 /* v599: CD audio. pg.a = track numbers printed on that page ('01-02'); files = books repo au/<X.au>01-02.mp3. One player at a time; it stops when the page changes. */
 const IRA={a:null,k:null,id:null,n:null,q:[],r:1};
 function iraCur(){try{const f=n3Flat()[S.kgo.i];return S.view==='kaigo'&&S.kgo.m==='pg'&&kgBk()===IRA.id&&f&&f.n===IRA.n}catch(e){return false}}
