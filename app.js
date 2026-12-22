@@ -1,4 +1,4 @@
-/*dkv:628*/
+/*dkv:629*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -11010,7 +11010,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.628',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.629',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -12429,7 +12429,7 @@ function kgLoad(){const b=kgBk();if(KGD[b]||KG_L)return;KG_L=true;fetch(KGB[b].f
 function kgF(mk){const e=esc(mk||'');return S.furi?'<span class="fz">'+dkRuby(e)+'</span>':e.replace(/\{[^}]*\}/g,'')}
 function kgP(mk){return (mk||'').replace(/\{[^}]*\}/g,'')}
 function kgGo(o){try{document.querySelectorAll('#app audio').forEach(a=>a.pause())}catch(e){}S.kgo=Object.assign({m:'home'},o||{});render();try{const m=document.getElementById('pm');if(m)m.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
-function kgBack(){const o=S.kgo||{m:'home'};if(o.back&&o.m!=='home'){kgGo(o.back);return true}if(S.kgRet&&(o.m==='home'||o.m==='pg'||o.m==='ch')){const v=S.kgRet;S.kgRet=null;S.view=v;render();try{const m=document.getElementById('jm');if(m&&S.n3y!=null)m.scrollTop=S.n3y}catch(e){}return true}if(o.m==='home')return false;if(o.m==='qq'){kgGo({m:'q'});return true}kgGo({m:'home'});return true}
+function kgBack(){const o=S.kgo||{m:'home'};if(o.back&&o.m!=='home'){kgGo(o.back);return true}if(S.kgRet&&(o.m==='home'||o.m==='pg'||o.m==='ch')){const v=S.kgRet;S.kgRet=null;S.view=v;if(v==='jlpt'&&S.kgRetT){S.jtab=S.kgRetT;S.kgRetT=null}render();try{const m=document.getElementById('jm');if(m&&S.n3y!=null)m.scrollTop=S.n3y}catch(e){}return true}if(o.m==='home')return false;if(o.m==='qq'){kgGo({m:'q'});return true}kgGo({m:'home'});return true}
 function kgLang(l){S.kgl=l;try{localStorage.setItem('myaing.kgl',l)}catch(e){}const m=document.getElementById('pm'),y=m?m.scrollTop:0;render();const n=document.getElementById('pm');if(n)n.scrollTop=y}
 function kgFuri(){S.furi=!S.furi;const m=document.getElementById('pm'),y=m?m.scrollTop:0;render();const n=document.getElementById('pm');if(n)n.scrollTop=y}
 function kgAns(i){const o=S.kgo;if(o.sel!=null)return;o.sel=i;const q=KG.q[o.s].q[o.i];try{const k='myaing.kgq';const R=JSON.parse(localStorage.getItem(k)||'{}');R[q.n]=i===q.a?1:0;localStorage.setItem(k,JSON.stringify(R))}catch(e){}try{if(navigator.vibrate)navigator.vibrate(i===q.a?20:[40,60,40]);owlAns(i===q.a)}catch(e){}const m=document.getElementById('pm'),y=m?m.scrollTop:0;render();const n=document.getElementById('pm');if(n)n.scrollTop=y}
@@ -12603,7 +12603,7 @@ function n2dX(k,i,b,j){const q=N2D&&N2D[k]&&N2D[k][i];n2dSet(k,i+'.'+b,j,q?q.b[j
 function n2dW(k,i){n2dSet(k,i,1,null)}
 function n2dReset(k){const A=n2dA();delete A[k];try{localStorage.setItem('myaing.n2d',JSON.stringify(A))}catch(e){}n2dRe()}
 function n2dTog(){S.n2o=!S.n2o;n2dRe()}
-function sbOpen(bk,p,c){const m=document.getElementById('jm');S.n3y=m?m.scrollTop:0;S.kgRet=S.view;S.view='kaigo';S.kgb=bk;S.drawer=false;kgLoad();S.kgo={m:c==null?'home':'ch',p:p||0,c:c||0};render();try{const n=document.getElementById('pm');if(n)n.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
+function sbOpen(bk,p,c){const m=document.getElementById('jm');S.n3y=m?m.scrollTop:0;S.kgRet=S.view;S.kgRetT=S.view==='jlpt'?S.jtab:null;S.view='kaigo';S.kgb=bk;S.drawer=false;kgLoad();S.kgo={m:c==null?'home':'ch',p:p||0,c:c||0};render();try{const n=document.getElementById('pm');if(n)n.scrollTop=0;window.scrollTo(0,0)}catch(e){}}
 function n2Lesson(k,ci){S.kgRet=null;S.view='jlpt';S.jl=2;S.jtab='kanji';S.kl=k*7+ci;S.kk=0;S.n2o=true;try{localStorage.removeItem('myaing.kbk2')}catch(e){}render();try{const m=document.getElementById('jm');if(m)m.scrollTop=0}catch(e){}}
 function n2dBody(c){if(!ISKG())return '';const kl=S.kl||0,w=Math.floor(kl/7),d=kl%7,k=(w+1)+'-'+(d+1);n2dLoad();
  const t=12+16*w,p0=d<6?t+2*d:t+12,p1=d<6?p0+1:p0+2;
@@ -21006,7 +21006,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=628').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=629').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -21070,7 +21070,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=628').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=629').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
@@ -21288,7 +21288,7 @@ function iroNote(id,f){try{const c=KGD[id].g[f.p].c[f.c],pg=c.pg.find(x=>x.n===f
 function iroCont(id){let l=0;try{l=+localStorage.getItem('myaing.'+id+'p')||0}catch(e){}sbOpen(id,null);n3Open(l)}
 /* back from the reader → the lesson list of this book (render() clears S.bk while the reader is open) */
 {const _kb=kgBack;kgBack=function(){const b=kgBk();if(IROB[b]&&S.kgRet==='jlpt'){S.bk=b;S.jl=IROB[b].jl;S.jtab='kotoba'}return _kb.apply(this,arguments)}}
-function iroT(k){const v=S.bk+k,on=S.iroL===v;S.iroL=on?null:v;aclKeep(()=>{});if(!on)aclScroll(document.getElementById('iroh'+k))}
+function iroT(k){const v=(S.bk||(S.view==='jlpt'&&S.jtab==='kanji'&&(S.jl===5||S.jl===4)&&ISKG()?'nk'+S.jl:''))+k,on=S.iroL===v;S.iroL=on?null:v;aclKeep(()=>{});if(!on)aclScroll(document.getElementById('iroh'+k))}
 function iroBody(c,id){iroInit();const D=KGD[id],X=IROB[id];
  if(!D){if(S.iroE){S.iroE=0;return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${T('အင်တာနက် ချိတ်ပြီး ပြန်ဖွင့်ပါ','ネットにつないで、もう一度開いてください','Connect to the internet and open again')}</div>`}
   fetch(KGB[id].f).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{KGD[id]=d;if(S.bk===id||nkHere(id))render()}).catch(()=>{S.iroE=1;if(S.bk===id||nkHere(id))render()});return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`}
