@@ -1,4 +1,4 @@
-/*dkv:630*/
+/*dkv:631*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -9276,7 +9276,7 @@ function fixStrokes(){try{document.querySelectorAll('path.kst').forEach(p=>{cons
 /* v1.0.221 N2 漢字 credit line (AKI JLC vocabulary) */
 function kl2Credit(ls){return ''}
 function kanjiLessons(c){const KLX=KLA();
-  const ls=KLX[S.kl]||KLX[0],K=ls.K[S.kk]||ls.K[0];if(KLX.km)kmW(K);
+  const ls=KLX[S.kl]||KLX[0],K0=ls.K[S.kk]||ls.K[0],KW=(KLX===KL5||KLX===KL4)&&typeof nkwGet==='function'?nkwGet(K0.k):null,K=KW?Object.assign({},K0,{W:KW}):K0;if(KLX.km)kmW(K);
   const total=KLX.reduce((n,x)=>n+x.K.length,0);let start=0;for(let i=0;i<S.kl;i++)start+=KLX[i].K.length;
   const lchips=KLX===KL1?kl1Head(c,ls,KLX):KLX.km?kmHead(c,ls,KLX):`<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px">${KLX.map((x,i)=>`<button data-kl="${i}" style="flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid ${i===S.kl?c:'#D5DCE8'};background:${i===S.kl?c:'#fff'};color:${i===S.kl?'#fff':'#1F3A68'};font-size:14px;font-weight:700;white-space:nowrap">${x.wd?`<span style="opacity:.75;font-size:12px">${T(`${MMD(x.wd.split('-')[0])} ပတ် ${MMD(x.wd.split('-')[1])} ရက်`,`第${x.wd.split('-')[0]}週 ${x.wd.split('-')[1]}日目`,`W${x.wd.split('-')[0]}·D${x.wd.split('-')[1]}`)}</span> `:`${i+1}. `}${T(...x.t)}</button>`).join('')}</div>${KLX===KL2?kl2Credit(ls):''}`;
   const ktabs=`<div style="display:flex;overflow-x:auto;background:#fff;border-radius:16px;box-shadow:0 3px 10px rgba(20,34,61,.05)">${ls.K.map((x,i)=>`<button data-kk="${i}" aria-label="${x.k}" style="flex:0 0 auto;min-width:56px;min-height:56px;border:none;background:transparent;border-bottom:3px solid ${i===S.kk?'#E8463A':'transparent'};font-size:28px;font-weight:${i===S.kk?800:500};color:${i===S.kk?'#14223D':'#A3ABBA'}">${x.k}</button>`).join('')}</div>`;
@@ -11009,7 +11009,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.630',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.631',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -21005,7 +21005,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=630').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=631').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -21069,7 +21069,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=630').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=631').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
@@ -21221,6 +21221,9 @@ function iroMk(id){try{const X=IROB[id],ch=(k,ci)=>{const D=KGD[id];return D&&D.
  pgx:f=>iqBox(id,f)+nkBox(id,f)+iraBox(id,f)+`<div style="display:flex;gap:8px;padding:2px 0 4px;flex-wrap:wrap;align-items:center">${iroLgB(id)}${sbDkB()}</div>`+iroNote(id,f),ex:()=>X.exs?X.exs():[['a',19,0,'✅',T('Can-do စစ်ဆေးခြင်း','Can-do チェック','Can-do check'),'#B7791F'],X.ex(),['x',0,3,'📖',T('မာတိကာ','内容一覧','Contents'),'#7C5CE0']]};
  KGB[id]={f:id+'.json?v='+(X.v||603),img:id,dir:X.dir||BOOKB,tag:X.tag||'いろどり · 国際交流基金',big:X.wm||'彩',h:[X.t,X.t,X.en],t:[X.t,X.t,X.en],s:['','',''],note:['','','']};}catch(e){}}
 try{iroInit();document.addEventListener('DOMContentLoaded',iroInit)}catch(e){}
+/* v631: words under each kanji from にほんごチャレンジ (nkw.json {漢:[[word,reading,Myanmar,English]]}, all 1,045 words of the book's tables, Myanmar by Dokodemo). Premium only, N5/N4 kanji tab. */
+let NKW=null,NKWL=0;
+function nkwGet(k){if(!ISKG())return null;if(!NKW){if(!NKWL){NKWL=1;fetch('nkw.json?v=631').then(r=>r.ok?r.json():null).then(d=>{if(d){NKW=d;if(S.view==='jlpt'&&S.jtab==='kanji')n2dRe()}}).catch(()=>{}).then(()=>{NKWL=0})}return null}const L=NKW[k];return L&&L.length?L.map(w=>({a:w[0],r:w[1].replace(/[()（）]/g,''),m:w[2],e:w[3]})):null}
 /* v630: the N5/N4 kanji tab in the Premium app looks like 総まとめ N2: lesson chips + kanji cards (KL5/KL4 follow this book's lessons), with a book card on top: read the lesson pages, 練習 = the lesson's exercise pages with progress, JLPT practice, answers. */
 function nkdData(id){if(KGD[id])return KGD[id];if(!S['nkdL'+id]){S['nkdL'+id]=1;fetch(id+'.json?v=628').then(r=>r.ok?r.json():null).then(d=>{if(d)KGD[id]=d;S['nkdL'+id]=0;if(S.view==='jlpt'&&S.jtab==='kanji')n2dRe()}).catch(()=>{S['nkdL'+id]=0})}return null}
 function nkPg(id,n){S.kgb=id;N3F[id]=null;const D=KGD[id];if(!D)return;let p=0,c=0;D.g.forEach((g,pi)=>g.c.forEach((x,ci)=>{if(x.pg.some(q=>q.n===String(n))){p=pi;c=ci}}));sbOpen(id,p,c);const F=n3Flat(),i=F.findIndex(f=>f.n===String(n));if(i>=0)n3Open(i)}
