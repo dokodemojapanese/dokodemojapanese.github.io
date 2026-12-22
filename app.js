@@ -1,4 +1,4 @@
-/*dkv:632*/
+/*dkv:633*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -11009,7 +11009,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.632',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.633',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -19648,7 +19648,7 @@ if(S.view==='quiz'){renderQuiz();return}
   const [t,s]=HEADF()[S.tab];
   const sq=(c,col,t)=>`<span class="sq" style="background:${S.tab===t?col:'#A9B3C6'}">${c}</span>`;
   document.getElementById('app').innerHTML=`
-<header>${S.tab==='home'?`<button class="hbtn" data-a="study" aria-label="Study">${BOOK}</button>`:`<span style="width:44px;display:flex;justify-content:center">${LOGO('#fff')}</span>`}${THD()?`<div class="htitle thd"><b>${thLan(13)}<span>${t}</span>${thLan(13)}</b><span class="mm">${thLamp(12)}<span>${s}</span>${thLamp(12)}</span></div>`:`<div class="htitle"><b>${t}</b><span class="mm">${s}</span></div>`}<button class="hbtn" data-a="chats" aria-label="Chats"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button></header>
+<header><span style="width:88px;display:flex;flex-shrink:0">${S.tab==='home'?`<button class="hbtn" data-a="study" aria-label="Study">${BOOK}</button>`:`<span style="width:44px;display:flex;justify-content:center">${LOGO('#fff')}</span>`}</span>${THD()?`<div class="htitle thd"><b>${thLan(13)}<span>${t}</span>${thLan(13)}</b><span class="mm">${thLamp(12)}<span>${s}</span>${thLamp(12)}</span></div>`:`<div class="htitle"><b>${t}</b><span class="mm">${s}</span></div>`}<span style="width:88px;display:flex;justify-content:flex-end;flex-shrink:0">${fdBtn()}<button class="hbtn" data-a="chats" aria-label="Chats"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button></span></header>
 <main id="main">${body()}</main>
 ${navHTML()}${proModalHTML()}${SET.bubble&&!S.drawer&&!S.proModal?`<button data-a="qs" aria-label="Quick search" style="position:absolute;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:29px;border:none;background:var(--red);box-shadow:0 8px 22px rgba(232,70,58,.45);display:flex;align-items:center;justify-content:center;z-index:5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>`:''}${drawer()}`;
   const q=document.getElementById('q');
@@ -21005,7 +21005,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=632').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=633').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -21069,7 +21069,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=632').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=633').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
@@ -21297,7 +21297,7 @@ async function fdLoad(more){if(FD.busy)return;FD.busy=1;try{const L=more&&FD.L?F
   const r=await fetch(svURL()+'/v1/feed'+b,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
   FD.L=more?L.concat(j.posts):j.posts;FD.more=j.posts.length>=20;FD.ld=Date.now();if(!more)try{localStorage.setItem('myaing.fdc',JSON.stringify(FD.L.slice(0,20)))}catch(e){}}
   catch(e){if(!FD.L)FD.err=1}finally{FD.busy=0}fdPaint()}
-function fdPaint(){if(S.view==='feed'){const y=scrollY;renderFeed();scrollTo(0,y)}else{const el=document.getElementById('fdh');if(el)el.outerHTML=fdHome()}}
+function fdPaint(){if(S.view==='feed'){const y=scrollY;renderFeed();scrollTo(0,y)}else{const el=document.getElementById('fdh');if(el)el.outerHTML=fdHome();const g=document.querySelector('#app>header [aria-label][onclick="fdOpen()"]');if(g)g.outerHTML=fdBtn()}}
 function fdDate(t){const d=new Date(t*1000),y=d.getFullYear(),m=d.getMonth()+1,n=d.getDate(),ago=(Date.now()/1000-t)/3600;
   if(ago<1)return T('ခုနကလေး','たった今','Just now');if(ago<24)return T(`${MMD(Math.floor(ago))} နာရီ အရင်`,`${Math.floor(ago)}時間前`,`${Math.floor(ago)}h ago`);
   return T(`${MMD(y)} ခု ${MMD(m)} လ ${MMD(n)} ရက်`,`${y}年${m}月${n}日`,d.toLocaleDateString('en',{year:'numeric',month:'short',day:'numeric'}))}
@@ -21311,6 +21311,8 @@ function fdHome0(){const L=fdCache();if(!FD.ld||Date.now()-FD.ld>300000)setTimeo
   return `<button id="fdh" onclick="fdOpen()" style="display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;border:none;background:#fff;border-radius:20px;padding:12px 14px;margin:0 0 12px;box-shadow:0 3px 10px rgba(20,34,61,.06);color:#14223D">
 <span style="display:flex;align-items:center;gap:8px;width:100%"><b style="font-size:14px;flex:1">📰 ${T('Dokodemo သတင်း','Dokodemo ニュース','Dokodemo News')}</b><span style="font-size:13px;color:#1E5BD8;font-weight:700">${T('အားလုံး','すべて','All')} ›</span></span>
 <span style="display:flex;gap:12px;align-items:center;width:100%">${p.img?`<img src="${fdImg(p)}" alt="" loading="lazy" style="width:64px;height:64px;border-radius:12px;object-fit:cover;flex-shrink:0;background:#EEF2FA">`:''}<span style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1"><b class="mm" style="font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.title)}</b><span style="font-size:12px;color:#8A93A5">${fdDate(p.at)} · ♡ ${fdNum(p.likes)} · 📊 ${fdNum(p.views)}</span></span></span></button>`}
+function fdBtn(){let dot=false;try{const L=fdCache();dot=!!(L&&L[0]&&L[0].at>+(localStorage.getItem('myaing.fdseen')||0))}catch(e){}
+  return `<button class="hbtn" onclick="fdOpen()" aria-label="${T('သတင်း','ニュース','News')}" style="position:relative"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg>${dot?'<span style="position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:5px;background:#FF3B30;border:2px solid #fff"></span>':''}</button>`}
 function fdOpen(id){S.view='feed';S.fdTo=id||null;render();scrollTo(0,0)}
 function fdCard(p){const liked=fdSet('myaing.fdl').has(p.id),long=p.body.length>220||(p.body.match(/\n/g)||[]).length>4,op=S.fdOpen&&S.fdOpen[p.id];
   const btn=(a,inner,lbl,on)=>`<button onclick="${a}" aria-label="${lbl}" style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:none;background:none;font-size:14px;font-weight:700;color:${on?'#E0245E':'#5A6478'}">${inner}</button>`;
@@ -21320,7 +21322,7 @@ function fdCard(p){const liked=fdSet('myaing.fdl').has(p.id),long=p.body.length>
 ${p.body?`<div class="mm" style="font-size:14.5px;line-height:1.9;color:#2B3446;overflow-wrap:anywhere;${long&&!op?'display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden':''}">${fdText(p.body)}</div>${long&&!op?`<button onclick="fdMore('${p.id}')" class="mm" style="align-self:flex-start;border:none;background:none;padding:0;min-height:32px;color:#1E5BD8;font-weight:700;font-size:14px">${T('ဆက်ဖတ်ရန်','続きを読む','Read more')}</button>`:''}`:''}
 ${p.img?`<img src="${fdImg(p)}" alt="" loading="lazy" onclick="fdZoom('${p.id}')" style="width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:#EEF2FA;cursor:zoom-in">`:''}
 <div style="display:flex;align-items:center;border-top:1px solid #EEF1F6;margin:0 -4px">${btn(`fdLike('${p.id}')`,`<span style="font-size:19px">${liked?'♥':'♡'}</span>${fdNum(p.likes)}`,T('ကြိုက်တယ်','いいね','Like'),liked)}<span style="display:flex;align-items:center;gap:6px;padding:0 10px;font-size:14px;font-weight:700;color:#5A6478" aria-label="${T('ကြည့်သူ','閲覧数','Views')}"><span style="font-size:16px">📊</span>${fdNum(p.views)}</span><span style="flex:1"></span>${btn(`fdShare('${p.id}')`,'<span style="font-size:18px">↗</span>'+T('မျှဝေ','シェア','Share'),T('မျှဝေ','シェア','Share'))}</div></article>`}
-function renderFeed(){const L=fdCache();if(!FD.ld)setTimeout(()=>fdLoad(),0);
+function renderFeed(){const L=fdCache();try{if(L&&L[0])localStorage.setItem('myaing.fdseen',String(L[0].at))}catch(e){}if(!FD.ld)setTimeout(()=>fdLoad(),0);
   const add=ADMUI()?`<button onclick="fdEdit()" style="min-height:52px;border:none;border-radius:16px;background:#14223D;color:#fff;font-size:15px;font-weight:800">➕ ${T('ပို့စ် အသစ်တင်မယ်','新しい投稿','New post')}</button>`:'';
   const body=L&&L.length?L.map(fdCard).join('')+(FD.more&&FD.L?`<button onclick="fdLoad(1)" style="min-height:48px;border:none;border-radius:14px;background:#EEF2FA;color:#1E5BD8;font-weight:800;font-size:14px">${T('နောက်ထပ်','もっと見る','More')}</button>`:'')
    :`<div class="empty mm" style="padding:30px 10px;color:#8A93A5;text-align:center">${FD.busy||!FD.ld&&!FD.err?'…':FD.err?T('အင်တာနက် ချိတ်ပြီး ပြန်ကြိုးစားပါ','接続できません','Can’t connect. Try again.'):T('ပို့စ် မရှိသေးပါ','まだ投稿はありません','No posts yet')}</div>`;
