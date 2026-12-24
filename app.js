@@ -1,4 +1,4 @@
-/*dkv:662*/
+/*dkv:663*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -1316,10 +1316,11 @@ function nmrUnit(s){const D=NMR.d,c=NMRC[s.pt],t=S.nmrT||0,dn=nmrDone().has(s.n)
 /* v661 はじめての日本語能力試験 N5単語1000 (Dev only, ISKG): the N5 Tango book page. n5t.json={cr,np,per,off,P:[50 sections → [[pdf page,first no.,last no.]]],W:{no.:[word,[start,end],example,Myanmar,[start,end],[[counter,start,end]]]}}; books2/n5tp1..11.json page images; audio/n5t01..50.mp3 = one CD track per section. Numbering, Myanmar word meanings and "learned" marks = TG(5). Public app: unchanged. */
 /* v662: the same page also shows はじめての日本語能力試験 N3単語2000 (n3t.json, books2/n3tp1..19.json, audio/n3t01..60.mp3; W[no.][6]=[[= + or ↔, word, Myanmar]] related words of the book). N5T = the book on the page now. */
 const N5B={},N5P={a:null,u:-1,k:'',s:0,e:0,r:1,t:0,ok:0};
-[[5,'n5','tg5',661],[3,'n3','tg3',662]].forEach(([L,f,bk,v])=>{const B=N5B[L]={L,f,bk,v,d:null,l:0,img:{},il:{}};B.im=p=>n5Im(B,p);B.im.ok=p=>B.d&&p>=1&&p<=B.d.np;B.im.pn=p=>{const o=B.d.off;return typeof o==='number'?p>=6?p+o:p:p+o.reduce((a,x)=>p>=x[0]?x[1]:a,0)};B.im.id=f+'pg'});
+/* v663: はじめての日本語能力試験 N1単語3000 (n1t.json, books2/n1tp1..21.json, audio2/n1t01..70.mp3). W[no.][2]='' = the sentence is not typed in yet: the card plays it from the CD. W[no.][7]=[Myanmar, English] where the book has another word than the old list. The last value below = the audio repo. */
+[[5,'n5','tg5',661,'audio'],[3,'n3','tg3',662,'audio'],[1,'n1','tg1',663,'audio2']].forEach(([L,f,bk,v,au])=>{const B=N5B[L]={L,f,bk,v,au,d:null,l:0,img:{},il:{}};B.im=p=>n5Im(B,p);B.im.ok=p=>B.d&&p>=1&&p<=B.d.np;B.im.pn=p=>{const o=B.d.off;return typeof o==='number'?p>=6?p+o:p:p+o.reduce((a,x)=>p>=x[0]?x[1]:a,0)};B.im.id=f+'pg'});
 let N5T=N5B[5];
 function n5On(L){const B=N5B[L];if(!B||!ISKG())return false;if(!B.d&&!B.l){B.l=1;fetch(B.f+'t.json?v='+B.v).then(r=>r.ok?r.json():null).then(d=>{B.l=d?0:2;if(d){B.d=d;n5Re(B)}}).catch(()=>{B.l=2})}if(!B.d)return false;N5T=B;return true}
-function n5Vis(B){B=B||N5T;return S.view==='jlpt'&&S.jl===B.L&&(S.bk===B.bk||S.jtab==='kotoba'&&!S.bk&&(B.L!==3||!!lvB(3)))}
+function n5Vis(B){B=B||N5T;return S.view==='jlpt'&&S.jl===B.L&&(S.bk===B.bk||S.jtab==='kotoba'&&!S.bk&&(B.L===5||!!lvB(B.L)))}
 function n5Re(B){if(n5Vis(B))aclKeep(()=>{})}
 function n5Im(B,p){if(!B.im.ok(p))return null;const c=Math.ceil(p/B.d.per),I=B.img[c];if(I)return I[String(p)]||null;
  if(!B.il[c]){B.il[c]=1;fetch(BOOKB2+B.f+'tp'+c+'.json?v='+B.v).then(r=>r.ok?r.json():Promise.reject()).then(d=>{B.img[c]=d;B.il[c]=0;Object.keys(d).forEach(q=>{const e=document.getElementById(B.im.id+q);if(e)e.outerHTML=n5Page(+q,B)});if(SPMV.f===B.im)spmVPaint()}).catch(()=>{B.il[c]=0})}return null}
@@ -1327,12 +1328,12 @@ function n5Page(p,B){B=B||N5T;const src=B.im(p);return `<button id="${B.im.id+p}
 /* furigana also sits on digits (3時{さんじ}); _x_ = the headword inside the sentence */
 function n5R(t){const f=S.furi!==false;return esc(t).replace(/([0-9,A-Z]*[一-鿿々〆ヶ]+|[0-9,A-Z]+|○)\{([^}]*)\}/g,(m,a,b)=>f?`<ruby>${a}<rt>${b}</rt></ruby>`:a).replace(/_([^_]+)_/g,'<b>$1</b>').replace(/（(名|ナ形|副)）/g,'<small>（$1）</small>')}
 function n5S(t){return t.replace(/（(名|ナ形|副)）/g,'').replace(/○?[0-9,A-Z]*[一-鿿々〆ヶ]*\{([^}]*)\}/g,'$1').replace(/[_～①②・]|(^|\/\/)[^:。「]{1,5}:/g,' ').replace(/\/\//g,'。').replace(/〈[^〉]*〉|［[^］]*］/g,'').trim()}
-function n5Ln(x){return x.split('//').map(l=>{const m=l.match(/^(A・B|[^:。、]{1,5}):(.*)$/);return `<span class="n5l">${m?`<i>${esc(m[1])}</i>`:''}<span>${n5R(m?m[2]:l)}</span></span>`}).join('')}
+function n5Ln(x){return x.split('//').map(l=>{const m=l.match(/^(A・B|[^:。、{}]{1,5}(?:\{[^}]*\})?):(.*)$/);return `<span class="n5l">${m?`<i>${n5R(m[1])}</i>`:''}<span>${n5R(m?m[2]:l)}</span></span>`}).join('')}
 /* player: the whole track (k='') or one piece of it; no CD (offline, error) → the device voice */
 function n5Hi(){const f=N5P.u<0||N5P.B!==N5T?'':N5P.k||N5P.now||'';document.querySelectorAll('.n5on').forEach(e=>{if(e.dataset.n5!==f)e.classList.remove('n5on')});if(f)document.querySelectorAll('[data-n5="'+f+'"]').forEach(e=>e.classList.add('n5on'));
  const b=document.getElementById('n5cd');if(!b)return;const on=N5P.B===N5T&&N5P.u===+b.dataset.u,a=N5P.a,d=on&&a&&a.duration||0,c=on&&a?a.currentTime:0,g=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');const pl=b.querySelector('.n5pl'),st=on&&!N5P.k&&a&&!a.paused?'1':'0';if(pl.dataset.s!==st){pl.dataset.s=st;pl.innerHTML=st==='1'?'❚❚':LVCD}b.querySelector('.n5bar i').style.width=(d?c*100/d:0)+'%';b.querySelector('small').textContent=d?g(c)+' / '+g(d):''}
 function n5Stop(){clearInterval(N5P.t);N5P.t=0;if(N5P.a){N5P.a.onerror=null;N5P.a.pause()}N5P.u=-1;N5P.k=N5P.now='';n5Hi()}
-function n5Src(u){return (typeof AUDB==='string'?AUDB:'https://dokodemojapanese.github.io/audio/')+N5T.f+'t'+String(u+1).padStart(2,'0')+'.mp3'}
+function n5Src(u){return (typeof AUDB==='string'?AUDB:'https://dokodemojapanese.github.io/audio/').replace(/audio\/$/,N5T.au+'/')+N5T.f+'t'+String(u+1).padStart(2,'0')+'.mp3'}
 function n5Play(u,k,s,e,txt){const same=N5P.B===N5T&&N5P.u===u&&N5P.k===k;if(same&&N5P.a&&!N5P.a.paused){if(k)n5Stop();else{N5P.a.pause();n5Hi()}return}
  clearInterval(N5P.t);try{speechSynthesis.cancel()}catch(x){}try{if(SPA.a)SPA.a.pause()}catch(x){}const src=n5Src(u);let a=N5P.a;if(!a){a=N5P.a=new Audio();a.preload='auto'}
  const nw=a.dkSrc!==src||!!a.error;if(nw){a.dkSrc=src;a.src=src}
@@ -1351,9 +1352,9 @@ function n5Seek(e){const b=e.currentTarget,a=N5P.a,u=+document.getElementById('n
 function n5Rate(r){N5P.r=r;if(N5P.a)N5P.a.playbackRate=r;document.querySelectorAll('.n5rt button').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))}
 function n5Set(k){S[k]=!S[k];try{localStorage.setItem('myaing.'+k,S[k]?'1':'0')}catch(e){}n5Re()}
 ['n5np','n5nm'].forEach(k=>{try{S[k]=localStorage.getItem('myaing.'+k)==='1'}catch(e){}});
-function n5Card(w,ok){const n=w[0],x=N5T.d.W[n],on=k=>N5P.u>=0&&N5P.B===N5T&&(N5P.k||N5P.now)===n+k?' n5on':'',p0=x[0].replace(/\{[^}]*\}/g,''),KJ=t=>t.match(/[一-鿿々]/g)||[],kj=N5T.L===3?(KJ(p0).every(c=>w[1].includes(c))&&KJ(w[1]).some(c=>!p0.includes(c))?w[1]:''):w[1]&&/[一-鿿]/.test(w[1])&&w[1].replace(/[（(].*/,'')!==p0.replace(/[〈（].*|な$/,'')?w[1]:'';
- return `<div class="n5c${ok?' ok':''}"><button data-tgk="${n}" class="n5k" aria-label="${T('မှတ်မိပြီ','覚えた','Learned')}"><b>${n}</b><span>${ok?'✓':'○'}</span></button><div class="n5m"><button class="n5w${on('w')}" data-n5="${n}w" onclick="n5Tap(this)"><span class="n5h"><b>${n5R(x[0])}</b>${kj?`<small>${esc(kj)}</small>`:''}<em>🔊</em></span>${S.n5nm?'':`<span class="mm">${w[4]}</span>`}<small>${esc(w[5])}</small></button>
-${x[5]?`<div class="n5q">${x[5].map((c,i)=>`<button data-n5="${n}c${i}" class="${on('c'+i).trim()}" onclick="n5Tap(this)">${n5R(c[0])}</button>`).join('')}</div>`:''}${x[2]?`<button class="n5x${on('e')}" data-n5="${n}e" onclick="n5Tap(this)">${n5Ln(x[2])}${S.n5nm?'':`<span class="mm">${esc(x[3]).replace(/ (?=[ABC②] ?[–၊]|B – |C – |② )/g,'<br>')}</span>`}</button>`:''}${x[6]?`<div class="n5r">${x[6].map((r,i)=>`<button onclick="n5Say(${n},${i})"><i>${r[0]==='+'?'＋':r[0]==='='?'＝':r[0]}</i><b>${n5R(r[1])}</b>${r[2]&&!S.n5nm?`<span class="mm">${esc(r[2])}</span>`:''}</button>`).join('')}</div>`:''}</div></div>`}
+function n5Card(w,ok){const n=w[0],x=N5T.d.W[n],on=k=>N5P.u>=0&&N5P.B===N5T&&(N5P.k||N5P.now)===n+k?' n5on':'',p0=x[0].replace(/\{[^}]*\}/g,''),KJ=t=>t.match(/[一-鿿々]/g)||[],kj=x[7]?'':N5T.L!==5?(KJ(p0).every(c=>w[1].includes(c))&&KJ(w[1]).some(c=>!p0.includes(c))?w[1]:''):w[1]&&/[一-鿿]/.test(w[1])&&w[1].replace(/[（(].*/,'')!==p0.replace(/[〈（].*|な$/,'')?w[1]:'';
+ return `<div class="n5c${ok?' ok':''}"><button data-tgk="${n}" class="n5k" aria-label="${T('မှတ်မိပြီ','覚えた','Learned')}"><b>${n}</b><span>${ok?'✓':'○'}</span></button><div class="n5m"><button class="n5w${on('w')}" data-n5="${n}w" onclick="n5Tap(this)"><span class="n5h"><b>${n5R(x[0])}</b>${kj?`<small>${esc(kj)}</small>`:''}<em>🔊</em></span>${S.n5nm?'':`<span class="mm">${x[7]?esc(x[7][0]):w[4]}</span>`}<small>${esc(x[7]?x[7][1]:w[5])}</small></button>
+${x[5]?`<div class="n5q">${x[5].map((c,i)=>`<button data-n5="${n}c${i}" class="${on('c'+i).trim()}" onclick="n5Tap(this)">${n5R(c[0])}</button>`).join('')}</div>`:''}${x[2]?`<button class="n5x${on('e')}" data-n5="${n}e" onclick="n5Tap(this)">${n5Ln(x[2])}${S.n5nm?'':`<span class="mm">${esc(x[3]).replace(/ (?=[ABC②] ?[–၊]|B – |C – |[②-⑨] )/g,'<br>')}</span>`}</button>`:x[4]?`<button class="n5x${on('e')}" data-n5="${n}e" onclick="n5Tap(this)"><span class="mm">🔊 ${T('စာအုပ်ထဲက ဥပမာစာကြောင်း နားထောင်မယ်','本の例文を聞く','Hear the example sentence')}</span></button>`:''}${x[6]?`<div class="n5r">${x[6].map((r,i)=>`<button onclick="n5Say(${n},${i})"><i>${r[0]==='+'?'＋':r[0]==='='?'＝':r[0]}</i><b>${n5R(r[1])}</b>${r[2]&&!S.n5nm?`<span class="mm">${esc(r[2])}</span>`:''}</button>`).join('')}</div>`:''}</div></div>`}
 /* the CD does not read the related words */
 function n5Say(n,i){n5Stop();speakJa(n5S(N5T.d.W[n][6][i][1].replace(/（[^）]*）/g,'')))}
 function n5Sec(D,ci,si,done){const u=ci*5+si,sc=D.ch[ci][3][si],P=N5T.d.P[u],by={};D.w.forEach(w=>{if(w[0]>=sc[2]&&w[0]<=sc[3])by[w[0]]=w});const chip=(k,on,t)=>`<button class="nmsw mm${on?' on':''}" onclick="${k}">${t}</button>`;
@@ -11225,7 +11226,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.662',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.663',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -21225,7 +21226,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=662').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=663').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -21289,7 +21290,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..12.json page images (v660: colour). Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=662').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=663').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0,a0=document.getElementById('t25a'),pl=a0&&!a0.paused;render();const n=document.getElementById('jm'),a1=document.getElementById('t25a');if(pl&&a1&&a1!==a0&&a1.src===a0.src){a1.replaceWith(a0);a0.play().catch(()=>{})}if(n)n.scrollTop=y;if(M25.i!=null)m25Hi(0)}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=660').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
