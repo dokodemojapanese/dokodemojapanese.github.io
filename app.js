@@ -1,4 +1,4 @@
-/*dkv:651*/
+/*dkv:652*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -270,7 +270,7 @@ const DKTIPS={exam:['တကယ့်စာမေးပွဲလို အချ�
 function dkTip(k){const t=DKTIPS[k];if(!t)return '';try{if(localStorage.getItem('myaing.dkt.'+k))return ''}catch(e){}
  return `<div class="dktip" style="display:flex;align-items:center;gap:8px;background:#FFF8DB;border-radius:16px;padding:4px 6px 4px 8px"><span style="line-height:0;flex:none">${dkImg(({kotoba:'talk',kanji:'brush',grammar:'idea',reading:'search',listening:'listen',books:'read',shelf:'point',exam:'exam',dialog:'talk',jtips:'idea',about:'bow',star:'face',settings:'alarm'})[k]||'idea',50,'animation:none')}</span><span class="mm" style="flex:1;font-size:12.5px;color:#7A5200;line-height:1.6"><b>${dkN()}:</b> ${T(t[0],t[1],t[2])}</span><button onclick="try{localStorage.setItem('myaing.dkt.${k}','1')}catch(e){}this.parentNode.remove()" aria-label="close" style="flex:none;width:32px;height:32px;border:none;background:transparent;color:#B08A2E;font-weight:900;font-size:15px">✕</button></div>`}
 function dkTipPut(id,k){try{const m=document.getElementById(id);if(!m||m.querySelector('.dktip'))return;const h=dkTip(k);if(h)m.insertAdjacentHTML('afterbegin',h)}catch(e){}}
-setTimeout(function(){try{const r=renderJlpt;renderJlpt=function(){const x=r.apply(this,arguments);if(S.view==='jlpt')dkTipPut('jm',S.bk?'books':S.jtab);return x}}catch(e){}
+setTimeout(function(){try{const r=renderJlpt;renderJlpt=function(){const x=r.apply(this,arguments);if(S.view==='jlpt'&&!lvOn())dkTipPut('jm',S.bk?'books':S.jtab);return x}}catch(e){}
  try{const b=renderBooks;renderBooks=function(){const x=b.apply(this,arguments);dkTipPut('bkm','shelf');return x}}catch(e){}
  [['renderJExam','exam'],['renderDialog','dialog'],['renderJTips','jtips'],['renderAbout','about'],['renderStar','star'],['renderSettings','settings']].forEach(([f,k])=>{try{const o=window[f];if(typeof o!=='function')return;window[f]=function(){const x=o.apply(this,arguments);try{const m=document.querySelector('#app main');if(m){if(!m.id)m.id='dkm_'+k;dkTipPut(m.id,k)}}catch(e){}return x}}catch(e){}});},0);
 /* last visit + JLPT countdown + night */
@@ -1088,7 +1088,7 @@ function akmCol(u){if(u.k!=='l')return AKMC[u.k]||'#475569';const n=parseInt(u.t
 function akmIco(k){return {x:'📑',l:'漢',a:'🏆',q:'🎯',m:'📝',r:'✨',i:'🔎',n:'🔑'}[k]||'📘'}
 function akmBody(c){akmLoad();const D=AKM.d;
  if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
- if(S.akmu!=null&&D.U[S.akmu])return akmUnit(S.akmu);
+ if(S.akmu!=null&&D.U[S.akmu])return akmUnit(S.akmu);if(lvOn())return lvAkm();
  const DN=akmDone(),L=D.U.filter(u=>'laqm'.includes(u.k)),ld=L.filter(u=>DN.has(u.t)).length,last=akmLS('myaing.akmlast',null),pc=Math.round(ld*100/L.length);
  let h=`<section style="position:relative;overflow:hidden;border-radius:24px;padding:16px;color:#fff;background:radial-gradient(130% 120% at 100% 0%,#FFB020 0%,#E8590C 45%,#2B1205 100%);box-shadow:0 16px 30px -18px #2B1205">
 <div style="display:flex;gap:14px;align-items:center"><img src="${D.cv}" alt="" style="width:76px;border-radius:8px;box-shadow:0 8px 18px -8px #000;flex:none"><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:800;opacity:.85">Kanji for advanced level</div><div style="font-size:25px;font-weight:900;line-height:1.15">漢字マスター N1</div><div class="mm" style="font-size:13px;opacity:.92">${T('必修編・熟達編・難読編 · ၃၀ ခန်း','必修編・熟達編・難読編 · 全30章','Core · Advanced · Hard readings · 30 chapters')}</div></div><span style="flex:none;line-height:0">${owl(pc>=100?'trophy':'read',58)}</span></div>
@@ -1144,7 +1144,7 @@ function spmPlain(s){return s.replace(/\{[^}]*\}/g,'').replace(/[〈〉★]/g,''
 function spmSay(t){try{speakJa(t,0.9)}catch(e){}}
 function spmBody(c){spmLoad();const D=SPM.d;
  if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
- if(S.spmu!=null&&D.U[S.spmu])return spmUnit(S.spmu);
+ if(S.spmu!=null&&D.U[S.spmu])return spmUnit(S.spmu);if(lvOn())return lvSpm();
  const K=spmKnown(),tot=Object.values(D.W).reduce((a,x)=>a+x.w.length,0),kn=[...K].length,last=spmLS('myaing.spmlast',null),dn=new Set(spmLS('myaing.spmd',[])),UU=D.U.filter(u=>u.k==='u'),ud=UU.filter(u=>dn.has(spmKey(u))).length;
  let h=`<section style="position:relative;overflow:hidden;border-radius:24px;padding:16px;color:#fff;background:radial-gradient(130% 120% at 100% 0%,#63E6BE 0%,#0CA678 40%,#082B24 100%);box-shadow:0 16px 30px -18px #082B24">
 <div style="display:flex;gap:14px;align-items:center"><img src="${D.cv}" alt="" style="width:72px;border-radius:8px;box-shadow:0 8px 18px -8px #000;flex:none;background:#fff"><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:800;opacity:.85">日本語単語スピードマスター</div><div style="font-size:25px;font-weight:900;line-height:1.15">ADVANCED 2800</div><div class="mm" style="font-size:13px;opacity:.92">${T('N1 စကားလုံး ၂၈၀၀ · Unit ၆၉ ခု','N1 単語2800 · 全69ユニット','2,800 N1 words · 69 units')}</div></div><span style="flex:none;line-height:0">${owl('read',58)}</span></div>
@@ -1371,7 +1371,7 @@ function v5Done(){try{return JSON.parse(localStorage.getItem(vB1()?'myaing.v1d':
 function v5Mark(n,sp){const d=v5Done(),a=d[n]||[];if(a.indexOf(sp)>-1)return;a.push(sp);d[n]=a;try{localStorage.setItem(vB1()?'myaing.v1d':'myaing.v5d',JSON.stringify(d))}catch(e){}}
 function v5Title(n){return T(`သင်ခန်းစာ ${MMD(n)}`,`第${n}課`,`Lesson ${n}`)}
 function v5Body(c,lockCard){const n=+S.v5l||0;if(V5.n!==n)v5Stop();return n?v5Lesson(c,n,lockCard):v5List(c)}
-function v5List(c){const d=v5Done(),tot=vL().reduce((a,x)=>a+x.w.length,0);let last=0;try{last=+localStorage.getItem(vLast())||0}catch(e){}
+function v5List(c){if(lvOn())return lvV5(c);const d=v5Done(),tot=vL().reduce((a,x)=>a+x.w.length,0);let last=0;try{last=+localStorage.getItem(vLast())||0}catch(e){}
  const fin=vL().filter(x=>(d[x.n]||[]).length>=x.w.length).length;
  return `<div class="v5s"><div><b>${tot}</b><span class="mm">${T('စကားလုံး','語','words')}</span></div><div><b>${fin} / ${vL().length}</b><span class="mm">${T('ပြီးပြီ','完了','done')}</span></div>${vB1()?`<div><b>🔊</b><span class="mm">${T('အသံ ပါ','音声あり','audio')}</span></div>`:`<div><b>💿</b><span class="mm">CD ${T('ပါပြီ','あり','ready')}</span></div>`}</div>`+
  vL().map(x=>{const k=Math.min((d[x.n]||[]).length,x.w.length),p=Math.round(k*100/x.w.length),done=k>=x.w.length,lk=!PRO_OK&&x.n>vL()[0].n;
@@ -1413,7 +1413,7 @@ window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('
  if(d.bkl!==undefined){S.bkL=+d.bkl;renderBooks();return}
  if(d.bkml){S.bkmL=+d.bkml;bkOpen('my');return}
  if(d.bko){bkOpen(d.bko);return}
- if(d.v5l!==undefined){v5Stop();S.v5l=t.classList.contains('v5r')&&+d.v5l===+S.v5l?0:+d.v5l;render();return}
+ if(d.v5l!==undefined){v5Stop();S.v5l=/\bv5r\b|\blvr\b/.test(t.className)&&+d.v5l===+S.v5l?0:+d.v5l;render();return}
  if(d.v5m){v5Stop();S.v5m=d.v5m;render();return}
  if(d.v5seek){const r=t.getBoundingClientRect(),g=v5Seg();v5CGo((g[1]-g[0])*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)));return}
  if(d.v5go!==undefined){const x=vL().find(y=>y.n===+S.v5l);if(v5Mode()==='cd'){if(V5C.a)V5C.a.pause();if(x){speakJa(x.w[+d.v5go].sp,.9);v5Mark(x.n,x.w[+d.v5go].sp);const el=t.closest('.v5w');if(el){el.classList.add('ok');t.textContent='✓'}}return}v5Start(+d.v5go);return}
@@ -9077,7 +9077,7 @@ function tgBody(L,c,lockCard){const D=TG(L);if(!D)return '';const done=tgDone(L)
   const chs=`<div style="display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scroll-snap-type:x proximity" id="tgcx">${C.map((x,i)=>{const on=i===ci,a=x[3][0][2],b=x[3][x[3].length-1][3],n=b-a+1,d=cnt(a,b),lk=!PRO_OK&&i>0;return `<button data-tgc="${i}" style="flex:0 0 132px;scroll-snap-align:start;min-height:96px;border-radius:16px;border:2px solid ${on?c:'transparent'};background:${on?'#fff':'#F4F6FA'};box-shadow:${on?'0 4px 12px rgba(20,34,61,.12)':'none'};padding:8px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left"><span style="font-size:11px;font-weight:800;color:${c}">Chapter ${i+1}${lk?' 👑':''}</span><b style="font-size:15px;line-height:1.3;color:#14223D">${x[0]}</b><span class="mm" style="font-size:11.5px;color:#4A5468;line-height:1.5">${Li===2?x[2]:x[1]}</span><span style="margin-top:auto;font-size:11px;color:#6B7486">${d}/${n}</span></button>`}).join('')}</div>`;
   const secs=`<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">${ch[3].map((x,i)=>{const on=i===si;return `<button data-tgs="${i}" style="flex:0 0 auto;min-height:44px;padding:4px 12px;border-radius:14px;border:1.5px solid ${on?c:'#D5DCE8'};background:${on?c:'#fff'};color:${on?'#fff':'#1F3A68'};display:flex;flex-direction:column;align-items:flex-start;justify-content:center;white-space:nowrap"><b style="font-size:13px">Section ${i+1} · ${x[0]}</b><span style="font-size:10.5px;opacity:.85">${x[2]}〜${x[3]}</span></button>`}).join('')}</div>`;
   setTimeout(()=>{const x=document.getElementById('tgcx'),q=x&&x.querySelector('[data-tgc="'+ci+'"]');if(x&&q&&!x.dataset.s){x.dataset.s=1;x.scrollLeft=Math.max(0,q.getBoundingClientRect().left-x.getBoundingClientRect().left+x.scrollLeft-12)}},0);
-  if(!PRO_OK&&ci>0)return head+chs+lockCard(W.length-inR(C[0][3][0][2],C[0][3][C[0][3].length-1][3]).length,'လုံး');
+  const LV=lvOn();if(!PRO_OK&&ci>0)return (LV?lvTg(L,D,ci,si,done,''):head+chs)+lockCard(W.length-inR(C[0][3][0][2],C[0][3][C[0][3].length-1][3]).length,'လုံး');
   const ws=inR(sec[2],sec[3]);
   const card=w=>{const [n,k,r,wf,mm,en,ex,exm,say]=w,ok=!!done[n];
     const top=(S.furi&&wf)?`<span class="fz">${dkRuby(wf)}</span>`:esc(k);
@@ -9089,7 +9089,7 @@ function tgBody(L,c,lockCard){const D=TG(L);if(!D)return '';const done=tgDone(L)
 <span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:22px;font-weight:800;line-height:${S.furi&&wf?1.9:1.3};color:#14223D">${top}</span>${!S.furi&&r?`<span style="font-size:13px;color:#6B7486">${esc(r)}</span>`:''}<span style="margin-left:auto;font-size:16px">🔊</span></span>${rom}
 <span class="mm" style="font-size:15px;font-weight:700;color:${c}">${mm}</span><span style="font-size:12.5px;color:#4A5468">${esc(en)}</span></button></div>
 <button data-sp="${esc(ex)}" style="display:block;width:100%;border:none;border-top:1px dashed #E4E8F0;background:#FAFBFD;text-align:left;padding:9px 14px 10px 64px;font-size:15px;line-height:${S.furi?2:1.7};color:#14223D">${FJ(ex)}${FR(ex,12)}${S.tgM?`<span class="mm" style="display:block;font-size:13px;color:#4A5468;line-height:1.8">${exm}</span>`:''}</button></div>`};
-  return head+chips+chs+secs+`<div class="mm" style="font-size:12.5px;color:#4A5468;text-align:center">${T('စကားလုံး/ဝါကျကို နှိပ်ရင် အသံထွက်မယ် · ○ ကို နှိပ်ရင် မှတ်ပြီးအဖြစ် မှတ်မယ်','タップで発音 · ○で「覚えた」','Tap to hear · tap ○ to mark learned')}</div>`+ws.map(card).join('')+
+  return (LV?lvTg(L,D,ci,si,done,chips):head+chips+chs+secs)+`<div class="mm" style="font-size:12.5px;color:#4A5468;text-align:center">${T('စကားလုံး/ဝါကျကို နှိပ်ရင် အသံထွက်မယ် · ○ ကို နှိပ်ရင် မှတ်ပြီးအဖြစ် မှတ်မယ်','タップで発音 · ○で「覚えた」','Tap to hear · tap ○ to mark learned')}</div>`+ws.map(card).join('')+
    (si<ch[3].length-1?`<button data-tgs="${si+1}" style="min-height:50px;border-radius:16px;border:none;background:${c};color:#fff;font-weight:800;font-size:15px">Section ${si+2} ›</button>`:ci<C.length-1?`<button data-tgc="${ci+1}" style="min-height:50px;border-radius:16px;border:none;background:${c};color:#fff;font-weight:800;font-size:15px">Chapter ${ci+2} ›</button>`:'')}
 
 function w3vBar(c){const n2=N3K2W().length,n1=jWords(3).length;return `<div style="display:flex;gap:8px">${[[1,n1,T('အရင် စာရင်း','以前のリスト','Previous list')],[2,n2,T('Standard 2400 · Part ၁–၂','Standard 2400 · Part 1–2','Standard 2400 · Part 1–2')]].map(([v,n,sub])=>{const on=S.w3v===v;return `<button data-w3v="${v}" style="flex:1;min-height:52px;border-radius:14px;border:1.5px solid ${on?c:'#D5DCE8'};background:${on?c:'#fff'};color:${on?'#fff':'#1F3A68'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px"><b style="font-size:14px">Version ${v} · ${n}</b><span class="mm" style="font-size:11.5px;opacity:.85">${sub}</span></button>`}).join('')}</div>`}
@@ -9295,7 +9295,7 @@ function kl2Credit(ls){return ''}
 function kanjiLessons(c){const KLX=KLA();
   const ls=KLX[S.kl]||KLX[0],K0=ls.K[S.kk]||ls.K[0],KW=(KLX===KL5||KLX===KL4)&&typeof nkwGet==='function'?nkwGet(K0.k):KLX===KL1&&typeof n1wGet==='function'?n1wGet(K0.k):null,K=KW?Object.assign({},K0,{W:KW}):K0;if(KLX.km)kmW(K);
   const total=KLX.reduce((n,x)=>n+x.K.length,0);let start=0;for(let i=0;i<S.kl;i++)start+=KLX[i].K.length;
-  const lchips=KLX===KL1?kl1Head(c,ls,KLX):KLX.km?kmHead(c,ls,KLX):`<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px">${KLX.map((x,i)=>`<button data-kl="${i}" style="flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid ${i===S.kl?c:'#D5DCE8'};background:${i===S.kl?c:'#fff'};color:${i===S.kl?'#fff':'#1F3A68'};font-size:14px;font-weight:700;white-space:nowrap">${x.wd?`<span style="opacity:.75;font-size:12px">${T(`${MMD(x.wd.split('-')[0])} ပတ် ${MMD(x.wd.split('-')[1])} ရက်`,`第${x.wd.split('-')[0]}週 ${x.wd.split('-')[1]}日目`,`W${x.wd.split('-')[0]}·D${x.wd.split('-')[1]}`)}</span> `:`${i+1}. `}${T(...x.t)}</button>`).join('')}</div>${KLX===KL2?kl2Credit(ls):''}`;
+  const lchips=lvOn()?lvKl(KLX):KLX===KL1?kl1Head(c,ls,KLX):KLX.km?kmHead(c,ls,KLX):`<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px">${KLX.map((x,i)=>`<button data-kl="${i}" style="flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid ${i===S.kl?c:'#D5DCE8'};background:${i===S.kl?c:'#fff'};color:${i===S.kl?'#fff':'#1F3A68'};font-size:14px;font-weight:700;white-space:nowrap">${x.wd?`<span style="opacity:.75;font-size:12px">${T(`${MMD(x.wd.split('-')[0])} ပတ် ${MMD(x.wd.split('-')[1])} ရက်`,`第${x.wd.split('-')[0]}週 ${x.wd.split('-')[1]}日目`,`W${x.wd.split('-')[0]}·D${x.wd.split('-')[1]}`)}</span> `:`${i+1}. `}${T(...x.t)}</button>`).join('')}</div>${KLX===KL2?kl2Credit(ls):''}`;
   const ktabs=`<div style="display:flex;overflow-x:auto;background:#fff;border-radius:16px;box-shadow:0 3px 10px rgba(20,34,61,.05)">${ls.K.map((x,i)=>`<button data-kk="${i}" aria-label="${x.k}" style="flex:0 0 auto;min-width:56px;min-height:56px;border:none;background:transparent;border-bottom:3px solid ${i===S.kk?'#E8463A':'transparent'};font-size:28px;font-weight:${i===S.kk?800:500};color:${i===S.kk?'#14223D':'#A3ABBA'}">${x.k}</button>`).join('')}</div>`;
   const head=`<div style="background:${c};border-radius:22px;padding:18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;color:#fff">
 <button data-sp="${K.W[0].r}" style="border:none;background:rgba(255,255,255,.12);border-radius:18px;width:120px;padding:8px 0;display:flex;flex-direction:column;align-items:center;color:#fff"><span style="font-size:76px;line-height:1.1;font-weight:500">${K.k}</span>${K.st?`<span style="font-size:13px;opacity:.9">${K.st} ${T('ချက်','画','strokes')}</span>`:''}</button>
@@ -9883,12 +9883,13 @@ function renderJlpt(){
     if(L===3){const extra=IGM3.flatMap(c=>c.w).filter(w=>{if(have.has(w.r))return false;have.add(w.r);return true});ws=ws.concat(extra);
       const cur=S.jch||'';if(cur){const c=IGM3.find(c=>c.t===cur);if(c)ws=c.w}
       chHTML=`<div style="display:flex;flex-direction:column;gap:6px"><span class="mm" style="font-size:13px;font-weight:700;color:#1F3A68">📚 ${T('Chapter အလိုက်','チャプター別','By chapter')}</span><div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">${[''].concat(IGM3.map(c=>c.t)).map(t=>{const on=cur===t;return `<button data-jch="${t}" style="flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:19px;border:1.5px solid ${on?c:'#D5DCE8'};background:${on?c:'#fff'};color:${on?'#fff':'#1F3A68'};font-size:13.5px;font-weight:700;white-space:nowrap">${t||T('အားလုံး','すべて','All')}</button>`}).join('')}</div></div>`}
-    if(L===2&&typeof ISKG==='function'&&ISKG()&&S.bk!=='n2w'&&typeof t25Body==='function'){body=t25Body(c)}else if(L===3&&S.w3v!==1){body=w3vBar(c)+((typeof ISKG==='function'&&ISKG())?'':myWordsPanel(3))+n3k2Body(c,lim,lockCard)}else if(L===5&&typeof v5Body==='function'&&typeof ISKG==='function'&&ISKG()){body=v5Body(c,lockCard)}else if(L===5){body=w5vBar(c)+(S.w5v===2&&TG(5)?tgBody(5,c,lockCard):pdfN5()+myWordsPanel(5)+n5Body(c,lim,lockCard))}else
+    if(L===2&&typeof ISKG==='function'&&ISKG()&&S.bk!=='n2w'&&!(lvOn()&&lvB(2))&&typeof t25Body==='function'){body=t25Body(c)}else if(L===3&&S.w3v!==1){body=w3vBar(c)+((typeof ISKG==='function'&&ISKG())?'':myWordsPanel(3))+n3k2Body(c,lim,lockCard)}else if(L===5&&typeof v5Body==='function'&&typeof ISKG==='function'&&ISKG()){body=v5Body(c,lockCard)}else if(L===5){body=w5vBar(c)+(S.w5v===2&&TG(5)?tgBody(5,c,lockCard):pdfN5()+myWordsPanel(5)+n5Body(c,lim,lockCard))}else
     body=(L===3?w3vBar(c):'')+((typeof ISKG==='function'&&ISKG())?'':myWordsPanel(L))+chHTML+`<div class="mm" style="font-size:13px;color:#4A5468;text-align:center">${T(`N${L} စကားလုံး ${ws.length} လုံး · နှိပ်ရင် အသံထွက်ပါတယ်`,`N${L} 語彙 ${ws.length}語 · タップで発音`,`N${L} · ${ws.length} words · tap to hear`)}</div>`+lim(ws).map(w=>{const say=w.kata?w.k:w.r,top=w.kata?w.k:(w.k||w.r),sub=w.kata?'カタカナ':(w.k&&S.furi?w.r:'');
       return `<button class="wc" data-sp="${say}" style="content-visibility:auto;contain-intrinsic-size:auto 64px;width:100%;border:none;background:#fff;border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;text-align:left;box-shadow:0 3px 10px rgba(20,34,61,.05);min-height:56px;${S.kSay===say?'outline:2px solid #E8463A;':''}"><span style="display:flex;flex-direction:column"><span style="font-size:20px;font-weight:800;line-height:1.3">${top}</span>${sub?`<span style="font-size:12px;color:#6B7486">${sub}</span>`:''}</span><span style="display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);padding-left:10px"><span class="mm" style="font-size:14px;font-weight:600;color:#1F3A68">${w.m}</span>${w.en?`<span class="wce" style="font-size:13px;color:#4A5468">${w.en}</span>`:''}</span></button>`}).join('')+lockCard(ws.length-FREE.kotoba,'လုံး');
-    if(L===4&&typeof v5Body==='function'&&typeof N4L!=='undefined'&&typeof ISKG==='function'&&ISKG()){body=v5Body(c,lockCard)}else if(L===1&&typeof spmBody==='function'&&typeof ISKG==='function'&&ISKG()){body=spmBody(c)}else if(L!==5&&TG(L)&&!(L===2&&typeof ISKG==='function'&&ISKG())){body=tgBar(L,c)+(tgOn(L)?tgBody(L,c,lockCard):body)}
+    const old=body;if(L===4&&typeof v5Body==='function'&&typeof N4L!=='undefined'&&typeof ISKG==='function'&&ISKG()){body=v5Body(c,lockCard)}else if(L===1&&typeof spmBody==='function'&&typeof ISKG==='function'&&ISKG()){body=spmBody(c)}else if(L!==5&&TG(L)&&!(L===2&&typeof ISKG==='function'&&ISKG())){body=tgBar(L,c)+(tgOn(L)?tgBody(L,c,lockCard):body)}
+    if(lvOn())body=lvWord(L,c,body,old,lockCard);
   }else if(tab==='kanji'&&(L===5||L===4||L===2||L===1||(L===3&&S.k3v!==1))){
-    body=(L===1&&typeof akmBody==='function'&&typeof ISKG==='function'&&ISKG())?akmBar(c)+(S.akmBk?akmBody(c):kanjiLessons(c)):(L===3?k3vBar(c):'')+kmBar(L,c)+(L===2&&kmOn(2)&&typeof k2Body==='function'&&typeof ISKG==='function'&&ISKG()?k2Body(c):kanjiLessons(c));
+    body=(L===1&&typeof akmBody==='function'&&typeof ISKG==='function'&&ISKG())?(lvOn()?'':akmBar(c))+(S.akmBk?akmBody(c):kanjiLessons(c)):(L===3?k3vBar(c):'')+(lvOn()?'':kmBar(L,c))+(L===2&&kmOn(2)&&typeof k2Body==='function'&&typeof ISKG==='function'&&ISKG()?k2Body(c):kanjiLessons(c));
   }else if(tab==='kanji'){
     body=(L===3?k3vBar(c):'')+`<div class="mm" style="font-size:13px;color:#4A5468;text-align:center">${T(`N${L} Kanji ${JKD[L].length} လုံး · နှိပ်ရင် ဥပမာ အသံထွက်ပါတယ်`,`N${L} 漢字 ${JKD[L].length}字 · タップで例を発音`,`N${L} · ${JKD[L].length} kanji · tap for example`)}</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">`+lim(JKD[L]).map(k=>`<button onclick="kdOpenK('${k.k}')" style="content-visibility:auto;contain-intrinsic-size:auto 200px;border:2px solid ${S.kSay===k.exr?'#E8463A':'transparent'};background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 3px 10px rgba(20,34,61,.06);text-align:center">
 <span style="font-size:46px;font-weight:700;line-height:1.1;color:${c}">${k.k}</span>
@@ -9915,7 +9916,7 @@ function renderJlpt(){
 <div style="background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 10px;flex-shrink:0">${[5,4,3,2,1].map(l=>`<button data-jl="${l}" style="flex:1;min-height:40px;border-radius:20px;border:1.5px solid ${l===L?LVC[l]:'#D5DCE8'};background:${l===L?LVC[l]:'#fff'};color:${l===L?'#fff':LVC[l]};font-weight:800;font-size:14px">N${l}</button>`).join('')}</div>
 <div style="background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:0 6px;flex-shrink:0">${JTABS.filter(([k])=>!jHid(L,k)).map(([k,jp,en])=>`<button data-jt="${k}" style="flex:1 0 auto;min-height:52px;padding:0 10px;border:none;background:transparent;border-bottom:3px solid ${tab===k?c:'transparent'};display:flex;flex-direction:column;align-items:center;justify-content:center;color:${tab===k?c:'#6B7486'}"><b style="font-size:15px">${L===5&&k==='grammar'?'みんな':jp}</b><span style="font-size:11px">${L===5&&k==='grammar'?'Textbook':en}</span></button>`).join('')}</div>
 <main id="jm">${body}</main>`;
-  if(tab==='kanji'&&(L===5||L===4||L===2||L===1||(L===3&&S.k3v!==1))){fixStrokes();try{const ch=document.querySelector(`[data-kl="${S.kl}"]`);if(ch&&ch.parentNode){const p=ch.parentNode;p.scrollLeft=ch.offsetLeft-(p.clientWidth-ch.offsetWidth)/2}const K=(KLA()[S.kl]||KLA()[0]).K[S.kk];if(K)jpMark(L,'kanji',K.k)}catch(e){}}
+  if(tab==='kanji'&&(L===5||L===4||L===2||L===1||(L===3&&S.k3v!==1))){fixStrokes();try{const ch=document.querySelector(`[data-kl="${S.kl}"]`);if(ch&&ch.parentNode){const p=ch.parentNode;p.scrollLeft=ch.offsetLeft-(p.clientWidth-ch.offsetWidth)/2}const K=(KLA()[S.kl]||KLA()[0]).K[S.kk];if(K&&!(lvOn()&&!lvIsOpen('data-kl',S.kl||0)))jpMark(L,'kanji',K.k)}catch(e){}}
 }
 /* ---------- 名前 · Myanmar names in Katakana ---------- */
 const NAME_RAW=`ကို|コ
@@ -11026,7 +11027,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.651',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.652',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -21026,7 +21027,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=651').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=652').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -21040,7 +21041,7 @@ const K2C=['#D6336C','#2F6FED','#0E9F9A','#E8863A','#7C5CE0','#1098AD','#C2255C'
 function k2Col(c){return K2C[(c-1)%K2C.length]}
 function k2Body(c){k2Load();const D=K2.d;
  if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
- if(S.k2u!=null&&D.L[S.k2u]&&D.L[S.k2u].K)return k2Unit(S.k2u);if(S.k2u!=null&&D.L[S.k2u]&&D.L[S.k2u].r)return k2Rev(S.k2u);
+ if(S.k2u!=null&&D.L[S.k2u]&&D.L[S.k2u].K)return k2Unit(S.k2u);if(S.k2u!=null&&D.L[S.k2u]&&D.L[S.k2u].r)return k2Rev(S.k2u);if(lvOn())return lvK2();
  const DN=k2Done(),A=D.L.filter(x=>x.K),nk=A.reduce((a,x)=>a+x.K.filter(k=>k.s).length,0),nw=A.reduce((a,x)=>a+x.K.reduce((b,k)=>b+k.w.length,0),0),ld=A.filter(x=>DN.has(x.p)).length,pc=A.length?Math.round(ld*100/A.length):0,last=k2LS('myaing.k2last',null);
  let h=`<section style="position:relative;overflow:hidden;border-radius:24px;padding:16px;color:#fff;background:radial-gradient(130% 120% at 100% 0%,#FF8FA3 0%,#D6336C 45%,#3A0A1C 100%);box-shadow:0 16px 30px -18px #3A0A1C">
 <div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:96px;flex:none;border-radius:8px;background:#fff;color:#D6336C;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;box-shadow:0 8px 18px -8px #000"><span style="font-size:30px;line-height:1">漢</span><span style="font-size:15px">N2</span></div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:800;opacity:.85">Kanji for high-intermediate level</div><div style="font-size:25px;font-weight:900;line-height:1.15">漢字マスター N2</div><div class="mm" style="font-size:13px;opacity:.92;line-height:1.7">${T(`ခန်းဂျီး ${MMD(nk)} လုံး · ဝေါဟာရ ${MMD(nw)} · မြန်မာဘာသာပြန်`,`漢字${nk}字・語彙${nw}・ミャンマー語訳`,`${nk} kanji · ${nw} words · Myanmar`)}</div></div><span style="flex:none;line-height:0">${owl(pc>=100?'trophy':'read',54)}</span></div>
@@ -21090,8 +21091,8 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=651').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
-function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y;if(M25.i!=null)m25Hi(0)}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=652').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0,a0=document.getElementById('t25a'),pl=a0&&!a0.paused;render();const n=document.getElementById('jm'),a1=document.getElementById('t25a');if(pl&&a1&&a1!==a0&&a1.src===a0.src){a1.replaceWith(a0);a0.play().catch(()=>{})}if(n)n.scrollTop=y;if(M25.i!=null)m25Hi(0)}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
 function t25Go(i){S.t25=i;try{localStorage.setItem('myaing.t25last',JSON.stringify(i))}catch(e){}t25Re();try{const m=document.getElementById('jm');if(m)m.scrollTop=0}catch(e){}}
@@ -21107,7 +21108,7 @@ function t25Page(q,col,lbl){const D=T25.d,src=t25Img(q),rg=D.rg[String(q)],hd=!!
  return h}
 function t25Body(c){t25Load();const D=T25.d,TD=TG(2);
  if(!D||!TD)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
- if(S.t25!=null&&(S.t25==='fr'||S.t25==='ix'||D.S[S.t25]))return t25Sec(S.t25);
+ if(S.t25!=null&&(S.t25==='fr'||S.t25==='ix'||D.S[S.t25]))return t25Sec(S.t25);if(lvOn())return lvT25();
  const DN=t25Done(),pc=Math.round(DN.size*100/D.S.length);let last=null;try{last=JSON.parse(localStorage.getItem('myaing.t25last')||'null')}catch(e){}
  let h=`<section style="position:relative;overflow:hidden;border-radius:24px;padding:16px;color:#fff;background:radial-gradient(130% 120% at 100% 0%,#FF7FB0 0%,#E4007F 45%,#3A0021 100%);box-shadow:0 16px 30px -18px #3A0021">
 <div style="font-size:12px;font-weight:800;opacity:.85">はじめての日本語能力試験</div><div style="font-size:26px;font-weight:900;line-height:1.15">N2単語 2500</div><div class="mm" style="font-size:13px;opacity:.92;line-height:1.7">${T(`စာအုပ် စာမျက်နှာ + မြန်မာ အဓိပ္ပာယ် · ခေါင်းစကားလုံး ${MMD(TD.w.length)} · ၁၂ ခန်း`,`本のページ＋ミャンマー語訳・見出し語${TD.w.length}・12章`,`Book pages + Myanmar · ${TD.w.length} headwords · 12 chapters`)}</div>
@@ -21150,7 +21151,7 @@ function aclLists(m){const seen=new Set();m.querySelectorAll(ACA.map(a=>`button[
   box.dataset.ak=k;box.dataset.aa=a;const w=document.createElement('div');w.className='accb';w.dataset.ak=k;w.style.cssText='grid-column:1/-1;flex-direction:column;gap:12px;margin:2px 0 10px;min-width:0;display:'+(on?'flex':'none');
   sib.forEach(s=>w.appendChild(s));act.after(w);bs.forEach(b=>aclMark(b,on&&b===act));act.dataset.act='1';if(!on)act.classList.add('acoff');if(ACL.tap&&ACL.tap.k===k&&on){aclScroll(act);ACL.tap=null}})}
 /* B */
-function acW(o,d){ACL.swap[d.k]=d;return function(){const u=d.get();if(u==null||u===''||(d.page&&d.page(u)))return o.apply(this,arguments);const unit=o.apply(this,arguments);let list;if(d.list)list=d.list.apply(this,arguments);else{const back=d.clear();try{list=o.apply(this,arguments)}finally{back()}}
+function acW(o,d){ACL.swap[d.k]=d;return function(){const u=d.get();if(u==null||u===''||(d.page&&d.page(u)))return o.apply(this,arguments);const unit=o.apply(this,arguments);let list;if(d.list)list=d.list.apply(this,arguments);else{const back=d.clear();ACL.cur=[d.k,u];try{list=o.apply(this,arguments)}finally{ACL.cur=null;back()}}
  return list===unit?unit:list+`<div class="accu" data-au="${d.k}">${unit}</div>`}}
 function aclUnits(m){const u=m.querySelector('.accu');m.querySelectorAll('button').forEach(b=>{if(b.dataset.sw||u&&u.contains(b))return;for(const k in ACL.swap){if(ACL.swap[k].is(b)&&!b.closest('section')){aclMark(b,false);b.dataset.sw=k;return}}});
  if(!u){for(const k in ACL.last){const l=ACL.last[k];delete ACL.last[k];if(!ACL.quiet){const b=[...m.querySelectorAll(`[data-sw="${k}"]`)].find(b=>ACL.swap[k].is(b,l));if(b)aclScroll(b)}}return}
@@ -22025,3 +22026,108 @@ function hmStudy(){const l=hmLast(),n=hmLv(),N=x=>T(...x);
 function hmPc(v){let p=0;try{p=jpLevelPct(v);if(p&&typeof p==='object')p=p.p||p.pct||0}catch(e){}return p>0?`<small>${Math.round(p)}%</small>`:''}
 /* the first page is drawn before this part of the file has run: only now may Home use it */
 var HMOK=1;setTimeout(()=>{try{if(S.view==='main'&&S.tab==='home'&&ISKG())render()}catch(e){}},0);
+
+/* v652 語彙 / 漢字 pages (Dev app only): the same frame at N5–N1 — card (book, progress, continue), book switch, part buttons, one lesson list. The lessons themselves are the old ones and still open under their title. Undo: make lvOn() return false. */
+function lvOn(){return !!window.LVOK&&S.view==='jlpt'&&!S.bk&&(S.jtab==='kotoba'||S.jtab==='kanji')&&ISKG()}
+function lvB(L){if((L===5||L===4)&&+S.v5l||L===2&&S.t25!=null||L===1&&S.spmu!=null)return 0;const o=S.lvb||lsJ('myaing.lvb',{});return o&&o[L]?1:0}
+function lvTop0(){const m=document.getElementById('jm');if(m)m.scrollTop=0;window.scrollTo(0,0)}
+function lvStop(){try{stopLines()}catch(e){}try{v5Stop()}catch(e){}try{spmCdStop()}catch(e){}try{if(M25.a)M25.a.pause()}catch(e){}}
+function lvShut(){lvStop();S.v5l=0;S.t25=S.spmu=S.akmu=S.k2u=null;ACL.open={};ACL.last={}}
+function lvBook(L,i){lvShut();const o={...lsJ('myaing.lvb',{})};o[L]=i;S.lvb=o;lsS('myaing.lvb',o);S.tgc=S.tgs=0;render();lvTop0()}
+/* part buttons: k = list name; the part of an open lesson wins */
+function lvPart(k,n,open,last){const P=S.lvp||(S.lvp={});if(open>=0)P[k]=open;else if(P[k]==null)P[k]=last>=0?last:0;return Math.min(P[k],n-1)}
+/* the open lesson of a list that is being drawn without it (see acW) */
+function lvCur(k){return ACL.cur&&ACL.cur[0]===k?ACL.cur[1]:null}
+function lvGoP(k,i){lvShut();(S.lvp||(S.lvp={}))[k]=i;aclKeep(()=>{})}
+function lvKP(kl){lvStop();ACL.open={};S.kl=kl;S.kk=0;S.ksn=null;S.kSay='';aclKeep(()=>{})}
+function lvTP(i){lvStop();ACL.open={};S.tgc=i;S.tgs=0;S.kSay='';aclKeep(()=>{})}
+/* open a lesson of the lists that always hold one (漢字, Tango) */
+function lvOpenA(a,v){const k=[a,1,S.jl,S.bk||''].join('|');ACL.open[k]=String(v);ACL.tap={k};render()}
+function lvKGo(kl,kk){lvStop();S.kl=kl;S.kk=kk;S.ksn=null;S.kSay='';lvOpenA('data-kl',kl)}
+function lvTGo(c,s){lvStop();S.tgc=c;S.tgs=s;S.kSay='';lvOpenA('data-tgs',s)}
+function lvIsOpen(a,v){return ACL.go||ACL.open[[a,1,S.jl,''].join('|')]===String(v)}
+const LVCD='<svg width="15" height="15" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5v11l9-5.5z" fill="currentColor"/></svg>';
+function lvHead(o){const L=S.jl,c=LVC[L],kj=S.jtab==='kanji',p=o.pct;
+ return `<section class="lvh" style="background:${c}"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><span style="font-size:13px;font-weight:800">N${L} ${kj?'漢字':'語彙'}</span><b style="display:block;font-size:21px;font-weight:900;line-height:1.35">${o.t}</b><span class="mm" style="display:block;font-size:13.5px;line-height:1.8">${o.sub}</span></div><span style="flex:none;line-height:0">${dkImg(p>=100?'trophy':kj?'brush':'read',72)}</span></div>
+${p==null?'':`<div style="display:flex;align-items:center;gap:10px"><span role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" style="flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden"><i style="display:block;height:100%;width:${p}%;background:#FFD166;border-radius:4px"></i></span><b style="font-size:14px">${p}%</b></div>`}
+${o.go||o.b2?`<div class="lvb2">${o.go?`<button class="mm" onclick="${o.go}" style="background:#FFD166;color:#14223D;flex:3 1 0">${T(...(o.st?['ဆက်လေ့လာမယ်','続きから','Continue']:['စလေ့လာမယ်','はじめる','Start']))}</button>`:''}${o.b2?`<button class="mm" onclick="${o.b2[1]}" style="background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);flex:2 1 0">${o.b2[0]}</button>`:''}</div>`:''}</section>`
+ +(o.bks?`<div class="lvs">${o.bks.map(b=>`<button aria-pressed="${!!b[1]}" onclick="${b[2]}" style="${b[1]?`background:#fff;color:${c}`:''}">${b[0]}</button>`).join('')}</div>`:'')
+ +(o.parts&&o.parts.length>1?`<div class="lvc">${o.parts.map(b=>`<button aria-pressed="${!!b[1]}" onclick="${b[2]}" style="${b[1]?`background:${c};border-color:${c};color:#fff`:''}">${b[0]}</button>`).join('')}</div>`:'')
+ +(o.cap?`<div class="mm lvk"><b>${o.cap[0]}</b> ${o.cap[1]||''}</div>`:'')}
+/* r: a = attribute of the button, n = number, ja, mm, p = text at the right, full, on = started, cd = data-lvp value, lock */
+function lvRow(r){const c=LVC[S.jl];return `<button class="lvr" ${r.a}><span class="lvn" style="${r.full?`background:${c};color:#fff`:`background:${c}1F;color:${c}`}">${r.n}</span><span style="flex:1;min-width:0"><b style="display:block;${r.kj?'font-size:20px;letter-spacing:2px':'font-size:16.5px'};font-weight:800;line-height:1.45;color:#14223D">${r.ja}</b>${r.mm?`<span class="mm" style="display:block;font-size:13.5px;line-height:1.75;color:#4A5468">${r.mm}</span>`:''}</span>${r.lock?'<span aria-label="Pro">👑</span>':`<span class="lvq" style="color:${r.on||r.full?c:'#5A6478'}">${r.p||''}</span>`}${r.cd&&!r.lock?`<span class="lvp" data-lvp="${r.cd}" title="${T('အသံဖွင့်','再生','Play')}" style="background:${c}">${LVCD}</span>`:''}<span class="lvg" aria-hidden="true">›</span></button>`}
+function lvList(a){return `<div class="lvl">${a.join('')}</div>`}
+const lvN=(n)=>T(`${MMD(n)} လုံး`,`${n}語`,`${n} words`),lvD=(k,n)=>k>=n&&n?'✓ '+n:k+'/'+n,lvPc=(k,n)=>n?Math.min(100,k>0?Math.max(1,Math.floor(k*100/n)):0):0;
+const LVBK=()=>T('စာအုပ် ဖတ်မယ်','本を読む','Read the book');
+function lvBooks(L){const b=lvB(L),t=TG(L),N=t?t.w.length:0,X={5:['みんなの日本語','Tango · '+N],4:['みんなの日本語','Tango · '+N],3:['Tango · '+N,T('အမျိုးအစား စာရင်း','分類別リスト','By category')],2:['N2単語 2500','N2 ことば'],1:['Speed Master 2800','Tango · '+N]}[L];return X.map((x,i)=>[x,i===b,`lvBook(${L},${i})`])}
+/* 語彙 N5/N4: みんなの日本語 */
+function lvV5(c){const L=S.jl,A=vL(),d=v5Done(),dn=x=>Math.min((d[x.n]||[]).length,x.w.length),tot=A.reduce((a,x)=>a+x.w.length,0),kn=A.reduce((a,x)=>a+dn(x),0);let last=0;try{last=+localStorage.getItem(vLast())||0}catch(e){}
+ const at=n=>A.findIndex(x=>x.n===n),li=at(last),P=Math.ceil(A.length/5),p=lvPart('v'+L,P,Math.floor(at(+S.v5l)/5),Math.floor(li/5)),go=li>=0?last:A[0].n;
+ return lvHead({t:'みんなの日本語 '+(L===4?'II':'I'),sub:T(`${MMD(tot)} လုံး · ${MMD(A.length)} ခန်း`,`${tot}語 · 全${A.length}課`,`${tot} words · ${A.length} lessons`),pct:lvPc(kn,tot),st:li>=0,go:`lvStop();S.v5l=${go};ACL.last={};render()`,b2:['CD '+T('ဖွင့်မယ်','を聞く','Play'),`lvPlay('v5:${go}')`],bks:lvBooks(L),
+  parts:Array.from({length:P},(_,i)=>{const s=A.slice(i*5,i*5+5);return [`${s[0].n}–${s[s.length-1].n}課`,i===p,`lvGoP('v${L}',${i})`]})})
+ +lvList(A.slice(p*5,p*5+5).map(x=>{const k=dn(x),n=x.w.length;return lvRow({a:`data-v5l="${x.n}"`,n:x.n,ja:`第${x.n}課`,mm:v5Title(x.n)+' · '+lvN(n),p:lvD(k,n),on:k,full:k>=n,cd:'v5:'+x.n,lock:!PRO_OK&&x.n>A[0].n})}))}
+/* Tango: chapters → sections; rest = the cards of the chosen section */
+function lvTg(L,D,ci,si,done,rest){const C=D.ch,ch=C[ci],inR=(a,b)=>D.w.reduce((n,w)=>n+(w[0]>=a&&w[0]<=b&&done[w[0]]?1:0),0),all=D.w.length,kn=inR(0,1e9),en=LC()==='en';
+ let l=lsJ('myaing.lvt'+L,null);if(lvIsOpen('data-tgs',si)){l=[ci,si];lsS('myaing.lvt'+L,l)}if(!Array.isArray(l)||!C[l[0]]||!C[l[0]][3][l[1]])l=null;
+ return lvHead({t:`N${L} 単語 Tango`,sub:T(`${MMD(all)} လုံး · Chapter ${MMD(C.length)} ခု`,`${all}語 · 全${C.length}章`,`${all} words · ${C.length} chapters`),pct:lvPc(kn,all),st:!!l,go:`lvTGo(${l?l[0]+','+l[1]:'0,0'})`,bks:lvBooks(L),parts:C.map((x,i)=>['Chapter '+(i+1),i===ci,`lvTP(${i})`]),cap:[esc(ch[0]),esc(en?ch[2]:LC()==='ja'?'':ch[1])]})
+ +lvList(ch[3].map((x,i)=>{const n=x[3]-x[2]+1,k=inR(x[2],x[3]);return lvRow({a:`data-tgs="${i}"`,n:i+1,ja:esc(x[0]),mm:LC()==='my'?esc(x[1]):'',p:lvD(k,n),on:k,full:k>=n,lock:!PRO_OK&&ci>0})}))+rest}
+/* 語彙 N2: N2単語2500 */
+function lvT25(){const D=T25.d,TD=TG(2),DN=t25Done(),C=TD.ch,last=lsJ('myaing.t25last',null),ok=typeof last==='number'&&D.S[last],p=lvPart('t25',C.length,D.S[lvCur('t25')]?D.S[lvCur('t25')].c:-1,ok?D.S[last].c:-1),ch=C[p],go=ok?last:0;
+ const B=(t,k)=>`<button class="mm" onclick="t25Go('${k}')" style="min-height:48px;border:1px solid #D5DCE8;border-radius:16px;background:#fff;font-family:inherit;font-weight:800;font-size:14px;color:#14223D">${t}</button>`;
+ return lvHead({t:'N2単語 2500',sub:T(`ခေါင်းစကားလုံး ${MMD(TD.w.length)} · ${MMD(C.length)} ခန်း`,`見出し語${TD.w.length} · 全${C.length}章`,`${TD.w.length} headwords · ${C.length} chapters`),pct:lvPc(DN.size,D.S.length),st:ok,go:`t25Go(${go})`,b2:[T('CD ဖွင့်မယ်','CDを聞く','Play CD'),`lvPlay('t25:${go}')`],bks:lvBooks(2),parts:C.map((x,i)=>['Chapter '+(i+1),i===p,`lvGoP('t25',${i})`]),cap:[esc(ch[0]),LC()==='my'?esc(ch[1]):'']})
+ +lvList(D.S.map((s,i)=>{if(s.c!==p)return '';const x=ch[3][s.s],n=x[3]-x[2]+1,dn=DN.has(i);return lvRow({a:`onclick="t25Go(${i})"`,n:s.s+1,ja:esc(x[0]),mm:(LC()==='my'?esc(x[1])+' · ':'')+'p.'+esc(String(D.lb[String(s.q[0])])),p:dn?'✓ '+n:lvN(n),full:dn,cd:'t25:'+i})}))
+ +B('📖 '+T('မျက်နှာဖုံး · မာတိကာ','表紙・目次','Cover · contents'),'fr')+B('🔤 '+T('စကားလုံး အညွှန်း','50音順 単語索引','Word index'),'ix')
+ +`<div class="mm" style="text-align:center;font-size:11px;color:#6B7486;padding:10px 4px 80px;line-height:1.7">提供：${esc(D.cr)}</div>`}
+/* 語彙 N1: Speed Master 2800 */
+function lvSpm(){const D=SPM.d,K=spmKnown(),dn=new Set(spmLS('myaing.spmd',[])),UU=D.U.filter(u=>u.k==='u'),ud=UU.filter(u=>dn.has(spmKey(u))).length,last=spmLS('myaing.spmlast',null),ok=last!=null&&!!D.U[last];
+ const G=[];D.U.forEach((u,i)=>{if(!G.length||u.k==='h'||u.k==='i')G.push({t:u.k==='h'?'PART '+u.pt:u.k==='i'?'さくいん':'はじめに',u:[],h:u.k==='h'?u:null});G[G.length-1].u.push(i)});
+ const at=i=>i==null?-1:G.findIndex(g=>g.u.includes(i)),p1=G.findIndex(g=>g.h),p=lvPart('spm',G.length,at(lvCur('spm')),ok?at(last):p1),g=G[p],go=ok?last:g.u.find(i=>D.U[i].k==='u')||0,u0=D.U[go];
+ return lvHead({t:'Speed Master 2800',sub:T(`N1 စကားလုံး ${MMD(2800)} · Unit ${MMD(UU.length)} ခု`,`N1単語2800 · 全${UU.length}ユニット`,`2,800 N1 words · ${UU.length} units`),pct:lvPc(ud,UU.length),st:ok,go:`spmGo(${go})`,b2:[LVBK(),`spmView(${u0.p[0]})`],bks:lvBooks(1),parts:G.map((x,i)=>[x.t,i===p,`lvGoP('spm',${i})`])})
+ +lvList(g.u.map(i=>{const u=D.U[i],k=spmKey(u),W=u.k==='u'&&D.W[k],n=W?W.w.length:0,kn=W?W.w.filter(w=>K.has(k+':'+w[0])).length:0,dd=u.k==='u'&&dn.has(k);return lvRow({a:`onclick="spmGo(${i})"`,n:u.k==='u'?u.n:u.k==='h'?'P'+u.pt:u.k==='i'?'索':'目',ja:esc(u.t.replace(/^PART \d /,'')),mm:T(esc(u.my||''),esc(u.r||''),esc(u.en||'')),p:dd?'✓'+(n?' '+n:''):n?kn+'/'+n:'p.'+u.p[0],on:kn,full:dd,cd:u.k==='u'&&SMCD[k]?'spm:'+i:''})}))
+ +`<div style="text-align:center;font-size:11px;color:#6B7486;padding:10px 4px 80px">提供：${esc(D.cr)}</div>`}
+/* which 語彙 book is on the page; old = the list this page showed before */
+function lvWord(L,c,body,old,lockCard){const b=lvB(L);if(L===3?!b:b&&L!==2)return tgBody(L,c,lockCard);if(!b)return body;
+ return lvHead({t:L===2?'N2 ことば':T('အမျိုးအစား စာရင်း','分類別リスト','By category'),sub:T('နှိပ်ရင် အသံထွက်ပါတယ်','タップで発音','Tap to hear'),pct:null,bks:lvBooks(L)})+old}
+/* 漢字: books */
+function lvKBooks(L){const km=L===1?!!S.akmBk:kmOn(L),A={5:KL5,4:KL4,3:KL3,2:KL2,1:KL1}[L],na=A.reduce((n,x)=>n+x.K.length,0),t={5:'チャレンジ',4:'チャレンジ',3:'Speed Master',2:'総まとめ',1:T('သင်ခန်းစာ','レッスン','Lessons')}[L],nk=L===1?0:KMB(L).reduce((n,x)=>n+x.K.length,0);
+ const f=v=>L===1?`lvShut();akmSw(${!v})`:`lvShut();kmSet(${L},'${v?'km':''}')`;return [[t+' · '+na,!km,f(0)],['漢字マスター'+(nk?' · '+nk:' N1'),km,f(1)]]}
+function lvKl(KLX){const L=S.jl,kl=Math.min(S.kl||0,KLX.length-1),tot=KLX.reduce((n,x)=>n+x.K.length,0),got=new Set(JPROG[L+'|kanji']||[]),dn=x=>x.K.filter(k=>got.has(k.k)).length,kn=KLX.reduce((n,x)=>n+dn(x),0),km=!!KLX.km,key='myaing.lvk'+L+(km?'k':'');
+ const nc=new Set(KLX.map(x=>x.ch)).size,wk=!!KLX[0].wd&&L===2&&!km,byC=!wk&&KLX[0].ch!=null&&KLX.length/nc>=2,pk=(x,i)=>wk?+String(x.wd).split('-')[0]:byC?x.ch:Math.floor(i/5);
+ const G=[];KLX.forEach((x,i)=>{const q=pk(x,i);if(!G.length||G[G.length-1].q!==q)G.push({q,u:[]});G[G.length-1].u.push(i)});const p=G.findIndex(g=>g.u.includes(kl)),g=G[p];
+ let l=lsJ(key,null);if(lvIsOpen('data-kl',kl)){l=[kl,S.kk||0];lsS(key,l)}if(!Array.isArray(l)||!KLX[l[0]]||!KLX[l[0]].K[l[1]])l=null;
+ const x0=KLX[g.u[0]],cut=s=>String(s||'').replace(/\s*[①-⑥]$/,''),bt=km?'漢字マスター N'+L:{5:'にほんごチャレンジ N5',4:'にほんごチャレンジ N4',3:'漢字スピードマスター',2:'総まとめ N2 漢字',1:'N1 漢字'}[L],rd=km?null:{5:"sbOpen('nk5',null)",4:"sbOpen('nk4',null)",3:'n3dOpen(null,null)',2:"sbOpen('n2k',null)",1:"S.bkBack='jlpt';bkOpen('tkm')"}[L];
+ return lvHead({t:bt,sub:T(`ခန်းဂျီ ${MMD(tot)} လုံး · ${byC?`${MMD(nc)} ခန်း`:wk?`${MMD(KLX.length)} ရက်`:`${MMD(KLX.length)} ခန်း`}`,`漢字${tot}字 · ${byC?`全${nc}章`:wk?`${KLX.length}日分`:`全${KLX.length}課`}`,`${tot} kanji · ${byC?nc+' chapters':wk?KLX.length+' days':KLX.length+' lessons'}`),pct:lvPc(kn,tot),st:!!l,go:`lvKGo(${l?l[0]+','+l[1]:'0,0'})`,b2:rd?[LVBK(),rd]:null,bks:lvKBooks(L),
+  parts:G.map((x,i)=>[wk?`第${x.q}週`:byC?`${x.q}章`:x.u.length>1?`${x.u[0]+1}–${x.u[x.u.length-1]+1}`:`${x.u[0]+1}`,i===p,`lvKP(${x.u[0]})`]),cap:byC?[esc(km?x0.ct[1]:cut(x0.t[1])),LC()==='ja'?'':esc(km?x0.ct[LC()==='en'?2:0]:LC()==='en'?x0.t[2].replace(/\s*·\s*\d+$/,''):cut(x0.t[0]))]:null})
+ +lvList(g.u.map((i,j)=>{const x=KLX[i],k=dn(x),n=x.K.length;return lvRow({a:`data-kl="${i}"`,n:wk||byC?j+1:i+1,kj:1,ja:x.K.slice(0,5).map(k=>k.k).join(''),mm:T(...x.t),p:lvD(k,n),on:k,full:k>=n,lock:!PRO_OK&&i>=2})}))}
+/* 漢字マスター N2 (km2.json) and N1 (kmn1.json) */
+function lvK2(){const D=K2.d,DN=k2Done(),A=D.L.filter(x=>x.K),nk=KMB(2).reduce((n,x)=>n+x.K.length,0),ld=A.filter(x=>DN.has(x.p)).length,last=k2LS('myaing.k2last',null),ok=last!=null&&!!D.L[last]&&!!(D.L[last].K||D.L[last].r),cs=[...new Set(D.L.map(u=>u.c))],at=i=>i!=null&&D.L[i]?cs.indexOf(D.L[i].c):-1,p=lvPart('k2',cs.length,at(lvCur('k2')),ok?at(last):-1);let n=0;
+ return lvHead({t:'漢字マスター N2',sub:T(`ခန်းဂျီ ${MMD(nk)} လုံး · ${MMD(cs.length)} ခန်း`,`漢字${nk}字 · 全${cs.length}章`,`${nk} kanji · ${cs.length} chapters`),pct:lvPc(ld,A.length),st:ok,go:`k2Go(${ok?last:D.L.findIndex(x=>x.K)})`,bks:lvKBooks(2),parts:cs.map((q,i)=>[q+'章',i===p,`lvGoP('k2',${i})`]),cap:[esc((D.L.find(u=>u.c===cs[p])||{}).ct||''),'']})
+ +lvList(D.L.map((u,i)=>{if(u.c!==cs[p]||!(u.K||u.r))return '';const dn=DN.has(u.p);return lvRow({a:`onclick="k2Go(${i})"`,n:u.K?++n:'練',kj:!!u.K,ja:u.K?u.K.slice(0,5).map(k=>esc(k.k)).join(''):esc(u.t),mm:(u.K?esc(u.t)+' · ':'')+'p.'+(u.K?u.p:u.r[0]),p:dn?'✓':u.K?T(MMD(u.K.length)+' လုံး',u.K.length+'字',u.K.length+' kanji'):'',full:dn})}))
+ +`<div class="mm" style="text-align:center;font-size:11px;color:#6B7486;padding:10px 4px 80px;line-height:1.7">提供：${esc(D.cr)}</div>`}
+function lvAkm(){const D=AKM.d,DN=akmDone(),A=D.U.filter(u=>'laqm'.includes(u.k)),ld=A.filter(u=>DN.has(u.t)).length,last=akmLS('myaing.akmlast',null),ok=last!=null&&!!D.U[last],ss=[...new Set(D.U.map(u=>u.s||''))],at=i=>i!=null&&D.U[i]?ss.indexOf(D.U[i].s||''):-1,p=lvPart('akm',ss.length,at(lvCur('akm')),ok?at(last):ss.indexOf('必修編')),go=ok?last:D.U.findIndex(u=>u.k==='l');
+ return lvHead({t:'漢字マスター N1',sub:T('必修編 · 熟達編 · 難読編 · ၃၀ ခန်း','必修編・熟達編・難読編 · 全30章','Core · Advanced · Hard · 30 chapters'),pct:lvPc(ld,A.length),st:ok,go:`akmGo(${go})`,b2:[LVBK(),`akmView(${D.U[go].p[0]})`],bks:lvKBooks(1),parts:ss.map((s,i)=>[s||'はじめに',i===p,`lvGoP('akm',${i})`])})
+ +lvList(D.U.map((u,i)=>{if((u.s||'')!==ss[p])return '';const dn=DN.has(u.t),bp=akmBp(u.p[0]);return lvRow({a:`onclick="akmGo(${i})"`,n:u.k==='l'?parseInt(u.t)||'漢':{a:'試',q:'問',m:'試',n:'答',i:'索',x:'目'}[u.k]||'読',ja:esc(u.k==='l'?u.t.replace(/^\d+章\s*/,''):u.t),mm:(bp?'p.'+bp+' · ':'')+T(`${MMD(u.p.length)} မျက်နှာ`,`${u.p.length}ページ`,`${u.p.length} pages`),p:dn?'✓':'',full:dn})}))
+ +`<div style="text-align:center;font-size:11px;color:#6B7486;padding:10px 4px 80px">提供：${esc(D.cr)}</div>`}
+/* ▶ on a row or in the card: open that lesson and start its CD inside the same tap (phones only allow play() there) */
+function lvPlay(v){const [k,x]=v.split(':'),i=+x;ACL.inC=false;
+ if(k==='v5'){if(+S.v5l!==i){lvStop();S.v5l=i;S.v5m='cd';ACL.last={};render()}else if(v5Mode()!=='cd'){S.v5m='cd';v5Stop();aclKeep(()=>{})}v5CPlay()}
+ else if(k==='t25'){let a=document.getElementById('t25a');if(S.t25===i&&a&&!a.paused){a.pause();return}if(S.t25!==i){lvStop();ACL.last={};t25Go(i);a=document.getElementById('t25a')}if(a)a.play().catch(()=>{})}
+ else if(k==='spm'){if(S.spmu!==i){lvStop();ACL.last={};spmGo(i)}spmCd(i)}}
+window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-lvp]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();lvPlay(t.dataset.lvp)},true);
+(function(){const s=document.createElement('style');s.textContent=`.lvh{border-radius:22px;padding:14px 16px 16px;color:#fff;display:flex;flex-direction:column;gap:12px}
+.lvb2{display:flex;gap:8px}.lvb2 button{min-width:0;min-height:48px;border:none;border-radius:24px;font-family:inherit;font-size:15px;font-weight:800;line-height:1.6;padding:2px 8px}
+.lvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#E4E9F2;border-radius:16px;padding:4px}.lvs button{min-height:46px;min-width:0;border:none;border-radius:13px;background:none;color:#46516A;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.5;padding:4px 6px;overflow-wrap:anywhere}
+.lvc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}.lvc::-webkit-scrollbar{display:none}.lvc button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;border:1.5px solid #D5DCE8;background:#fff;color:#1F3A68;font-family:inherit;font-size:14px;font-weight:800;white-space:nowrap}
+.lvk{font-size:13.5px;line-height:1.7;color:#4A5468;padding:0 4px}.lvk b{color:#14223D;font-size:15px}
+#app #jm .lvl{display:flex!important;flex-direction:column!important;gap:0!important;background:#fff;border-radius:20px;overflow:visible!important;padding:0!important}
+#app #jm .lvl>button.lvr{display:flex!important;align-items:center;gap:10px;width:100%!important;min-height:70px!important;padding:9px 12px!important;border:none!important;border-bottom:1px solid #E9EDF4!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-family:inherit;text-align:left!important}
+#app #jm .lvl>button.lvr:first-child{border-radius:20px 20px 0 0!important}#app #jm .lvl>:last-child{border-bottom:none!important}
+#app #jm .lvl>button.lvr[aria-expanded="true"]{background:#EEF2F8!important}
+.lvn{flex:none;width:42px;height:42px;border-radius:13px;font-size:16px;font-weight:900;line-height:42px;text-align:center}.lvq{flex:none;font-size:13px;font-weight:800;white-space:nowrap}
+.lvp{flex:none;width:44px;height:44px;border-radius:22px;color:#fff;display:flex;align-items:center;justify-content:center}.lvg{flex:none;width:12px;text-align:center;font-size:20px;font-weight:800;line-height:1;color:#6B7486}
+#app #jm .lvl>button[aria-expanded="false"]+.accb{display:none!important}
+#app #jm .lvl>.accb,#app #jm .lvl>.accu{margin:0;padding:12px 8px;background:#F3F5F9;border-bottom:1px solid #E1E6EF}`;document.head.appendChild(s);
+ const r0=render;render=function(){const x=r0.apply(this,arguments);try{if(lvOn()){const o=document.querySelector('#jm .lvc [aria-pressed="true"]');if(o){const p=o.parentNode;p.scrollLeft=o.offsetLeft-p.offsetLeft-(p.clientWidth-o.offsetWidth)/2}}}catch(e){}return x}})();
+HMK.push('lvb');
+/* this part of the file has run: the new pages may be used now */
+var LVOK=1;setTimeout(()=>{try{if(lvOn())render()}catch(e){}},0);
