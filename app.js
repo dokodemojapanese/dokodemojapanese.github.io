@@ -1,4 +1,4 @@
-/*dkv:656*/
+/*dkv:657*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -1125,7 +1125,7 @@ function akmVPaint(){const o=document.getElementById('akmvov');if(!o)return;cons
 
 /* v1.0.476 日本語単語スピードマスター ADVANCED 2800 (Dev only, ISKG) → JLPT N1 語彙 tab. sm1.json={cr,cv,U,ck,W}; W['part-unit']={cd,w:[[n,word,reading,mm,en,[[jp{furi},mm,(1 phrase|2 note)]]]]}; sm1p1..6.json = clean page images */
 /* v654: two books on this code — N1 ADVANCED 2800 (sm1.json, CD) and N3 STANDARD 2400 (sm3.json; page images sm3p1..5.json in books2 = p.4–152; later pages and the CD come later: add them to ck / U[].p and to SMCD3). SPM.* always means the book of the level on the page. */
-const SPMI={1:{f:'sm1.json',pg:c=>'sm1p'+c+'.json',cd:'smcd'},3:{f:'sm3.json?v=655',pg:c=>BOOKB2+'sm3p'+c+'.json?v=654',get cd(){return BOOKB2+'sm3cd'}}},SPM={};Object.values(SPMI).forEach(x=>Object.assign(x,{d:null,l:false,img:{},il:{},fc:null,qz:null}));
+const SPMI={1:{f:'sm1.json',pg:c=>'sm1p'+c+'.json',cd:'smcd'},3:{f:'sm3.json?v=657',pg:c=>BOOKB2+'sm3p'+c+'.json?v=654',get cd(){return BOOKB2+'sm3cd'}}},SPM={};Object.values(SPMI).forEach(x=>Object.assign(x,{d:null,l:false,img:{},il:{},fc:null,qz:null}));
 function spmI(){return SPMI[S.jl===3?3:1]}
 ['d','l','img','il','fc','qz'].forEach(k=>Object.defineProperty(SPM,k,{get:()=>spmI()[k],set:v=>{spmI()[k]=v}}));
 /* the open unit, only if it belongs to the book on the page */
@@ -1156,7 +1156,16 @@ function spmRuby(s,hl){let t=s;if(hl&&S.jl===3)t=spmMark(t,hl);else if(hl){let h
  t=esc(t).replace(/([一-鿿々〆ヶ]+)\{([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\{[^}]*\}/g,'');
  return t.replace(/\u0001/g,'<b class="spmh">').replace(/\u0002/g,'</b>')}
 function spmPlain(s){return s.replace(/\{[^}]*\}/g,'').replace(/[〈〉★]/g,'')}
-function spmSay(t){try{speakJa(t,0.9)}catch(e){}}
+/* N3: a ▶ sentence with [start,end] plays its own piece of the CD; no CD (offline, error) → the device voice */
+const SPX={a:null,el:null,s:0,e:0,t:0};
+function spmExStop(){clearInterval(SPX.t);SPX.t=0;if(SPX.a)SPX.a.pause();if(SPX.el)SPX.el.classList.remove('pl');SPX.el=null}
+function spmEx(el,s,e){if(SPX.el===el){spmExStop();return}spmExStop();try{if(SPA.a&&!SPA.a.paused)SPA.a.pause()}catch(x){}try{speechSynthesis.cancel()}catch(x){}
+ let a=SPX.a;const src=spmI().cd+'1.mp3';if(!a||a.error||a.dkSrc!==src){a=SPX.a=new Audio();a.preload='auto';a.dkSrc=src;a.src=src}
+ SPX.el=el;SPX.s=s;SPX.e=e;el.classList.add('pl');
+ const mine=()=>SPX.el===el&&SPX.a===a,bad=()=>{if(!mine())return;spmExStop();spmSay(el.dataset.t)},
+ go=()=>{if(!mine())return;try{a.currentTime=s}catch(x){}a.playbackRate=SPA.r;const p=a.play();if(p&&p.catch)p.catch(x=>{if(x&&x.name!=='AbortError')bad()});clearInterval(SPX.t);SPX.t=setInterval(()=>{if(!el.isConnected||!mine()||a.ended||a.currentTime>=e)spmExStop()},40)};
+ a.onerror=bad;if(a.readyState>=1)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}
+function spmSay(t){spmExStop();try{speakJa(t,0.9)}catch(e){}}
 function spmBody(c){spmLoad();const D=SPM.d;
  if(!D)return `<div class="mm" style="text-align:center;padding:60px 10px;color:#6B7486">${owlLoad()}</div>`;
  if(spmOp()!=null&&D.U[S.spmu])return spmUnit(S.spmu);if(lvOn())return lvSpm();
@@ -1188,7 +1197,7 @@ ${W?`<div style="height:8px;border-radius:4px;background:rgba(255,255,255,.25);m
  else if(W){const K=spmKnown(),cdm={};(W.cd||[]).forEach(x=>cdm[x[0]]=x[1]);
   h+=W.w.map(w=>{const id=spmKey(u)+':'+w[0],kn=K.has(id);return `${cdm[w[0]]?`<div style="font-size:11.5px;font-weight:900;color:#8A93A6;padding:2px 4px">💿 ${cdm[w[0]]}</div>`:''}<div class="spmc${kn?' kn':''}" style="--c:${col}"><div style="display:flex;align-items:center;gap:10px"><span class="spmn">${w[0]}</span><span style="flex:1;min-width:0;font-size:27px;font-weight:900;line-height:1.3">${S.furi===false?esc(w[1]):`<ruby>${esc(w[1])}<rt class="spmr">${esc(w[2])}</rt></ruby>`}${w[7]?`<small class="spmx">${esc(w[7])}</small>`:''}</span><button onclick="spmSay('${spmSpk(w)}')" class="spms">🔊</button></div>
 <div class="mm" style="font-size:15px;font-weight:700;color:#1F3A68">${esc(w[3])}${w[4]?` <span style="font-size:12.5px;color:#8A93A6;font-weight:500">· ${esc(w[4])}</span>`:''}</div>${w[8]?`<div class="spmg"><b>${esc(w[8][0])}</b>${spmRuby(w[8].slice(1).trim())}</div>`:''}
-${w[5].map(e=>`<div class="spme${e[2]===2?' nt':''}" onclick="spmSay(this.dataset.t)" data-t="${esc(spmPlain(e[0]))}"><div class="spmj">${e[2]===1?'▷ ':e[2]===2?'':'▶ '}${spmRuby(e[0],w[1])}</div><div class="mm spmt">${esc(e[1])}</div></div>`).join('')}
+${w[5].map(e=>`<div class="spme${e[2]===2?' nt':''}" onclick="${e[4]?`spmEx(this,${e[3]},${e[4]})`:'spmSay(this.dataset.t)'}" data-t="${esc(spmPlain(e[0]))}">${e[4]?'<i class="spmcv">💿</i>':''}<div class="spmj">${e[2]===1?'▷ ':e[2]===2?'':'▶ '}${spmRuby(e[0],w[1])}</div><div class="mm spmt">${esc(e[1])}</div></div>`).join('')}
 <div style="display:flex;align-items:center">${w[6]?`<button onclick="spmView(${w[6]})" style="min-height:36px;border:none;border-radius:18px;background:#EEF2FA;color:#1F3A68;font-family:inherit;font-weight:800;font-size:12.5px;padding:0 12px">📖 p.${w[6]}</button>`:''}<button data-spk="${id}" onclick="spmKnow('${id}')" class="spmk${kn?' on':''}">${kn?'✓':'☐'} ${T('မှတ်မိပြီ','覚えた','Known')}</button></div></div>`}).join('')+(W.part?`<div class="mm" style="background:#FFF6E0;border-radius:14px;padding:10px 12px;font-size:12.5px;color:#8A5A00;line-height:1.7">📝 ${T('ဒီ Unit ရဲ့ ကျန်တဲ့ စကားလုံးတွေကို မကြာမီ ထည့်ပေးပါမယ်။ 📖 စာအုပ် မှာ ကြည့်လို့ရပါတယ်။','残りの単語は準備中です。','More words coming soon.')}</div>`:'')}
  if(u.k==='u')h+=`<button onclick="spmDone(${i})" style="min-height:50px;border:none;border-radius:25px;background:${dd?'#0F9D58':'#14223D'};color:#fff;font-weight:900;font-size:15px" class="mm">${dd?'✓ '+T('Unit ပြီးပြီ','完了！','Done!'):'☆ '+T('ပြီးရင် နှိပ်ပါ','終わったらタップ','Tap when finished')}</button>`;
  if(D.U[i+1])h+=`<div style="display:flex;align-items:center;gap:4px"><span style="line-height:0;flex:none">${owl('point',72)}</span><button onclick="spmGo(${i+1})" style="flex:1;min-height:52px;box-shadow:0 0 0 4px rgba(255,224,102,.45);border:none;border-radius:24px;background:${spmCol(D.U[i+1])};color:#fff;font-weight:900">${D.U[i+1].n?'UNIT '+D.U[i+1].n+' ':''}${esc(D.U[i+1].t)} ›</button></div>`;
@@ -1231,6 +1240,7 @@ function spmVPaint(){const o=document.getElementById('spmvov');if(!o)return;cons
 .spme{background:#F6F8FC;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;cursor:pointer}.spme.nt{background:#FFF8E1}
 .spmj{font-size:16px;line-height:2.05}.spmj rt{font-size:9.5px;color:#6B7486}.spmh{color:#E25587}.spmt{font-size:13px;color:#4A5468;line-height:1.75}
 .spmk{margin-left:auto;min-height:32px;border-radius:16px;border:1.5px solid #CFD6E4;background:#fff;color:#6B7486;font-weight:800;font-size:12.5px;padding:0 12px}.spmk.on{background:#E6F6EC;border-color:#0F9D58;color:#0F9D58}
+.spme{position:relative}.spmcv{position:absolute;right:8px;top:6px;font-size:12px;font-style:normal;opacity:.55}.spme.pl{background:#FFF3C4;box-shadow:inset 0 0 0 2px #FFD43B}.spme.pl .spmcv{opacity:1}.spmcv~.spmj{padding-right:16px}
 .spmx{font-size:16px;font-weight:700;color:#6B7486}.spmg{font-size:15px;line-height:1.9;display:flex;align-items:center;gap:7px}.spmg b{background:#14223D;color:#fff;border-radius:5px;font-size:12px;line-height:1;padding:4px 5px}.spmg rt{font-size:9.5px;color:#6B7486}
 .spmob{min-height:48px;min-width:48px;border:none;border-radius:24px;background:rgba(255,255,255,.14);color:#fff;font-weight:900;font-size:16px}`;document.head.appendChild(st)})();
 
@@ -1241,13 +1251,13 @@ const SMCD3={"1-1":[[1,0,69.88,1],[1,69.88,136.54,2],[1,136.54,196.94,3],[1,196.
 const SPA={a:null,u:null,k:0,r:1};
 function spmCdA(){if(!SPA.a){SPA.a=new Audio();SPA.a.preload='none';SPA.a.addEventListener('timeupdate',spmCdTick);SPA.a.addEventListener('pause',spmCdUi);SPA.a.addEventListener('play',spmCdUi)}return SPA.a}
 function spmCdSeg(){const L=spmCds()[SPA.u];return L&&L[SPA.k]}
-function spmCdPlayK(k){const a=spmCdA(),L=spmCds()[SPA.u];if(!L||!L[k]){spmCdStop();return}SPA.k=k;const g=L[k],src=spmI().cd+g[0]+'.mp3';
+function spmCdPlayK(k){const a=spmCdA(),L=spmCds()[SPA.u];if(!L||!L[k]){spmCdStop();return}spmExStop();SPA.k=k;const g=L[k],src=spmI().cd+g[0]+'.mp3';
  const go=()=>{try{a.currentTime=g[1]}catch(e){}a.playbackRate=SPA.r;a.play().catch(()=>{})};
  if(!a.src||!a.src.endsWith(src)){a.src=src;a.addEventListener('loadedmetadata',go,{once:true});a.load()}else go();spmCdUi()}
 function spmCd(i){const u=SPM.d.U[i],key=spmKey(u);if(!spmCds()[key]){toast(T('ဒီ Unit မှာ CD အသံ မပါပါဘူး','このユニットにCD音声はありません','No CD audio for this unit'));return}
- const a=spmCdA();if(SPA.u===key&&a.src){if(a.paused)a.play().catch(()=>{});else a.pause();return}
+ const a=spmCdA();if(SPA.u===key&&a.src){spmExStop();if(a.paused)a.play().catch(()=>{});else a.pause();return}
  try{if(typeof v5Stop==='function')v5Stop()}catch(e){}SPA.u=key;spmCdPlayK(0)}
-function spmCdStop(){if(SPA.a)SPA.a.pause();SPA.u=null;SPA.k=0}
+function spmCdStop(){spmExStop();if(SPA.a)SPA.a.pause();SPA.u=null;SPA.k=0}
 function spmCdTick(){const g=spmCdSeg(),a=SPA.a;if(!g)return;
  if(a.currentTime>=g[2]-0.05){if(spmCds()[SPA.u][SPA.k+1])spmCdPlayK(SPA.k+1);else{a.pause();SPA.k=0;try{a.currentTime=spmCds()[SPA.u][0][1]}catch(e){}}return}
  const L=spmCds()[SPA.u],tot=L.reduce((s,x)=>s+x[2]-x[1],0),done=L.slice(0,SPA.k).reduce((s,x)=>s+x[2]-x[1],0)+Math.max(0,a.currentTime-g[1]),b=document.getElementById('spmcdpb'),t=document.getElementById('spmcdt');
@@ -11052,7 +11062,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.656',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.657',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -21052,7 +21062,7 @@ function n2gTN(f,c,pg){try{if(f.p!==1||!c||!pg||String(c.pg[0].n)!==String(pg.n)
 
 /* v547 漢字マスターN2 (Dev only, ISKG) → Books → N2 card 'km2'. km2.json={cr,L:[{c,ct,t,p,K:[{k,y(kun),o(on),s,w:[[jp,reading,mm,(1=△)]]}]}]}. Myanmar = own translations. */
 const K2={d:null,l:false};
-function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=656').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
+function k2Load(){if(K2.d||K2.l)return;K2.l=true;fetch('km2.json?v=657').then(r=>r.ok?r.json():null).then(d=>{K2.l=false;if(d){K2.d=d;k2Re()}}).catch(()=>{K2.l=false})}
 function k2Re(){if(S.view!=='jlpt'||!(S.bk==='km2'||(!S.bk&&S.jtab==='kanji'&&S.jl===2)))return;const m=document.getElementById('jm'),y=m?m.scrollTop:0;render();const n=document.getElementById('jm');if(n)n.scrollTop=y}
 function k2LS(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function k2Done(){return new Set(k2LS('myaing.k2d',[]))}
@@ -21116,7 +21126,7 @@ function k2Rev(i){const D=K2.d,u=D.L[i],col=k2Col(u.c),dn=k2Done().has(u.p),pv=k
 
 /* v562 はじめての日本語能力試験 N2単語2500 (Dev only, ISKG) → JLPT N2 語彙 tab. n2t.json={cr,lb(q→printed page),ck(q→chunk),rg(q→[first,last] headword no.),S:[{c,s,q:[pdf pages]}],fr,ix}; n2tp1..6.json page images. Myanmar = TG(2) words (same numbering). CD audio: later. */
 const T25={d:null,l:0,img:{},il:{}};
-function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=656').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
+function t25Load(){if(T25.d||T25.l)return;T25.l=1;fetch('n2t.json?v=657').then(r=>r.ok?r.json():null).then(d=>{T25.l=0;if(d){T25.d=d;t25Re()}}).catch(()=>{T25.l=0})}
 function t25Re(){if(S.view!=='jlpt'||S.jl!==2||S.jtab!=='kotoba'||S.bk)return;const m=document.getElementById('jm'),y=m?m.scrollTop:0,a0=document.getElementById('t25a'),pl=a0&&!a0.paused;render();const n=document.getElementById('jm'),a1=document.getElementById('t25a');if(pl&&a1&&a1!==a0&&a1.src===a0.src){a1.replaceWith(a0);a0.play().catch(()=>{})}if(n)n.scrollTop=y;if(M25.i!=null)m25Hi(0)}
 function t25Img(q){const D=T25.d,c=D.ck[String(q)];const I=T25.img[c];if(I)return I[String(q)]||null;
  if(!T25.il[c]){T25.il[c]=1;fetch('n2tp'+c+'.json?v=562').then(r=>r.ok?r.json():{}).then(d=>{T25.img[c]=d||{};T25.il[c]=0;t25Re()}).catch(()=>{T25.il[c]=0})}return null}
