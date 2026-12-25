@@ -1,4 +1,4 @@
-/*dkv:671*/
+/*dkv:672*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -1374,7 +1374,7 @@ function nmrUnit(s){const D=NMR.d,c=NMRC[s.pt],t=S.nmrT||0,dn=nmrDone().has(s.n)
 /* v662: the same page also shows はじめての日本語能力試験 N3単語2000 (n3t.json, books2/n3tp1..19.json, audio/n3t01..60.mp3; W[no.][6]=[[= + or ↔, word, Myanmar]] related words of the book). N5T = the book on the page now. */
 const N5B={},N5P={a:null,u:-1,k:'',s:0,e:0,r:1,t:0,ok:0};
 /* v663: はじめての日本語能力試験 N1単語3000 (n1t.json, books2/n1tp1..21.json, audio2/n1t01..70.mp3). W[no.][2]='' = the sentence is not typed in yet: the card plays it from the CD. W[no.][7]=[Myanmar, English] where the book has another word than the old list. The last value below = the audio repo. */
-[[5,'n5','tg5',661,'audio'],[3,'n3','tg3',662,'audio'],[1,'n1','tg1',663,'audio2']].forEach(([L,f,bk,v,au])=>{const B=N5B[L]={L,f,bk,v,au,d:null,l:0,img:{},il:{}};B.im=p=>n5Im(B,p);B.im.ok=p=>B.d&&p>=1&&p<=B.d.np;B.im.pn=p=>{const o=B.d.off;return typeof o==='number'?p>=6?p+o:p:p+o.reduce((a,x)=>p>=x[0]?x[1]:a,0)};B.im.id=f+'pg'});
+[[5,'n5','tg5',661,'audio'],[3,'n3','tg3',662,'audio'],[1,'n1','tg1',672,'audio2']].forEach(([L,f,bk,v,au])=>{const B=N5B[L]={L,f,bk,v,au,d:null,l:0,img:{},il:{}};B.im=p=>n5Im(B,p);B.im.ok=p=>B.d&&p>=1&&p<=B.d.np;B.im.pn=p=>{const o=B.d.off;return typeof o==='number'?p>=6?p+o:p:p+o.reduce((a,x)=>p>=x[0]?x[1]:a,0)};B.im.id=f+'pg'});
 let N5T=N5B[5];
 function n5On(L){const B=N5B[L];if(!B||!ISKG())return false;if(!B.d&&!B.l){B.l=1;fetch(B.f+'t.json?v='+B.v).then(r=>r.ok?r.json():null).then(d=>{B.l=d?0:2;if(d){B.d=d;n5Re(B)}}).catch(()=>{B.l=2})}if(!B.d)return false;N5T=B;return true}
 function n5Vis(B){B=B||N5T;return S.view==='jlpt'&&S.jl===B.L&&(S.bk===B.bk||S.jtab==='kotoba'&&!S.bk&&(B.L===5||!!lvB(B.L)))}
@@ -11283,7 +11283,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.671',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.672',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
