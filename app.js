@@ -1,4 +1,4 @@
-/*dkv:686*/
+/*dkv:687*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -3177,9 +3177,7 @@ function utPlay(from){const u=UTA[S.ut.i];if(!u)return;const L=utLines(u);stopLi
   const nx=()=>{if(tok!==DPLAY_TOKEN||S.view!=='uta'||k>=L.length){if(tok===DPLAY_TOKEN){S.ut.pl=-1;utMark()}return}S.ut.pl=k;utMark();speakJa(L[k].l[1],0.85,()=>{k++;setTimeout(nx,350)})};nx()}
 function utMark(){document.querySelectorAll('[data-utl]').forEach(b=>{const on=+b.dataset.utl===S.ut.pl;b.style.background=on?'#FFF1DE':'#fff';b.style.borderColor=on?'#E8A33A':'#E3E8F0'})}
 /* ---------- PDF lessons (Telegram channel links) ---------- */
-const PDFS=[
- {t:'N5 Conversation',my:'စကားပြော',ja:'会話',en:'Conversation',lv:'N5',u:'https://t.me/DokodemoJapanese/4'},
-];
+const PDFS=[]; /* v1.0.687: no PDF lessons (user's wish) */
 function pdfRows(list){return list.map(p=>`<a href="${p.u}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:#14223D;box-shadow:0 2px 8px rgba(20,34,61,.05)"><span style="width:44px;height:52px;border-radius:10px;background:#FDECEA;color:#E8463A;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:11px;flex-shrink:0"><span style="font-size:20px;line-height:1">📄</span>PDF</span><span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:15.5px">${esc(p.t)}</b><span class="mm" style="font-size:12.5px;color:#6B7486">${p.lv?p.lv+' · ':''}${T(p.my,p.ja,p.en)}</span></span><span style="font-size:12px;font-weight:700;color:#2AA3E0;white-space:nowrap">Telegram ›</span></a>`).join('')}
 /* PDF lessons shown at the top of JLPT N5 Kotoba */
 function pdfN5(){return PDFS.length?`<div style="display:flex;flex-direction:column;gap:8px"><span class="mm" style="font-size:13px;font-weight:700;color:#1F3A68">📄 PDF · ${T('သင်ခန်းစာ','教材','Lessons')} (${PDFS.length})</span>${pdfRows(PDFS)}</div>`:''}
@@ -11303,7 +11301,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.686',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.687',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
