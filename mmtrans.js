@@ -4,6 +4,7 @@
                 [word, reading, Myanmar, English, 0, 0, other spellings '取扱い・取り扱い']
    TASK=kd2500: 漢字字典2500 (Dev app): words without a (matching) Myanmar meaning + example sentences in kdw.json -> kdmm.json
    TASK=sci   : science term dictionaries (Dev app: phy/dmat/dche/dbio .json → hw [English, Japanese, page]) -> scimm.json {"id|English":mm}
+   TASK=n1q   : 新にほんご500問 N1 — Myanmar explanation of every question, read from the answer-page images (books2/n1qN.json) -> n1qmm.json {"p.12":[{n,a,mm}]}
    The app reads kmm.json / dictx/* by itself — no index.html upload needed when new data arrives.
    Needs the GitHub Secret GEMINI_API_KEY. Data: JMdict / KANJIDIC2 (EDRDG, CC BY-SA 4.0). */
 const fs = require('fs'), { execSync } = require('child_process');
@@ -86,7 +87,7 @@ async function ask(items) {            // items: [{w, r, en}]  -> array of Myanm
 
 function commit(msg) {
   try {
-    execSync('git add -A kmm.json dictx 2>/dev/null; git add -A kdmm.json scimm.json 2>/dev/null || true', { stdio: 'inherit', shell: '/bin/bash' });
+    execSync('git add -A kmm.json dictx 2>/dev/null; git add -A kdmm.json scimm.json n1qmm.json 2>/dev/null || true', { stdio: 'inherit', shell: '/bin/bash' });
     execSync(`git diff --cached --quiet || (git commit -m "${msg}" && (git push || (git pull --rebase -X ours && git push)))`, { stdio: 'inherit', shell: '/bin/bash' });
   } catch (e) { console.log('commit failed', e.message); }
 }
@@ -161,6 +162,40 @@ Myanmar Unicode only (never Zawgyi). No explanations, romanization or English. R
   SYS = SYS0; commit(`scimm.json: ${Object.keys(out).length} science terms (Myanmar)`);
 }
 
+/* v701: 新にほんご500問 N1 — Gemini reads each answer page (こたえ) and writes its own short Myanmar explanation per question */
+const N1Q_SYS = `You help Myanmar learners preparing for JLPT N1. You get one ANSWER page (こたえ) of a Japanese drill book.
+For every numbered question on the page, write a short explanation in Myanmar (Burmese, Unicode, never Zawgyi), in your own words:
+- the meaning of the correct answer word / grammar pattern in Myanmar, and its reading in hiragana if it is a kanji word
+- why it fits the sentence; if useful, one short note on why a tempting wrong choice does not fit
+2–4 short sentences. You may quote the answer word or grammar pattern, but do NOT copy or translate the page's own explanation text, and do not copy whole example sentences.
+Return ONLY a JSON array: [{"n": question number, "a": correct choice number, "mm": "Myanmar explanation"}], one object per question, in page order.`;
+async function askImg(b64) {
+  for (let t = 0; t < 12; t++) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: N1Q_SYS }] }, contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/webp', data: b64 } }, { text: 'Explain every question on this answer page.' }] }],
+        generationConfig: { temperature: 0.3, responseMimeType: 'application/json' } }) }).catch(e => ({ ok: false, status: 0, text: async () => String(e) }));
+    if (res.status === 429) { if (++quotaHits >= 3) { spent.add(MODEL); const nx = MODELS.find(m => !spent.has(m)); if (!nx) return 'QUOTA'; console.log('➡️ quota used up, switching model to', nx); MODEL = nx; quotaHits = 0; continue } await sleep(65e3); continue }
+    if (!res.ok) { const x = await res.text(); console.log('HTTP', res.status, MODEL, x.slice(0, 160));
+      if (res.status >= 400 && res.status < 500 && ++bad >= 2) { spent.add(MODEL); const nx = MODELS.find(m => !spent.has(m)); if (!nx) return 'QUOTA'; MODEL = nx; bad = 0 } await sleep(15e3); continue }
+    quotaHits = 0; bad = 0;
+    try { const j = await res.json(), txt = j.candidates[0].content.parts.map(p => p.text).join(''), a = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1));
+      const out = (Array.isArray(a) ? a : []).filter(o => o && +o.n > 0 && typeof o.mm === 'string' && MY.test(o.mm)).map(o => ({ n: +o.n, a: +o.a || 0, mm: o.mm.trim() }));
+      if (out.length) { console.log(`✔ ${MODEL}: ${out.length} questions`); return out } console.log('empty reply', txt.slice(0, 200)) } catch (e) { console.log('parse error', e.message) }
+    await sleep(5e3) }
+  return null }
+async function runN1q() {
+  const F = 'n1qmm.json', out = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F, 'utf8')) : {}, D = JSON.parse(fs.readFileSync('n1q.json', 'utf8')), todo = [];
+  for (let p = 1; p <= 4; p++) D.g[p].c.forEach((c, ci) => { if (ci) c.pg.forEach((g, i) => { if (i % 2 && !out[g.n]) todo.push([p, g.n]) }) });
+  console.log('n1q answer pages to explain:', todo.length); const img = {}; let last = Date.now();
+  for (const [p, n] of todo) { if (left() < 90e3) break;
+    if (!img[p]) { const r = await fetch(`https://dokodemojapanese.github.io/books2/n1q${p + 1}.json`); if (!r.ok) { console.log('image file', p + 1, r.status); continue } img[p] = await r.json() }
+    const src = (img[p][n] || [''])[0]; if (!src) continue;
+    const a = await askImg(src.slice(src.indexOf(',') + 1)); if (a === 'QUOTA') { console.log('daily quota reached'); break }
+    if (a) { out[n] = a; fs.writeFileSync(F, JSON.stringify(out)) }
+    if (Date.now() - last > 3 * 60e3) { commit(`n1qmm.json: ${Object.keys(out).length} pages`); last = Date.now() }
+    await sleep(GAP) }
+  commit(`n1qmm.json: ${Object.keys(out).length} answer pages, ${Object.values(out).reduce((s, a) => s + a.length, 0)} questions (Myanmar)`) }
+
 function jmdictFile() {
   if (fs.existsSync('/tmp/jm.json')) return '/tmp/jm.json';
   const rel = JSON.parse(execSync('curl -sL https://api.github.com/repos/scriptin/jmdict-simplified/releases/latest').toString());
@@ -216,6 +251,7 @@ async function runDict() {
   console.log('model:', await pickModel(), '· task:', TASK);
   if (!/^gemini/.test(MODEL)) { console.log('❌ no Gemini model found — check the GEMINI_API_KEY'); process.exit(1); }
   execSync('git config user.name "Dokodemo Bot" && git config user.email "actions@users.noreply.github.com"', { shell: '/bin/bash' });
+  if (TASK === 'n1q' || TASK === 'all') await runN1q();
   if (TASK === 'sci' || TASK === 'all') await runSci();
   if (TASK === 'kd2500' || TASK === 'all') await runKd2500();
   if (TASK === 'kanji' || TASK === 'all') await runKanji();
