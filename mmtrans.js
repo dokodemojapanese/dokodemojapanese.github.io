@@ -3,6 +3,7 @@
    TASK=dict  : ALL JMdict words (~210,000) that are not in dict.json -> dictx/NNN.json + dictx/index.json
                 [word, reading, Myanmar, English, 0, 0, other spellings '取扱い・取り扱い']
    TASK=kd2500: 漢字字典2500 (Dev app): words without a (matching) Myanmar meaning + example sentences in kdw.json -> kdmm.json
+   TASK=sci   : science term dictionaries (Dev app: phy/dmat/dche/dbio .json → hw [English, Japanese, page]) -> scimm.json {"id|English":mm}
    The app reads kmm.json / dictx/* by itself — no index.html upload needed when new data arrives.
    Needs the GitHub Secret GEMINI_API_KEY. Data: JMdict / KANJIDIC2 (EDRDG, CC BY-SA 4.0). */
 const fs = require('fs'), { execSync } = require('child_process');
@@ -85,7 +86,7 @@ async function ask(items) {            // items: [{w, r, en}]  -> array of Myanm
 
 function commit(msg) {
   try {
-    execSync('git add -A kmm.json dictx 2>/dev/null; git add -A kdmm.json 2>/dev/null || true', { stdio: 'inherit', shell: '/bin/bash' });
+    execSync('git add -A kmm.json dictx 2>/dev/null; git add -A kdmm.json scimm.json 2>/dev/null || true', { stdio: 'inherit', shell: '/bin/bash' });
     execSync(`git diff --cached --quiet || (git commit -m "${msg}" && (git push || (git pull --rebase -X ours && git push)))`, { stdio: 'inherit', shell: '/bin/bash' });
   } catch (e) { console.log('commit failed', e.message); }
 }
@@ -136,6 +137,28 @@ The text was read by OCR: use the English only to resolve small reading errors. 
 Call the language မြန်မာ (never ဗမာ). Return ONLY a JSON array of strings, same order and same length as the input.`);
   if (ok) await run(W, 120, SYS0 + `\nThe third field is the English meaning printed in the textbook (read by OCR): give the Myanmar meaning for that sense.`);
   SYS = SYS0; commit(`kdmm.json: ${Object.keys(out).length} (kanji dictionary 2500, Myanmar)`);
+}
+
+/* v700: science term dictionaries → scimm.json {"phy|acceleration": "အရှိန်"} */
+async function runSci() {
+  const F = 'scimm.json', out = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F, 'utf8')) : {}, L = [];
+  const SUB = { phy: 'physics', dmat: 'mathematics', dche: 'chemistry', dbio: 'biology' };
+  for (const b of Object.keys(SUB)) { if (!fs.existsSync(b + '.json')) continue;
+    for (const [en, ja] of JSON.parse(fs.readFileSync(b + '.json', 'utf8')).hw || []) { const id = b + '|' + en; if (!out[id]) L.push({ id, w: ja.replace(/[．.]\s*$/, ''), r: SUB[b], en }) } }
+  console.log('science terms to translate:', L.length);
+  const SYS0 = SYS; SYS = `You translate English–Japanese school science dictionary headwords into Myanmar (Burmese) for Myanmar students.
+Each input is [Japanese term, subject, English term]. Give the standard Myanmar school term for that subject (as used in Myanmar textbooks), 1–3 short equivalents separated by "၊ ".
+If the usual Myanmar term is a loan word, write it in Myanmar script. Keep chemical formulas, symbols and numbers as they are.
+Myanmar Unicode only (never Zawgyi). No explanations, romanization or English. Return ONLY a JSON array of strings, same order and same length as the input.`;
+  let last = Date.now();
+  for (let i = 0; i < L.length && left() > 60e3; i += 100) {
+    const part = L.slice(i, i + 100), a = await ask(part); if (a === 'QUOTA') { console.log('daily quota reached'); break; }
+    if (a) part.forEach((x, j) => { if (a[j]) out[x.id] = a[j] });
+    fs.writeFileSync(F, JSON.stringify(out));
+    if (Date.now() - last > 3 * 60e3) { commit(`scimm.json: ${Object.keys(out).length}`); last = Date.now(); }
+    await sleep(GAP);
+  }
+  SYS = SYS0; commit(`scimm.json: ${Object.keys(out).length} science terms (Myanmar)`);
 }
 
 function jmdictFile() {
@@ -193,6 +216,7 @@ async function runDict() {
   console.log('model:', await pickModel(), '· task:', TASK);
   if (!/^gemini/.test(MODEL)) { console.log('❌ no Gemini model found — check the GEMINI_API_KEY'); process.exit(1); }
   execSync('git config user.name "Dokodemo Bot" && git config user.email "actions@users.noreply.github.com"', { shell: '/bin/bash' });
+  if (TASK === 'sci' || TASK === 'all') await runSci();
   if (TASK === 'kd2500' || TASK === 'all') await runKd2500();
   if (TASK === 'kanji' || TASK === 'all') await runKanji();
   if ((TASK === 'dict' || TASK === 'all') && left() > 5 * 60e3) await runDict();
