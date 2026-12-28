@@ -1,7 +1,7 @@
 {
  "upd": {
   "on": true,
-  "ver": 703,
+  "ver": 704,
   "min": 0,
   "size": "5.3 MB",
   "later_h": 24,
@@ -11,15 +11,9 @@
    "en": "A new version of Dokodemo Nihongo is available. You can download it now."
   },
   "news": {
-   "mm": [
-    "Update စာမျက်နှာ ဒီဇိုင်းအသစ်"
-   ],
-   "ja": [
-    "アップデート画面の新デザイン"
-   ],
-   "en": [
-    "New update screen design"
-   ]
+   "mm": ["Privacy Policy ပြင်ဆင်ထားပါတယ် (ဖွင့်တဲ့အကြိမ်၊ ခန့်မှန်း နိုင်ငံ/မြို့)", "Update စာမျက်နှာ ဒီဇိုင်းအသစ်"],
+   "ja": ["プライバシーポリシーを更新（利用回数・おおよその国/都市）", "アップデート画面の新デザイン"],
+   "en": ["Privacy Policy updated (number of visits, approximate country/city)", "New update screen design"]
   }
  },
  "share": true,
