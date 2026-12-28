@@ -1,7 +1,8 @@
 {
+ "login": true,
  "upd": {
   "on": true,
-  "ver": 704,
+  "ver": 705,
   "min": 0,
   "size": "5.3 MB",
   "later_h": 24,
@@ -11,9 +12,9 @@
    "en": "A new version of Dokodemo Nihongo is available. You can download it now."
   },
   "news": {
-   "mm": ["Privacy Policy ပြင်ဆင်ထားပါတယ် (ဖွင့်တဲ့အကြိမ်၊ ခန့်မှန်း နိုင်ငံ/မြို့)", "Update စာမျက်နှာ ဒီဇိုင်းအသစ်"],
-   "ja": ["プライバシーポリシーを更新（利用回数・おおよその国/都市）", "アップデート画面の新デザイン"],
-   "en": ["Privacy Policy updated (number of visits, approximate country/city)", "New update screen design"]
+   "mm": ["App သုံးဖို့ အခမဲ့ အကောင့် (Google / Email) လိုပါပြီ — မှတ်တမ်းတွေ မပျောက်ပါဘူး", "Password မေ့ရင် ပြန်လုပ်လို့ရပါပြီ", "Privacy Policy ပြင်ဆင်ထားပါတယ်"],
+   "ja": ["ご利用に無料アカウント（Google・メール）が必要になりました。記録は消えません", "パスワードの再設定ができます", "プライバシーポリシーを更新しました"],
+   "en": ["A free account (Google or email) is now needed. Your progress is kept", "You can reset a forgotten password", "Privacy Policy updated"]
   }
  },
  "share": true,
