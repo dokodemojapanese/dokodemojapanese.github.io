@@ -1,4 +1,27 @@
 {
+ "upd": {
+  "on": true,
+  "ver": 702,
+  "min": 0,
+  "size": "5.3 MB",
+  "later_h": 24,
+  "desc": {
+   "mm": "Dokodemo Nihongo ဗားရှင်းအသစ် ရပါပြီ။ အခုပဲ Update လုပ်နိုင်ပါတယ်။",
+   "ja": "Dokodemo Nihongoの新しいバージョンがあります。今すぐ更新できます。",
+   "en": "A new version of Dokodemo Nihongo is available. You can update it now."
+  },
+  "news": {
+   "mm": [
+    "Update အသိပေးစနစ် အသစ်"
+   ],
+   "ja": [
+    "新しいアップデート通知"
+   ],
+   "en": [
+    "New update notification"
+   ]
+  }
+ },
  "share": true,
  "website": true,
  "copyright": true,

@@ -1,4 +1,4 @@
-/*dkv:701*/
+/*dkv:702*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -11876,7 +11876,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.701',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.702',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
@@ -19330,7 +19330,7 @@ function natBack(){try{
   if(mapClose())return;
   if(document.getElementById('dxp')&&window.dxBack){window.dxBack();return}
   const ovs=[...document.querySelectorAll('body > [id$="ov"]')].filter(e=>e.id!=='nsayov'||true);
-  if(ovs.length){const o=ovs[ovs.length-1];const x=o.querySelector('[aria-label="Close"],[data-close],.x,button[onclick*="remove"]');if(x)x.click();else o.remove();return}
+  if(ovs.length){const o=ovs[ovs.length-1];if(o.dkBack){o.dkBack();return}const x=o.querySelector('[aria-label="Close"],[data-close],.x,button[onclick*="remove"]');if(x)x.click();else o.remove();return}
   if(document.getElementById('psheet')){closeSheet();return}
   if(S.drawer){if(S.dsub){const b=document.querySelector('aside button[data-dsub]');if(b){b.click();return}S.dsub='';render();return}S.drawer=false;render();return}
   const bk=document.querySelector('#app header [aria-label="Back"],#app [data-a="back"],#app [data-a="kback"]');
@@ -19712,26 +19712,52 @@ async function dpShow(force){if((!force&&/\b(embed|wgon)\b/.test(document.docume
     get speaking(){return busy},get pending(){return q.length>0},get paused(){return false},onvoiceschanged:null,addEventListener(){},removeEventListener(){}};
   try{Object.defineProperty(window,'speechSynthesis',{value:ss,configurable:true,writable:true})}catch(e){window.speechSynthesis=ss}
 }catch(e){console.warn('tts bridge',e)}})();
-/* v1.0.378 Dev app (native APK) update dialog, Telegram style. config.json:
-   "devapk": {"ver":"1.1","url":"https://dokodemojapanese.github.io/DokodemoDev.apk","size":"6.2 MB","notes":{"mm":["…"],"ja":["…"],"en":["…"]}}
-   Shown only inside the native app when its version (App.getInfo) is lower than devapk.ver. "Remind me later" = 24 h. */
+/* ==== v702 App update system. Everything a release needs is in config.json "upd" — no code change ("ver", "size", texts; "min" = mandatory below that version; a "ver" that is not the current one only gives the plain text).
+   Page (index.html) finds the version that is really on the server (sw.js) and reads "upd"; dkUpdPick decides; dkUpdSheet draws. ==== */
 function verCmp(a,b){const x=String(a||'0').split(/[.\-]/).map(n=>parseInt(n)||0),y=String(b||'0').split(/[.\-]/).map(n=>parseInt(n)||0);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0}
-function devUpd(force){try{if(!NAT()||document.getElementById('duov'))return;const c=CFG().devapk;if(!c||!c.ver||!c.url)return;const cur=window.NAT_V||'0';if(!force&&verCmp(cur,c.ver)>=0)return;
-  if(!force){try{const z=JSON.parse(localStorage.getItem('myaing.devupd')||'{}');if(z.v===c.ver&&Date.now()<z.t)return}catch(e){}}
-  const L=LC(),notes=((c.notes||{})[L]||(L==='my'?(c.notes||{}).mm:0)||(c.notes||{}).en||[]).slice(0,5);
-  const ov=document.createElement('div');ov.id='duov';
-  ov.innerHTML=`<div class="duc"><div class="duart"><i class="dub1"></i><i class="dub2"></i><i class="dub3"></i><img src="icon-512.png" alt=""><span class="dunew">NEW</span>${'<b></b>'.repeat(10)}</div>
-<div class="dut">${T('Dokodemo ကို Update လုပ်ပါ','Dokodemoをアップデート','Update Dokodemo')}</div>
-<div class="dus">Version ${esc(c.ver)}${c.size?' • '+esc(c.size):''}<small>${T('လက်ရှိ','現在','current')} ${esc(cur)}</small></div>
-<p class="dup mm">${T('Dokodemo ဗားရှင်းအသစ် ထွက်ပါပြီ။ အခုပဲ ဒေါင်းလုဒ် လုပ်လို့ရပါတယ်။','Dokodemoの新しいバージョンがあります。今すぐダウンロードできます。','A new version of Dokodemo is available. You can download it now.')}</p>
-${notes.length?`<ul class="dun mm">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
-<button class="dudl mm" onclick="devUpdGo()">⬇️ ${T('အခု ဒေါင်းလုဒ် လုပ်မယ်','今すぐダウンロード','Download Now')}</button>
-<button class="dulater mm" onclick="devUpdLater()">${T('နောက်မှ သတိပေးပါ','後で通知','Remind me later')}</button></div>`;
-  document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'))}catch(e){}}
-function devUpdClose(){const o=document.getElementById('duov');if(!o)return;o.classList.remove('on');setTimeout(()=>o.remove(),280)}
-function devUpdLater(){try{const c=CFG().devapk||{};localStorage.setItem('myaing.devupd',JSON.stringify({v:c.ver,t:Date.now()+24*3600e3}))}catch(e){}devUpdClose()}
-function devUpdGo(){const c=CFG().devapk||{};if(!c.url)return;try{const B=natPl('Browser');if(B&&B.open){B.open({url:c.url});devUpdClose();return}}catch(e){}try{window.open(c.url,'_system')||window.open(c.url,'_blank')}catch(e){location.href=c.url}
-  toast(T('⬇️ ဒေါင်းလုဒ် ပြီးရင် ဖိုင်ကို နှိပ်ပြီး Install လုပ်ပါ','⬇️ ダウンロード後、ファイルをタップしてインストール','⬇️ When the download finishes, tap the file to install'));devUpdClose()}
+/* Pure decision. u = config "upd"; x = {sv: version on the server, cur: version running, nat: APK version or '', seen: dismissed, now, manual}
+   → null, or {k:'web'|'apk', ver, must, c: texts}. Mandatory first, then APK, then the page itself. */
+function dkUpdPick(u,x){u=u&&typeof u==='object'?u:{};const L=[],num=s=>String(s||'').replace(/^\D+/,''),a=u.apk;
+  if(x.nat&&a&&num(a.ver)&&/^https:\/\//.test(a.url||'')&&verCmp(num(x.nat),num(a.ver))<0)L.push({k:'apk',ver:num(a.ver),url:a.url,must:!!num(a.min)&&verCmp(num(x.nat),num(a.min))<0,c:a});
+  if(x.sv>x.cur)L.push({k:'web',ver:'1.0.'+x.sv,must:+u.min>x.cur&&x.sv>=+u.min,c:+u.ver===x.sv?u:{}});
+  const must=L.find(p=>p.must);if(must)return must;
+  if(x.manual)return L[0]||null;
+  if(u.on===false)return null;
+  return L.find(p=>{const s=(x.seen||{})[p.k];return !(s&&s.v===p.ver&&x.now<s.t)})||null}
+function dkUpdSeen(p,u){try{let s={};try{s=JSON.parse(localStorage.getItem('myaing.updseen')||'{}')||{}}catch(e){}
+  if(p){const h=Math.min(720,Math.max(1,+(u&&u.later_h)||24));s[p.k]={v:p.ver,t:Date.now()+h*36e5};localStorage.setItem('myaing.updseen',JSON.stringify(s))}return s}catch(e){return {}}}
+function dkUpdOpen(url){try{const B=natPl('Browser');if(B&&B.open){B.open({url});return}}catch(e){}try{window.open(url,'_system')||window.open(url,'_blank')}catch(e){location.href=url}
+  toast(T('⬇️ ဒေါင်းလုဒ် ပြီးရင် ဖိုင်ကို နှိပ်ပြီး Install လုပ်ပါ','⬇️ ダウンロード後、ファイルをタップしてインストール','⬇️ When the download finishes, tap the file to install'))}
+function devUpd(force){try{if(NAT()&&window.dkUpdCheck)dkUpdCheck(!!force,true)}catch(e){}} /* the APK version is known now: look again */
+/* The sheet. p = result of dkUpdPick; go = start the update; later = dismissed. Mandatory: no "later", and neither Back nor the background closes it. */
+function dkUpdSheet(p,go,later){try{if(document.getElementById('updov'))return true;
+  if(!document.getElementById('dkupcss')){const c=document.createElement('style');c.id='dkupcss';c.textContent=`#updov{position:fixed;inset:0;z-index:1300;background:rgba(10,16,32,.58);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}#updov.on{opacity:1}
+#updov .dkups{display:flex;flex-direction:column;width:min(480px,100%);max-height:calc(100% - 20px - env(safe-area-inset-top,0px));box-sizing:border-box;overflow:hidden;background:#fff;border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .36s cubic-bezier(.2,.9,.3,1);text-align:center}#updov.on .dkups{transform:none}
+#updov .dkupb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:6px}
+#updov .dkupa{padding:22px 16px 8px;background:linear-gradient(180deg,#E9F0FC,#fff)}#updov .dkupi{display:block;margin:0 auto;width:min(290px,80%);height:auto;animation:dkupB 3.2s ease-in-out infinite}@keyframes dkupB{50%{transform:translateY(-5px)}}
+#updov h2{margin:6px 14px 0;font-size:clamp(17px,5vw,20px);text-wrap:balance;line-height:1.65;font-weight:800;color:#14223D}
+#updov .dkupv{display:inline-block;margin-top:6px;padding:4px 14px;border-radius:99px;background:#1F3A68;color:#fff;font-size:13.5px;line-height:1.6;font-weight:700}#updov .dkupc{font-size:12.5px;color:#66718A;margin-top:4px}
+#updov p{margin:14px 20px 0;font-size:15px;line-height:1.85;color:#1D2940;text-align:left}#updov .dkupm{padding:9px 13px;border-radius:12px;background:#FDECEA;color:#9B2218;font-size:14px}
+#updov .dkupn{margin:14px 16px 6px;padding:12px 16px;border-radius:16px;background:#F3F6FC;text-align:left}#updov h3{margin:0 0 4px;font-size:14.5px;line-height:1.7;font-weight:800;color:#1F3A68}#updov ul{margin:0;padding:0;list-style:none}#updov li{position:relative;padding:3px 0 3px 20px;font-size:14.5px;line-height:1.75;color:#1D2940;overflow-wrap:anywhere}#updov li::before{content:"";position:absolute;left:3px;top:calc(3px + .62em);width:8px;height:8px;border-radius:50%;background:#E8463A}
+#updov .dkupf{flex:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}#updov .dkupg{display:block;width:100%;min-height:54px;border:0;border-radius:15px;background:#D9382C;color:#fff;font:inherit;font-size:17px;font-weight:800;box-shadow:0 8px 18px -8px rgba(217,56,44,.8)}#updov .dkupg:active{filter:brightness(.92)}#updov .dkupg:disabled{opacity:.75}
+#updov .dkupl{display:block;width:100%;margin-top:4px;border:0;background:none;color:#1F3A68;font:inherit;font-size:15.5px;font-weight:700;min-height:48px}
+body.dark #updov .dkups{background:#161C28}body.dark #updov .dkupa{background:linear-gradient(180deg,#2A3854,#161C28)}body.dark #updov h2{color:#E6ECF7}body.dark #updov p,body.dark #updov li{color:#C9D3E6}body.dark #updov .dkupc{color:#9AA6BC}body.dark #updov .dkupn{background:#202A3C}body.dark #updov h3,body.dark #updov .dkupl{color:#A9C6F5}body.dark #updov .dkupm{background:#46201F;color:#FFC9C2}
+@media(max-height:600px){#updov .dkupa{padding-top:12px}#updov .dkupi{width:170px}}@media(prefers-reduced-motion:reduce){#updov,#updov *{animation:none!important;transition:none!important}}`;document.head.appendChild(c)}
+  const c=p.c||{},l=SET.lang==='ja'?'ja':SET.lang==='en'?'en':'mm',tx=o=>o&&typeof o==='object'?(o[l]||o.en||o.mm):o,ls=[].concat(tx(c.news)||[]).filter(s=>typeof s==='string'&&s.trim()).slice(0,8),ds=tx(c.desc),d=document.createElement('div'),now=p.k==='apk'?String(window.NAT_V||'').replace(/^\D+/,''):APP.ver;
+  d.id='updov';d.tabIndex=-1;d.style.outline='none';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','dkupt');
+  d.innerHTML=`<div class="dkups"><div class="dkupb"><div class="dkupa"><img class="dkupi" src="upd.webp?v=702" alt="ドコ先生" width="300" height="191" onerror="this.outerHTML=dkImg('gift',140)"></div>
+<h2 class="mm" id="dkupt">${T('Dokodemo Nihongo ကို Update လုပ်ပါ','Dokodemo Nihongoをアップデート','Update Dokodemo Nihongo')}</h2>
+<div class="dkupv">Version ${esc(p.ver)}${c.size?' • '+esc(String(c.size)):''}</div><div class="dkupc mm">${T('လက်ရှိ ဗားရှင်း','現在のバージョン','Installed')} ${esc(now)}</div>
+${p.must?`<p class="mm dkupm">${T('ဒီ Update ကို မဖြစ်မနေ လုပ်ရပါမယ်။ ပြီးမှ ဆက်သုံးလို့ရပါမယ်။','このアップデートは必須です。更新後に続けて使えます。','This update is required. Please update to keep using the app.')}</p>`:''}
+<p class="mm">${ds?esc(String(ds)):T('ဗားရှင်းအသစ် ရပါပြီ။ အခုပဲ Update လုပ်နိုင်ပါတယ်။','新しいバージョンがあります。今すぐ更新できます。','A new version is available. You can update it now.')}</p>
+${ls.length?`<div class="dkupn"><h3 class="mm">${T('ဘာအသစ်တွေ ပါလဲ','新機能','What’s New')}</h3><ul class="mm">${ls.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:''}</div>
+<div class="dkupf"><button class="dkupg mm" id="updgo">${T('အခု Update လုပ်မယ်','今すぐアップデート','Update Now')}</button>${p.must?'':`<button class="dkupl mm">${T('နောက်မှ သတိပေးပါ','後で通知','Remind Me Later')}</button>`}</div></div>`;
+  const b=d.querySelector('#updgo'),end=()=>{document.removeEventListener('keydown',key,true);d.classList.remove('on');setTimeout(()=>d.remove(),300)},no=()=>{if(p.must||b.disabled)return;end();later()},key=e=>{if(e.key==='Escape'){e.stopPropagation();no()}};
+  d.dkBack=no;document.addEventListener('keydown',key,true);
+  d.onclick=e=>{e.stopPropagation();if(e.target===d||e.target.closest('.dkupl'))no();else if(e.target.closest('#updgo')&&!b.disabled){go();if(p.k==='apk'){if(!p.must)end()}else{b.disabled=true;b.textContent=T('⏳ Update လုပ်နေပါတယ်…','⏳ 更新中…','⏳ Updating…')}}};
+  document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.classList.add('on');try{d.focus({preventScroll:true})}catch(e){}}));return true}catch(e){console.warn('updSheet',e);const x=document.getElementById('updov');if(x)x.remove();return false}}
+/* the sheet covers the screen, so by itself it only opens on a quiet Home; anywhere else (test, reading, sound) the small bar is used */
+function dkUpdFree(){try{return S.tab==='home'&&(!S.view||S.view==='main')&&!S.drawer&&!document.getElementById('psheet')&&!document.getElementById('splash')&&![...document.querySelectorAll('body > [id$="ov"]')].some(e=>e.offsetParent!==null||getComputedStyle(e).display!=='none')}catch(e){return false}}
 function natVerS(){return window.NAT_V?' · '+String(window.NAT_V).replace(/^DV/,'DP'):(typeof ISKG==='function'&&ISKG()?' · DP':'')}
 /* the Dev app is called Dokodemo Premium (DP) since v1.0.616; on iPhone/iPad this is the name offered for the Home Screen */
 try{if(ISKG()){const m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.content='Dokodemo Premium'}}catch(e){}
