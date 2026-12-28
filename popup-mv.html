@@ -5,7 +5,7 @@
 /* Dokodemo Premium app only: hands the learning record saved under this address to the app's new address, once.
    The name starts with "popup" because sw.js lets such addresses go to the network instead of showing the app. Nothing here is deleted. */
 (async function(){
-  var TO='https://dokodemopremium.dokodemonihongo.workers.dev/index.html#mvz=';
+  var TO='https://dokodemopremium-app.dokodemonihongo.workers.dev/index.html#mvz=';
   if(!/DokodemoApp/.test(navigator.userAgent)){location.replace('./');return}
   try{
     var o={},n=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(myaing|dk)\./.test(k)){o[k]=localStorage.getItem(k);n++}}
