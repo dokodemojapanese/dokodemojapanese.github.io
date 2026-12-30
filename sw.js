@@ -1,5 +1,5 @@
 /* Dokodemo offline cache. Bump VERSION each time you upload a new index.html */
-const VERSION='myaing-v707';
+const VERSION='myaing-v708';
 const CORE=['./','./index.html','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png']; /* v512: app.js = main app code */
 const SWV=+VERSION.split('v').pop();
 /* v1.0.346: GitHub's CDN can hand out the OLD index.html for a few minutes after an upload. Always fetch with ?v= (bypasses the CDN copy)
@@ -22,6 +22,10 @@ self.addEventListener('fetch',e=>{
   if(r.url.indexOf('/popup')>-1)return; /* v318 daily popup (popup.json + image): always from network */
   if(r.url.indexOf('topics2.json')>-1||r.url.indexOf('dlg2.txt')>-1||r.url.indexOf('xp2.txt')>-1){e.respondWith(fetch(r).then(res=>{if(res&&res.ok){const c=res.clone();caches.open(VERSION).then(x=>x.put(r,c))}return res}).catch(()=>caches.match(r)));return} /* v357 new topics: network first, offline copy */
   if(/\/sw\.js\?/.test(r.url)){e.respondWith(fetch(r));return} /* update check: network only, never saved */
+  /* v708: the other pages and the APK are not the app: network first, saved copy when offline (before, a second visit to download.html opened the app) */
+  const path=new URL(r.url).pathname;
+  if(r.mode==='navigate'&&/\.apk$/.test(path))return;
+  if(r.mode==='navigate'&&/\/(download|privacy|delete-account)\.html$|\/jisho\//.test(path)){e.respondWith(fetch(r).then(res=>{if(res&&res.ok){const c=res.clone();caches.open(VERSION).then(x=>x.put(r,c))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||caches.match('./index.html'))));return}
   const isPage=r.mode==='navigate'||r.url.endsWith('index.html');
   if(isPage){ /* v1.0.176: open instantly from the saved copy (like a native app), refresh the saved copy in the background.
      New versions: the in-app update banner (index.html) checks sw.js and reloads. Offline: saved copy. */
