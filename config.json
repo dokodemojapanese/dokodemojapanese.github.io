@@ -2,7 +2,7 @@
  "login": true,
  "upd": {
   "on": true,
-  "ver": 708,
+  "ver": 709,
   "min": 0,
   "size": "5.3 MB",
   "later_h": 24,
@@ -12,9 +12,9 @@
    "en": "A new version of Dokodemo Nihongo is available. You can download it now."
   },
   "news": {
-   "mm": ["JLPT N5–N1 မေးခွန်းအသစ် ၁၅၀ — အဓိပ္ပာယ်တူ၊ သဒ္ဒါ၊ စာစီ (JLPT Exam → もんだい)", "Privacy Policy ပြင်ဆင်ထားပါတယ် (ဖုန်းအမျိုးအစားနဲ့ OS version)", "App သုံးဖို့ အခမဲ့ အကောင့် (Google / Email) လိုပါတယ် — မှတ်တမ်းတွေ မပျောက်ပါဘူး", "Password မေ့ရင် ပြန်လုပ်လို့ရပါပြီ"],
-   "ja": ["JLPT N5〜N1の新しい問題150問：言い換え・文法・並べ替え（JLPT Exam → もんだい）", "プライバシーポリシーを更新（端末の機種とOSのバージョン）", "ご利用には無料アカウント（Google・メール）が必要です。記録は消えません", "パスワードの再設定ができます"],
-   "en": ["150 new JLPT N5–N1 questions: same meaning, grammar, word order (JLPT Exam → もんだい)", "Privacy Policy updated (phone model and OS version)", "A free account (Google or email) is needed. Your progress is kept", "You can reset a forgotten password"]
+   "mm": ["14 Days Tester စိန်ခေါ်မှု — Google Play အတွက် ကူညီပေးပါ", "JLPT N5–N1 မေးခွန်းအသစ် ၁၅၀ — အဓိပ္ပာယ်တူ၊ သဒ္ဒါ၊ စာစီ (JLPT Exam → もんだい)", "Privacy Policy ပြင်ဆင်ထားပါတယ် (ဖုန်းအမျိုးအစားနဲ့ OS version)", "App သုံးဖို့ အခမဲ့ အကောင့် (Google / Email) လိုပါတယ် — မှတ်တမ်းတွေ မပျောက်ပါဘူး", "Password မေ့ရင် ပြန်လုပ်လို့ရပါပြီ"],
+   "ja": ["14 Days テスターチャレンジ：Google Play公開を応援してください", "JLPT N5〜N1の新しい問題150問：言い換え・文法・並べ替え（JLPT Exam → もんだい）", "プライバシーポリシーを更新（端末の機種とOSのバージョン）", "ご利用には無料アカウント（Google・メール）が必要です。記録は消えません", "パスワードの再設定ができます"],
+   "en": ["14 Days Tester Challenge: help us open on Google Play", "150 new JLPT N5–N1 questions: same meaning, grammar, word order (JLPT Exam → もんだい)", "Privacy Policy updated (phone model and OS version)", "A free account (Google or email) is needed. Your progress is kept", "You can reset a forgotten password"]
   }
  },
  "share": true,
@@ -23,7 +23,8 @@
  "tester": true,
  "tpop": true,
  "testers": 12,
- "tstart": "2026-12-14",
+ "tstart": "2026-12-30",
+  "tcamp": true,
  "yn": false,
  "pay": true,
  "pay_old": "",
