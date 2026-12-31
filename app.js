@@ -1,4 +1,4 @@
-/*dkv:714*/
+/*dkv:715*/
 const DKW='Dok<span class="dko">o</span>demo',DKNW=DKW+' Nih<span class="dko hin">o</span>ngo.';
 
 const S={tab:(()=>{try{const t=(location.search.match(/[?&]tab=(\w+)/)||[])[1];return ['words','home','talk','practice'].indexOf(t)>-1?t:'home'}catch(e){return 'home'}})(),drawer:false,q:'',furi:true,dark:false,bubble:false};
@@ -238,9 +238,10 @@ setTimeout(owlStk,5000);
 /* v1.0.498 Home: ふくろう先生 Welcome in 3 languages, centred between the prayer list and the copyright */
 /* v711 2027 Home: the sun comes up once when the app opens (tap the sun to see it again), then stays still. 1 to 15 January 2027 it says Happy New Year; after that the greeting follows the hour, with a moon at night. */
 let SUNT=0;
-function moon27(md,n){md=Math.max(1,Math.min(30,md||15));n=n||(md>29?30:29);const a=md<=15?Math.PI*md/15:Math.PI+Math.PI*(md-15)/(n-15),k=Math.cos(a),f=md>15?'transform="scale(-1 1)"':'',dark=md>=n;
-  const p=`M0-50A50 50 0 0 1 0 50A${Math.max(.01,Math.abs(k)*50).toFixed(2)} 50 0 0 ${k>0?0:1} 0-50Z`;
-  return `<svg class="mo" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="50" fill="#2C3E6E" stroke="#5B72A8" stroke-width="${dark?2:1}"/>${dark?'':`<defs><clipPath id="mo27"><path d="${p}" ${f}/></clipPath></defs><g clip-path="url(#mo27)"><circle r="50.500" fill="#FFE9A8"/><g fill="#EBCF82"><circle cx="-17" cy="-15" r="10"/><circle cx="16" cy="-24" r="6"/><circle cx="21" cy="9" r="12"/><circle cx="-13" cy="23" r="7.500"/><circle cx="-34" cy="7" r="5"/><circle cx="6" cy="36" r="4.500"/></g></g>`}</svg>`}
+function moon27(md,n){md=Math.max(1,Math.min(30,md||15));n=n||(md>29?30:29);const a=md<=15?Math.PI*md/15:Math.PI+Math.PI*(md-15)/(n-15),k=Math.cos(a),f=md>15?' transform="scale(-1 1)"':'',dark=md>=n,full=md===15;
+  const p=`M0-54A54 54 0 0 1 0 54A${Math.max(.01,Math.abs(k)*52).toFixed(2)} 54 0 0 ${k>0?0:1} 0-54Z`;
+  const D=(o)=>`<g clip-path="url(#mC)"><circle r="50" fill="url(#mG${o})"/><g filter="url(#mB)" fill="${o?'#0E1730':'#B98F3E'}" opacity="${o?'.35':'.5'}"><path d="M-30-22q9-15 25-11 11 5 4 14-10 5-9 13-9 8-18 2-9-8-2-18zM4-30q12-6 21 2 5 9-4 13-13 1-18-5-3-6 1-10zM14-6q13-4 19 6 2 12-9 15-12-1-14-10 0-8 4-11zM-33 9q9-4 14 4 2 10-7 12-11-3-7-16z"/></g><g fill="${o?'#2A3860':'#FFF6D2'}" opacity="${o?'.5':'.8'}"><circle cx="-6" cy="33" r="3"/><circle cx="19" cy="27" r="1.800"/><circle cx="-23" cy="30" r="1.500"/><circle cx="35" cy="-13" r="1.600"/><circle cx="1" cy="9" r="1.700"/></g></g>`;
+  return `<svg class="mo" viewBox="-60 -60 120 120" aria-hidden="true"><defs><clipPath id="mC"><circle r="50"/></clipPath><radialGradient id="mG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#FFF6CC"/><stop offset=".6" stop-color="#F9DC86"/><stop offset="1" stop-color="#DFAE48"/></radialGradient><radialGradient id="mG1" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#1F2C52"/><stop offset="1" stop-color="#16213F"/></radialGradient><filter id="mB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.600"/></filter><filter id="mE" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.700"/></filter><mask id="mM" maskUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120"><path d="${p}"${f} fill="#fff" filter="url(#mE)"/></mask></defs>${full?'':D(1)+`<circle r="49.600" fill="none" stroke="#3D5084" stroke-width=".8"/>`}${dark?'':full?D(''):`<g mask="url(#mM)">${D('')}</g>`}</svg>`}
 /* the moon on Home and in the page headers follows the Myanmar lunar day (mmDay): crescent on လဆန်း ၁, half on ၈, full on လပြည့်, dark on လကွယ် */
 function mm27(){try{const d=new Date(),x=mmDay(d.getFullYear(),d.getMonth()+1,d.getDate());if(!x)return null;const q=x.mp===1||x.mp===3;
   return {md:x.md,n:x.mp===3?x.md:30,t:T(x.mn[0]+MPH[x.mp][0]+(q?'':' '+MMD(x.mf)+' ရက်'),x.mn[1]+' '+MPH[x.mp][1]+(q?'':' '+x.mf+'日'),x.mn[2]+' '+MPH[x.mp][2]+(q?'':' '+x.mf))}}catch(e){return null}}
@@ -11900,7 +11901,7 @@ const JEX={};for(const [l,raw] of Object.entries(JEXTRA))JEX[l]=raw.split('\n').
 
 /* ---------- About / Contact / Privacy ---------- */
 // ▼ ဒီနေရာမှာ ကိုယ့်အချက်အလက် ဖြည့်ပါ (Email / Telegram username / Viber ဖုန်းနံပါတ်)
-const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.714',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
+const APP={tgch:'DokodemoNihongo',bot:'DokodemoNihongoBot',facebook:'DokodemoJapanese',youtube:'DokodemoNihongo',name:'Dokodemo',ver:'1.0.715',year:2026,email:'JapaneseDokodemo@gmail.com',telegram:'DokodemoOfficial',viber:'',site:'https://dokodemojapanese.github.io/'};
 /* v1.0.609 official Telegram plane (simple-icons) */
 function TGI(sz,bg,fg){sz=sz||18;fg=fg||'#fff';const pl=`<path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="${fg}"/>`;
   return bg?`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex-shrink:0;vertical-align:middle"><circle cx="12" cy="12" r="12" fill="${bg}"/>${pl}</svg>`:`<svg width="${sz}" height="${sz}" viewBox="3.2 4.2 15.6 15.6" style="vertical-align:middle">${pl}</svg>`}
