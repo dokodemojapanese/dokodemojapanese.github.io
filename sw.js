@@ -1,6 +1,6 @@
 /* Dokodemo offline cache. Bump VERSION each time you upload a new index.html */
-const VERSION='myaing-v715';
-const CORE=['./','./index.html','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png']; /* v512: app.js = main app code */
+const VERSION='myaing-v716';
+const CORE=['./','./index.html','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./moon/emoji_u1f311.png','./moon/emoji_u1f312.png','./moon/emoji_u1f313.png','./moon/emoji_u1f314.png','./moon/emoji_u1f315.png','./moon/emoji_u1f316.png','./moon/emoji_u1f317.png','./moon/emoji_u1f318.png']; /* v512: app.js = main app code */
 const SWV=+VERSION.split('v').pop();
 /* v1.0.346: GitHub's CDN can hand out the OLD index.html for a few minutes after an upload. Always fetch with ?v= (bypasses the CDN copy)
    and never save an index.html that is older than this sw.js — that is what made the "new version" banner come back 3–5 times. */

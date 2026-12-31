@@ -2,7 +2,7 @@
  "login": true,
  "upd": {
   "on": true,
-  "ver": 715,
+  "ver": 716,
   "min": 0,
   "size": "5.3 MB",
   "later_h": 24,
@@ -12,9 +12,9 @@
    "en": "A new version of Dokodemo Nihongo is available. You can download it now."
   },
   "news": {
-   "mm": ["🌗 နေ့ဆို နေထွက်၊ ညဆို မြန်မာ လဆန်း–လဆုတ်အတိုင်း လထွက်", "🌅 2027 Design — Home မှာ နေထွက်ပုံ အသစ်", "🎆 2027 နှစ်သစ်ကြို App ဖွင့်မျက်နှာပြင် (ဇန်နဝါရီ ၁–၁၅)", "14 Days Tester စိန်ခေါ်မှု — Google Play အတွက် ကူညီပေးပါ"],
-   "ja": ["🌗 昼は日の出、夜はミャンマー暦どおりの月", "🌅 2027年の新デザイン：ホームに日の出", "🎆 2027年のお正月スタート画面（1月1日〜15日）", "14 Days テスターチャレンジ：Google Play公開を応援してください"],
-   "en": ["🌗 Sunrise by day, and at night the moon of the Myanmar calendar", "🌅 2027 design: a sunrise on Home", "🎆 New Year 2027 opening screen (1–15 January)", "14 Days Tester Challenge: help us open on Google Play"]
+   "mm": ["🌗 နေ့ဆို နေထွက်၊ ညဆို တကယ့် လပုံစံအတိုင်း လထွက်", "🌅 2027 Design — Home မှာ နေထွက်ပုံ အသစ်", "🎆 2027 နှစ်သစ်ကြို App ဖွင့်မျက်နှာပြင် (ဇန်နဝါရီ ၁–၁၅)", "14 Days Tester စိန်ခေါ်မှု — Google Play အတွက် ကူညီပေးပါ"],
+   "ja": ["🌗 昼は日の出、夜は今の月の形", "🌅 2027年の新デザイン：ホームに日の出", "🎆 2027年のお正月スタート画面（1月1日〜15日）", "14 Days テスターチャレンジ：Google Play公開を応援してください"],
+   "en": ["🌗 Sunrise by day, and at night the moon as it is in the real sky", "🌅 2027 design: a sunrise on Home", "🎆 New Year 2027 opening screen (1–15 January)", "14 Days Tester Challenge: help us open on Google Play"]
   }
  },
  "share": true,
